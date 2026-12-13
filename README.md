@@ -666,7 +666,7 @@ Interactive dashboard for tracking TTPnt detection coverage across MITRE ATT&CK 
 Automated `git push` gate that detects modified Sigma rules, replays the mapped technique profile, verifies Sysmon telemetry, and enforces minimum detection coverage thresholds before authorizing commits.
 <br>
 <img width="840" height="856" alt="TTPnt_4" src="https://github.com/user-attachments/assets/f3c10782-da6d-4170-8a69-11b3f6ecf784" />
-<img width="488" height="201" alt="TTPnt_4 1" src="https://github.com/user-attachments/assets/45203482-1f53-4916-9291-c8d2ab834878" />
+<img width="845" height="195" alt="TTPnt_4 1" src="https://github.com/user-attachments/assets/a380b938-ec10-4338-b056-78d91635db4d" />
 <br><br>
 ### Interactive TTP Browser
 Browse and filter Windows MITRE ATT&CK techniques.
