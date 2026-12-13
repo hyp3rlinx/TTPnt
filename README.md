@@ -658,7 +658,7 @@ Execute a specific MITRE ATT&CK technique by ID and validate generated Sysmon te
 <img width="780" height="396" alt="TTPnt_1" src="https://github.com/user-attachments/assets/34326513-bab4-45e2-8817-983faa6f1465" /> 
 <br><br>
 ### Web Dashboard & Detection Coverage UI
-Interactive dashboard for inspecting MITRE ATT&CK coverage, Sigma rule validation, and historical audit runs.
+Interactive dashboard for tracking TTPnt detection coverage across MITRE ATT&CK techniques, Sigma rule validation, and historical audit runs.
 <br><br>
 <img width="1391" height="644" alt="TTPnt_3" src="https://github.com/user-attachments/assets/b800e1f0-ca14-400e-b6c5-d8eaf1b0b506" />
 <br><br>
