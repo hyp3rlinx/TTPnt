@@ -683,7 +683,7 @@ Verifies whether command-line obfuscation or evasion variants bypass existing ru
 <br><br>
 <img width="1232" height="700" alt="TTPnt_7" src="https://github.com/user-attachments/assets/13e25d3d-5ed5-485d-a9a8-7aa83c5efa27" />
 <br><br>
-3-Way Sanity Check ('ttpnt_auditor.py')  --sanity-check flag
+3-Way Sanity Check ('ttpnt_auditor.py') --sanity-check flag <br>
 Prints a per-record 3-way lineage check comparing raw TTPnt command, executed payload, and matched Sigma rule/conditions.
 <br><br>
 <img width="1206" height="615" alt="TTPnt_8" src="https://github.com/user-attachments/assets/36981248-3c1f-465e-a142-1c79e46667a1" />
