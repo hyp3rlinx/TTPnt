@@ -1,0 +1,42 @@
+technique_id: T1021.006
+name: 'Remote Services: Windows Remote Management'
+platform: windows
+tests:
+- name: Enable Windows Remote Management
+  description: 'Powershell Enable WinRM
+
+
+    Upon successful execution, powershell will "Enable-PSRemoting" allowing for remote
+    PS access.'
+  command: 'Enable-PSRemoting -Force
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Remote Code Execution with PS Credentials Using Invoke-Command
+  description: "Simulate lateral movement with PowerShell Remoting on the local host.\
+    \ \nUpon successful execution, PowerShell will execute `whoami` using `Invoke-Command`,\
+    \ targeting the \nlocal machine as remote target."
+  command: 'Enable-PSRemoting -Force
+
+    Invoke-Command -ComputerName $env:COMPUTERNAME -ScriptBlock {whoami}'
+  cleanup: Disable-PSRemoting -Force
+  input_arguments: {}
+- name: WinRM Access with Evil-WinRM
+  description: An adversary may attempt to use Evil-WinRM with a valid account to
+    interact with remote systems that have WinRM enabled
+  command: 'evil-winrm -i #{destination_address} -u #{user_name} -p #{password}'
+  cleanup: ''
+  input_arguments:
+    user_name:
+      description: Username
+      type: string
+      default: Domain\Administrator
+    destination_address:
+      description: Remote Host IP or Hostname
+      type: string
+      default: Target
+    password:
+      description: Password
+      type: string
+      default: P@ssw0rd1

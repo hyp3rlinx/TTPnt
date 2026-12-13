@@ -1,0 +1,28 @@
+title: UAC Bypass via Event Viewer
+id: 63e4f530-65dc-49cc-8f80-ccfa95c69d43
+status: test
+description: Detects uncommon or suspicious child processes of "eventvwr.exe" which might indicate a User Account Control (UAC) bypass attempt.
+references:
+  - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1548.002/T1548.002.md
+  - https://enigma0x3.net/2016/08/15/fileless-uac-bypass-using-eventvwr-exe-and-registry-hijacking/
+author: oscd.community, @sigmatatertot
+date: 2020/10/05
+modified: 2023/02/09
+tags:
+  - attack.defense-evasion
+  - attack.privilege-escalation
+  - attack.t1548.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith: '\eventvwr.exe'
+  filter:
+    Image|endswith:
+      - '\mmc.exe'
+      - '\WerFault.exe'
+  condition: selection and not filter
+falsepositives:
+  - Unknown administrative tools executed via Event Viewer.
+level: high

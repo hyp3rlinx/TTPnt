@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1091",
+  "name": "T1091: Replication Through Removable Media",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1091.",
+  "technique_ids": [
+    "T1091"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1091",
+      "technique_name": "Replication Through Removable Media",
+      "name": "USB Malware Spread Simulation",
+      "auto_generated_guid": "d44b7297-622c-4be8-ad88-ec40d7563c75",
+      "executor": "powershell",
+      "command": "$RemovableDrives=@()\n$RemovableDrives = Get-WmiObject -Class Win32_LogicalDisk -filter \"drivetype=2\" | select-object -expandproperty DeviceID\nForEach ($Drive in $RemovableDrives)\n{\nwrite-host \"Removable Drive Found:\" $Drive\nNew-Item -Path $Drive/T1091Test1.txt -ItemType \"file\" -Force -Value \"T1091 Test 1 has created this file to simulate malware spread to removable drives.\"\n}\n"
+    }
+  ]
+}

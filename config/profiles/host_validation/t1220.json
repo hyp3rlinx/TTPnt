@@ -1,0 +1,50 @@
+{
+  "profile_id": "profile_t1220",
+  "name": "T1220: XSL Script Processing",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1220.",
+  "technique_ids": [
+    "T1220"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1220",
+      "technique_name": "XSL Script Processing",
+      "name": "MSXSL Bypass using local files",
+      "auto_generated_guid": "ca23bfb2-023f-49c5-8802-e66997de462d",
+      "executor": "command_prompt",
+      "command": "\"#{msxsl_exe}\" \"#{xmlfile}\" \"#{xslfile}\"\n"
+    },
+    {
+      "technique_id": "T1220",
+      "technique_name": "XSL Script Processing",
+      "name": "MSXSL Bypass using remote files",
+      "auto_generated_guid": "a7c3ab07-52fb-49c8-ab6d-e9c6d4a0a985",
+      "executor": "command_prompt",
+      "command": "\"#{msxsl_exe}\" \"#{xmlfile}\" \"#{xslfile}\"\n"
+    },
+    {
+      "technique_id": "T1220",
+      "technique_name": "XSL Script Processing",
+      "name": "WMIC bypass using local XSL file",
+      "auto_generated_guid": "1b237334-3e21-4a0c-8178-b8c996124988",
+      "executor": "command_prompt",
+      "command": "wmic #{wmic_command} /FORMAT:\"#{local_xsl_file}\"\n"
+    },
+    {
+      "technique_id": "T1220",
+      "technique_name": "XSL Script Processing",
+      "name": "WMIC bypass using remote XSL file",
+      "auto_generated_guid": "7f5be499-33be-4129-a560-66021f379b9b",
+      "executor": "command_prompt",
+      "command": "wmic #{wmic_command} /FORMAT:\"#{remote_xsl_file}\"\n"
+    }
+  ]
+}

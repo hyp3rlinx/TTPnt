@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1071",
+  "name": "T1071: Application Layer Protocol",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1071.",
+  "technique_ids": [
+    "T1071"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1071",
+      "technique_name": "Application Layer Protocol",
+      "name": "Telnet C2",
+      "auto_generated_guid": "3b0df731-030c-4768-b492-2a3216d90e53",
+      "executor": "powershell",
+      "command": "#{client_path} #{server_ip} --port #{server_port}\n"
+    }
+  ]
+}

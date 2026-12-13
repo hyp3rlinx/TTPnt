@@ -1,0 +1,59 @@
+{
+  "profile_id": "profile_t1069_001",
+  "name": "T1069.001: Permission Groups Discovery: Local Groups",
+  "tactical_phase": "Discovery",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1069.001.",
+  "technique_ids": [
+    "T1069.001"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1069.001",
+      "technique_name": "Permission Groups Discovery: Local Groups",
+      "name": "Basic Permission Groups Discovery Windows (Local)",
+      "auto_generated_guid": "1f454dd6-e134-44df-bebb-67de70fb6cd8",
+      "executor": "command_prompt",
+      "command": "net localgroup\nnet localgroup \"Administrators\"\n"
+    },
+    {
+      "technique_id": "T1069.001",
+      "technique_name": "Permission Groups Discovery: Local Groups",
+      "name": "Permission Groups Discovery PowerShell (Local)",
+      "auto_generated_guid": "a580462d-2c19-4bc7-8b9a-57a41b7d3ba4",
+      "executor": "powershell",
+      "command": "get-localgroup\nGet-LocalGroupMember -Name \"Administrators\"\n"
+    },
+    {
+      "technique_id": "T1069.001",
+      "technique_name": "Permission Groups Discovery: Local Groups",
+      "name": "SharpHound3 - LocalAdmin",
+      "auto_generated_guid": "e03ada14-0980-4107-aff1-7783b2b59bb1",
+      "executor": "powershell",
+      "command": "New-Item -Path \"#{output_path}\" -ItemType Directory > $null\n& \"#{sharphound_path}\" -d \"#{domain}\" --CollectionMethod LocalAdmin --NoSaveCache --OutputDirectory \"#{output_path}\"\n"
+    },
+    {
+      "technique_id": "T1069.001",
+      "technique_name": "Permission Groups Discovery: Local Groups",
+      "name": "Wmic Group Discovery",
+      "auto_generated_guid": "7413be50-be8e-430f-ad4d-07bf197884b2",
+      "executor": "command_prompt",
+      "command": "wmic group get name\n"
+    },
+    {
+      "technique_id": "T1069.001",
+      "technique_name": "Permission Groups Discovery: Local Groups",
+      "name": "WMIObject Group Discovery",
+      "auto_generated_guid": "69119e58-96db-4110-ad27-954e48f3bb13",
+      "executor": "powershell",
+      "command": "Get-WMIObject Win32_Group\n"
+    }
+  ]
+}

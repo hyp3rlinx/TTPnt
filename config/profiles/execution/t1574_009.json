@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1574_009",
+  "name": "T1574.009: Hijack Execution Flow: Path Interception by Unquoted Path",
+  "tactical_phase": "Execution",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1574.009.",
+  "technique_ids": [
+    "T1574.009"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1574.009",
+      "technique_name": "Hijack Execution Flow: Path Interception by Unquoted Path",
+      "name": "Execution of program.exe as service with unquoted service path",
+      "auto_generated_guid": "2770dea7-c50f-457b-84c4-c40a47460d9f",
+      "executor": "command_prompt",
+      "command": "copy \"#{service_executable}\" \"C:\\Program Files\\windows_service.exe\"\ncopy \"#{service_executable}\" \"C:\\program.exe\"\nsc create \"Example Service\" binpath= \"C:\\Program Files\\windows_service.exe\" Displayname= \"Example Service\" start= auto\nsc start \"Example Service\"\n"
+    }
+  ]
+}

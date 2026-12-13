@@ -1,0 +1,80 @@
+technique_id: T1140
+name: Deobfuscate/Decode Files or Information
+platform: windows
+tests:
+- name: Deobfuscate/Decode Files Or Information
+  description: 'Encode/Decode executable
+
+    Upon execution a file named T1140_calc_decoded.exe will be placed in the temp
+    folder'
+  command: 'certutil -encode #{executable} %temp%\T1140_calc.txt
+
+    certutil -decode %temp%\T1140_calc.txt %temp%\T1140_calc_decoded.exe
+
+    '
+  cleanup: 'del %temp%\T1140_calc.txt >nul 2>&1
+
+    del %temp%\T1140_calc_decoded.exe >nul 2>&1
+
+    '
+  input_arguments:
+    executable:
+      description: name of executable
+      type: path
+      default: C:\Windows\System32\calc.exe
+- name: Certutil Rename and Decode
+  description: Rename certutil and decode a file. This is in reference to latest research
+    by FireEye [here](https://www.fireeye.com/blog/threat-research/2018/09/apt10-targeting-japanese-corporations-using-updated-ttps.html)
+  command: 'copy %windir%\system32\certutil.exe %temp%\tcm.tmp
+
+    %temp%\tcm.tmp -encode #{executable} %temp%\T1140_calc2.txt
+
+    %temp%\tcm.tmp -decode %temp%\T1140_calc2.txt %temp%\T1140_calc2_decoded.exe
+
+    '
+  cleanup: 'del %temp%\tcm.tmp >nul 2>&1
+
+    del %temp%\T1140_calc2.txt >nul 2>&1
+
+    del %temp%\T1140_calc2_decoded.exe >nul 2>&1
+
+    '
+  input_arguments:
+    executable:
+      description: name of executable/file to decode
+      type: path
+      default: C:\Windows\System32\calc.exe
+- name: Expand CAB with expand.exe
+  description: 'Uses expand.exe to extract a file from a CAB created locally. This
+    simulates adversarial use of expand on cabinet archives.
+
+    Upon success, ttpnt-expand-source.txt is extracted next to the CAB.'
+  command: 'mkdir "#{output_dir}" >nul 2>&1
+
+    echo hello from atomic red team > "PathToAtomicsFolder\T1140\src\art-expand-source.txt"
+
+    makecab "PathToAtomicsFolder\T1140\src\art-expand-source.txt" "#{cab_path}"
+
+    pushd "#{output_dir}"
+
+    expand "#{cab_path}" -F:* .
+
+    popd
+
+    '
+  cleanup: 'del "PathToAtomicsFolder\T1140\src\art-expand-source.txt" >nul 2>&1
+
+    del "#{cab_path}" >nul 2>&1
+
+    rmdir "#{output_dir}" /s /q >nul 2>&1
+
+    '
+  input_arguments:
+    cab_path:
+      description: Path to the CAB to expand (created if missing)
+      type: path
+      default: '%TEMP%\art-expand-test.cab'
+    output_dir:
+      description: Destination directory
+      type: path
+      default: '%TEMP%\art-expand-out'

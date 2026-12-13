@@ -1,0 +1,22 @@
+technique_id: T1571
+name: Non-Standard Port
+platform: windows
+tests:
+- name: Testing usage of uncommonly used port with PowerShell
+  description: 'Testing uncommonly used port utilizing PowerShell. APT33 has been
+    known to attempt telnet over port 8081. Upon execution, details about the successful
+
+    port check will be displayed.'
+  command: 'Test-NetConnection -ComputerName #{domain} -port #{port}
+
+    '
+  cleanup: ''
+  input_arguments:
+    port:
+      description: Specify uncommon port number
+      type: string
+      default: '8081'
+    domain:
+      description: Specify target hostname
+      type: string
+      default: google.com

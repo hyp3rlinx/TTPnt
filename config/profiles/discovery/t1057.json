@@ -1,0 +1,95 @@
+{
+  "profile_id": "profile_t1057",
+  "name": "T1057: Process Discovery",
+  "tactical_phase": "Discovery",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1057.",
+  "technique_ids": [
+    "T1057"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1057",
+      "technique_name": "Process Discovery",
+      "name": "Process Discovery - tasklist",
+      "auto_generated_guid": "c5806a4f-62b8-4900-980b-c7ec004e9908",
+      "executor": "command_prompt",
+      "command": "tasklist\n"
+    },
+    {
+      "technique_id": "T1057",
+      "technique_name": "Process Discovery",
+      "name": "Process Discovery - Get-Process",
+      "auto_generated_guid": "3b3809b6-a54b-4f5b-8aff-cb51f2e97b34",
+      "executor": "powershell",
+      "command": "Get-Process\n"
+    },
+    {
+      "technique_id": "T1057",
+      "technique_name": "Process Discovery",
+      "name": "Process Discovery - get-wmiObject",
+      "auto_generated_guid": "b51239b4-0129-474f-a2b4-70f855b9f2c2",
+      "executor": "powershell",
+      "command": "get-wmiObject -class Win32_Process\n"
+    },
+    {
+      "technique_id": "T1057",
+      "technique_name": "Process Discovery",
+      "name": "Process Discovery - wmic process",
+      "auto_generated_guid": "640cbf6d-659b-498b-ba53-f6dd1a1cc02c",
+      "executor": "command_prompt",
+      "command": "wmic process get /format:list\n"
+    },
+    {
+      "technique_id": "T1057",
+      "technique_name": "Process Discovery",
+      "name": "Discover Specific Process - tasklist",
+      "auto_generated_guid": "11ba69ee-902e-4a0f-b3b6-418aed7d7ddb",
+      "executor": "command_prompt",
+      "command": "tasklist | findstr #{process_to_enumerate}\n"
+    },
+    {
+      "technique_id": "T1057",
+      "technique_name": "Process Discovery",
+      "name": "Process Discovery - Process Hacker",
+      "auto_generated_guid": "966f4c16-1925-4d9b-8ce0-01334ee0867d",
+      "executor": "powershell",
+      "command": "Start-Process -FilePath \"$Env:ProgramFiles\\Process Hacker 2\\#{processhacker_exe}\""
+    },
+    {
+      "technique_id": "T1057",
+      "technique_name": "Process Discovery",
+      "name": "Process Discovery - PC Hunter",
+      "auto_generated_guid": "b4ca838d-d013-4461-bf2c-f7132617b409",
+      "executor": "powershell",
+      "command": "Start-Process -FilePath \"C:\\Temp\\ExternalPayloads\\PCHunter_free\\#{pchunter64_exe}\""
+    },
+    {
+      "technique_id": "T1057",
+      "technique_name": "Process Discovery",
+      "name": "Launch Taskmgr from cmd to View running processes",
+      "auto_generated_guid": "4fd35378-39aa-481e-b7c4-e3bf49375c67",
+      "executor": "command_prompt",
+      "command": "taskmgr.exe /7\n"
+    },
+    {
+      "technique_id": "T1057",
+      "technique_name": "Process Discovery",
+      "name": "Check Process Token Elevation via GetTokenInformation",
+      "auto_generated_guid": "668f1d74-4bdb-4209-91e3-b31df0e4fbb7",
+      "executor": "powershell",
+      "command": "Add-Type -TypeDefinition @'\nusing System;\nusing System.Runtime.InteropServices;\n\npublic class TokenElevationCheck\n{\n    [DllImport(\"advapi32.dll\", SetLastError = true)]\n    static extern bool OpenProcessToken(IntPtr ProcessHandle, uint DesiredAccess, out IntPtr TokenHandle);\n\n    [DllImport(\"advapi32.dll\", SetLastError = true)]\n    static extern bool GetTokenInformation(IntPtr TokenHandle, int TokenInformationClass, out int TokenInformation, int TokenInformationLength, out int ReturnLength);\n\n    [DllImport(\"kernel32.dll\")]\n    static extern IntPtr GetCurrentProcess();\n\n    [DllImport(\"kernel32.dll\", SetLastError = true)]\n    static extern bool CloseHandle(IntPtr hObject);\n\n    const uint TOKEN_QUERY = 0x0008;\n    const int TokenElevationType = 18;\n\n    public static void Check()\n    {\n        IntPtr hToken;\n        if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, out hToken))\n        {\n            Console.WriteLine(\"OpenProcessToken failed: \" + Marshal.GetLastWin32Error());\n            return;\n        }\n\n        int elevationType, returnLength;\n        if (GetTokenInformation(hToken, TokenElevationType, out elevationType, 4, out returnLength))\n        {\n            string[] labels = { \"\", \"Default\", \"Full\", \"Limited\" };\n            Console.WriteLine(\"TokenElevationType: \" + labels[elevationType]);\n        }\n\n\n        CloseHandle(hToken);\n    }\n}\n'@\n[TokenElevationCheck]::Check()\n"
+    }
+  ]
+}

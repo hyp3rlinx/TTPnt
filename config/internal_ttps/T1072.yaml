@@ -1,0 +1,46 @@
+technique_id: T1072
+name: Software Deployment Tools
+platform: windows
+tests:
+- name: Radmin Viewer Utility
+  description: An adversary may use Radmin Viewer Utility to remotely control Windows
+    device, this will start the radmin console.
+  command: '"%PROGRAMFILES(x86)%/#{radmin_exe}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    radmin_installer:
+      description: Radmin Viewer installer
+      type: path
+      default: RadminViewer.msi
+    radmin_exe:
+      description: The radmin.exe executable from RadminViewer.msi
+      type: path
+      default: Radmin Viewer 3/Radmin.exe
+- name: PDQ Deploy RAT
+  description: An adversary may use PDQ Deploy Software to deploy the Remote Adminstartion
+    Tool, this will start the PDQ console.
+  command: '"%PROGRAMFILES(x86)%/#{PDQ_Deploy_exe}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    PDQ_Deploy_installer:
+      description: PDQ Deploy Install
+      type: path
+      default: PDQDeploysetup.exe
+    PDQ_Deploy_exe:
+      description: The PDQDeployConsole.exe executable from PDQDeploysetup.exe
+      type: path
+      default: Admin Arsenal/PDQ Deploy/PDQDeployConsole.exe
+- name: Deploy 7-Zip Using Chocolatey
+  description: An adversary may use Chocolatey to remotely deploy the 7-Zip file archiver
+    utility.
+  command: '# Deploy 7-Zip using Chocolatey
+
+    choco install -y 7zip
+
+    '
+  cleanup: ''
+  input_arguments: {}

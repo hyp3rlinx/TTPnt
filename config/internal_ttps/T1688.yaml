@@ -1,0 +1,10 @@
+technique_id: T1688
+name: Safe Mode Boot
+platform: windows
+tests:
+- name: Safe Mode Boot
+  description: Allows adversaries to abuse safe mode to disable endpoint defenses
+    that may not start with limited boot
+  command: bcdedit /set safeboot network
+  cleanup: bcdedit /deletevalue {current} safeboot
+  input_arguments: {}

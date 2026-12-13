@@ -1,0 +1,35 @@
+technique_id: T1485
+name: Data Destruction
+platform: windows
+tests:
+- name: Windows - Overwrite file with SysInternals SDelete
+  description: 'Overwrites and deletes a file using SysInternals SDelete. Upon successful
+    execution, "Files deleted: 1" will be displayed in
+
+    the powershell session along with other information about the file that was deleted.'
+  command: 'if (-not (Test-Path "#{file_to_delete}")) { New-Item "#{file_to_delete}"
+    -Force }
+
+    & "#{sdelete_exe}" -accepteula "#{file_to_delete}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    sdelete_exe:
+      description: Path of sdelete executable
+      type: path
+      default: PathToAtomicsFolder\..\ExternalPayloads\Sdelete\sdelete.exe
+    file_to_delete:
+      description: Path of file to delete
+      type: path
+      default: PathToAtomicsFolder\..\ExternalPayloads\T1485.txt
+- name: Overwrite deleted data on C drive
+  description: "RansomEXX malware removes all deleted files using windows built-in\
+    \ cipher.exe to prevent forensic recover.\nThis process is very slow and test\
+    \ execution may timeout. \nhttps://www.cybereason.com/blog/cybereason-vs.-ransomexx-ransomware\n\
+    https://support.microsoft.com/en-us/topic/cipher-exe-security-tool-for-the-encrypting-file-system-56c85edd-85cf-ac07-f2f7-ca2d35dab7e4"
+  command: 'cipher.exe /w:C:
+
+    '
+  cleanup: ''
+  input_arguments: {}

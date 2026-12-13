@@ -1,0 +1,21 @@
+technique_id: T1055.002
+name: 'Process Injection: Portable Executable Injection'
+platform: windows
+tests:
+- name: Portable Executable Injection
+  description: This test injects a portable executable into a remote Notepad process
+    memory using Portable Executable Injection and base-address relocation techniques.
+    When successful, a message box will appear with the title "Warning" and the content
+    "native Red Team" after a few seconds.
+  command: 'Start-Process "#{exe_binary}"
+
+    Start-Sleep -Seconds 7
+
+    Get-Process -Name Notepad -ErrorAction SilentlyContinue | Stop-Process -Force'
+  cleanup: Get-Process -Name Notepad -ErrorAction SilentlyContinue | Stop-Process
+    -Force
+  input_arguments:
+    exe_binary:
+      description: PE binary
+      type: path
+      default: PathToAtomicsFolder\T1055.002\bin\RedInjection.exe

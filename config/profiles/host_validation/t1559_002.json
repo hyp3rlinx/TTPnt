@@ -1,0 +1,41 @@
+{
+  "profile_id": "profile_t1559_002",
+  "name": "T1559.002: Inter-Process Communication: Dynamic Data Exchange",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1559.002.",
+  "technique_ids": [
+    "T1559.002"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1559.002",
+      "technique_name": "Inter-Process Communication: Dynamic Data Exchange",
+      "name": "Execute Commands",
+      "auto_generated_guid": "f592ba2a-e9e8-4d62-a459-ef63abd819fd",
+      "executor": "manual",
+      "command": ""
+    },
+    {
+      "technique_id": "T1559.002",
+      "technique_name": "Inter-Process Communication: Dynamic Data Exchange",
+      "name": "Execute PowerShell script via Word DDE",
+      "auto_generated_guid": "47c21fb6-085e-4b0d-b4d2-26d72c3830b3",
+      "executor": "command_prompt",
+      "command": "start \"$PathToAtomicsFolder\\T1559.002\\bin\\DDE_Document.docx\"\n"
+    },
+    {
+      "technique_id": "T1559.002",
+      "technique_name": "Inter-Process Communication: Dynamic Data Exchange",
+      "name": "DDEAUTO",
+      "auto_generated_guid": "cf91174c-4e74-414e-bec0-8d60a104d181",
+      "executor": "manual",
+      "command": ""
+    }
+  ]
+}

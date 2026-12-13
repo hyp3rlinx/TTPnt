@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1496",
+  "name": "T1496: Resource Hijacking",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1496.",
+  "technique_ids": [
+    "T1496"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1496",
+      "technique_name": "Resource Hijacking",
+      "name": "Windows - Simulate CPU Load with PowerShell",
+      "auto_generated_guid": "44315fb0-f78d-4cef-b10f-cf21c1fe2c75",
+      "executor": "powershell",
+      "command": "$end = (Get-Date).AddSeconds(#{duration_seconds})\n1..#{cpu_threads} | ForEach-Object { Start-Job { param($t) while((Get-Date) -lt $t) { $i=0; while($i -lt 200000){$i++} } } -ArgumentList $end }\nGet-Job | Wait-Job | Remove-Job\n"
+    }
+  ]
+}

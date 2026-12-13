@@ -1,0 +1,25 @@
+title: Potential LSASS Process Dump Via Procdump
+id: e4bafae8-80f2-45e3-99b8-2a2ecda1bc6d
+status: test
+description: Detects potential credential harvesting attempts through LSASS memory dumps using ProcDump.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: SigmaHQ
+date: 2021-06-18
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\procdump.exe'
+    - OriginalFileName: 'procdump.exe'
+  selection_cli:
+    CommandLine|contains:
+      - 'lsass'
+  condition: selection_img and selection_cli
+falsepositives:
+  - Legitimate administrative troubleshooting.
+level: high

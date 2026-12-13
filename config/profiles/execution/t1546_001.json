@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1546_001",
+  "name": "T1546.001: Event Triggered Execution: Change Default File Association",
+  "tactical_phase": "Execution",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1546.001.",
+  "technique_ids": [
+    "T1546.001"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1546.001",
+      "technique_name": "Event Triggered Execution: Change Default File Association",
+      "name": "Change Default File Association",
+      "auto_generated_guid": "10a08978-2045-4d62-8c42-1957bbbea102",
+      "executor": "command_prompt",
+      "command": "assoc #{extension_to_change}=#{target_extension_handler}\n"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+technique_id: T1040
+name: Network Sniffing
+platform: windows
+tests:
+- name: Packet Capture Windows Command Prompt
+  description: 'Perform a packet capture using the windows command prompt. This will
+    require a host that has Wireshark/Tshark
+
+    installed.
+
+
+    Upon successful execution, tshark will execute and capture 5 packets on interface
+    "Ethernet".'
+  command: '"c:\Program Files\Wireshark\tshark.exe" -i #{interface} -c 5
+
+    '
+  cleanup: ''
+  input_arguments:
+    interface:
+      description: Specify interface to perform PCAP on.
+      type: string
+      default: Ethernet
+    wireshark_url:
+      description: wireshark installer download URL
+      type: url
+      default: https://1.eu.dl.wireshark.org/win64/Wireshark-latest-x64.exe
+    tshark_path:
+      description: path to tshark.exe
+      type: path
+      default: c:\program files\wireshark\tshark.exe
+    npcap_url:
+      description: npcap installed download URL
+      type: url
+      default: https://nmap.org/npcap/dist/npcap-1.31.exe
+    npcap_path:
+      description: path to npcap.sys
+      type: path
+      default: C:\Program Files\Npcap\npcap.sys
+- name: Windows Internal Packet Capture
+  description: 'Uses the built-in Windows packet capture
+
+    After execution you should find a file named trace.etl and trace.cab in the temp
+    directory'
+  command: netsh trace start capture=yes tracefile=%temp%\trace.etl maxsize=10
+  cleanup: 'netsh trace stop >nul 2>&1
+
+    TIMEOUT /T 5 >nul 2>&1
+
+    del %temp%\trace.etl >nul 2>&1
+
+    del %temp%\trace.cab >nul 2>&1'
+  input_arguments: {}
+- name: Windows Internal pktmon capture
+  description: 'Will start a packet capture and store log file as t1040.etl.
+
+    https://lolbas-project.github.io/lolbas/Binaries/Pktmon/'
+  command: 'pktmon.exe start --etw  -f %TEMP%\t1040.etl
+
+    TIMEOUT /T 5 >nul 2>&1
+
+    pktmon.exe stop
+
+    '
+  cleanup: del %TEMP%\t1040.etl
+  input_arguments: {}
+- name: Windows Internal pktmon set filter
+  description: "Select Desired ports for packet capture \nhttps://lolbas-project.github.io/lolbas/Binaries/Pktmon/"
+  command: 'pktmon.exe filter add -p 445
+
+    '
+  cleanup: pktmon filter remove
+  input_arguments: {}
+- name: PowerShell Network Sniffing
+  description: 'PowerShell Built-in Cmdlets to capture network traffic.
+
+    https://learn.microsoft.com/en-us/powershell/module/neteventpacketcapture/new-neteventsession?view=windowsserver2022-ps'
+  command: 'New-NetEventSession -Name Capture007 -LocalFilePath "$ENV:Temp\sniff.etl"
+
+    Add-NetEventPacketCaptureProvider -SessionName Capture007 -TruncationLength 100
+
+    Start-NetEventSession -Name Capture007
+
+    Stop-NetEventSession -Name Capture007
+
+    Remove-NetEventSession -Name Capture007
+
+    '
+  cleanup: del $ENV:Temp\sniff.etl
+  input_arguments: {}

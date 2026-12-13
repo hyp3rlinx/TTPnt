@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1547_006",
+  "name": "T1547.006: Boot or Logon Autostart Execution: Kernel Modules and Extensions",
+  "tactical_phase": "Persistence",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1547.006.",
+  "technique_ids": [
+    "T1547.006"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1547.006",
+      "technique_name": "Boot or Logon Autostart Execution: Kernel Modules and Extensions",
+      "name": "Snake Malware Kernel Driver Comadmin",
+      "auto_generated_guid": "e5cb5564-cc7b-4050-86e8-f2d9eec1941f",
+      "executor": "powershell",
+      "command": "$examplePath = Join-Path $env:windir \"system32\\Com\"; if (-not (Test-Path $examplePath)) { New-Item -ItemType Directory -Path $examplePath | Out-Null }; $exampleName = \"comadmin.dat\"; $exampleFullPath = Join-Path $examplePath $exampleName; $randomBytes = New-Object Byte[] 0x1000; (New-Object Random).NextBytes($randomBytes); [System.IO.File]::WriteAllBytes($exampleFullPath, $randomBytes)\n"
+    }
+  ]
+}

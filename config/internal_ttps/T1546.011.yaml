@@ -1,0 +1,67 @@
+technique_id: T1546.011
+name: 'Event Triggered Execution: Application Shimming'
+platform: windows
+tests:
+- name: Application Shim Installation
+  description: "Install a shim database. This technique is used for privilege escalation\
+    \ and bypassing user access control.\nUpon execution, \"Installation of AtomicShim\
+    \ complete.\" will be displayed. To verify the shim behavior, run \nthe AtomicTest.exe\
+    \ from the <PathToAtomicsFolder>\\\\T1546.011\\\\bin directory. You should see\
+    \ a message box appear\nwith \"native Shim DLL Test!\" as defined in the AtomicTest.dll.\
+    \ To better understand what is happening, review\nthe source code files is the\
+    \ <PathToAtomicsFolder>\\\\T1546.011\\\\src directory."
+  command: 'sdbinst.exe "#{file_path}"
+
+    '
+  cleanup: 'sdbinst.exe -u "#{file_path}" >nul 2>&1
+
+    '
+  input_arguments:
+    file_path:
+      description: Path to the shim database file
+      type: string
+      default: PathToAtomicsFolder\T1546.011\bin\AtomicShimx86.sdb
+- name: New shim database files created in the default shim database directory
+  description: 'Upon execution, check the "C:\Windows\apppatch\Custom\" folder for
+    the new shim database
+
+
+    https://www.fireeye.com/blog/threat-research/2017/05/fin7-shim-databases-persistence.html'
+  command: 'Copy-Item "$PathToAtomicsFolder\T1546.011\bin\T1546.011CompatDatabase.sdb"
+    C:\Windows\apppatch\Custom\T1546.011CompatDatabase.sdb
+
+    Copy-Item "$PathToAtomicsFolder\T1546.011\bin\T1546.011CompatDatabase.sdb" C:\Windows\apppatch\Custom\Custom64\T1546.011CompatDatabase.sdb
+
+    '
+  cleanup: 'Remove-Item C:\Windows\apppatch\Custom\T1546.011CompatDatabase.sdb -ErrorAction
+    Ignore
+
+    Remove-Item C:\Windows\apppatch\Custom\Custom64\T1546.011CompatDatabase.sdb -ErrorAction
+    Ignore
+
+    '
+  input_arguments: {}
+- name: Registry key creation and/or modification events for SDB
+  description: 'Create registry keys in locations where fin7 typically places SDB
+    patches. Upon execution, output will be displayed describing
+
+    the registry keys that were created. These keys can also be viewed using the Registry
+    Editor.
+
+
+    https://www.fireeye.com/blog/threat-research/2017/05/fin7-shim-databases-persistence.html'
+  command: 'New-ItemProperty -Path HKLM:"\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Custom"
+    -Name "AtomicRedTeamT1546.011" -Value "AtomicRedTeamT1546.011"
+
+    New-ItemProperty -Path HKLM:"\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\InstalledSDB"
+    -Name "AtomicRedTeamT1546.011" -Value "AtomicRedTeamT1546.011"
+
+    '
+  cleanup: 'Remove-ItemProperty -Path HKLM:"\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Custom"
+    -Name "AtomicRedTeamT1546.011" -ErrorAction Ignore
+
+    Remove-ItemProperty -Path HKLM:"\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\InstalledSDB"
+    -Name "AtomicRedTeamT1546.011" -ErrorAction Ignore
+
+    '
+  input_arguments: {}

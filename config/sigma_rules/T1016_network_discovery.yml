@@ -1,0 +1,31 @@
+title: System Network Configuration Discovery
+id: a8f4b2c1-7d1a-4e2b-9c3f-5a8b2e1f4d3c
+status: experimental
+description: Detects native Windows networking commands used for local network configuration and interface discovery.
+references:
+    - https://attack.mitre.org/techniques/T1016/
+author: Reverse Telemetry Framework
+date: 2026/10/04
+tags:
+    - attack.t1016
+logsource:
+    product: windows
+    service: sysmon
+    definition: 'Process Creation (Event ID 1)'
+detection:
+    selection_ipconfig:
+        Image|endswith: '\ipconfig.exe'
+    selection_netsh:
+        Image|endswith: '\netsh.exe'
+        CommandLine|contains: 'interface'
+    selection_arp:
+        Image|endswith: '\arp.exe'
+    selection_nbtstat:
+        Image|endswith: '\nbtstat.exe'
+    selection_net_config:
+        Image|endswith: '\net.exe'
+        CommandLine|contains: 'config'
+    condition: 1 of selection_*
+falsepositives:
+    - Legitimate administrative network troubleshooting.
+level: low

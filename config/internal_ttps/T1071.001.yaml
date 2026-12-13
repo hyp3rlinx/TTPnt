@@ -1,0 +1,51 @@
+technique_id: T1071.001
+name: 'Application Layer Protocol: Web Protocols'
+platform: windows
+tests:
+- name: Malicious User Agents - Powershell
+  description: "This test simulates an infected host beaconing to command and control.\
+    \ Upon execution, no output will be displayed. \nUse an application such as Wireshark\
+    \ to record the session and observe user agent strings and responses.\n\nInspired\
+    \ by APTSimulator - https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat"
+  command: 'Invoke-WebRequest #{domain} -UserAgent "HttpBrowser/1.0" | out-null
+
+    Invoke-WebRequest #{domain} -UserAgent "Wget/1.9+cvs-stable (Red Hat modified)"
+    | out-null
+
+    Invoke-WebRequest #{domain} -UserAgent "Opera/8.81 (Windows NT 6.0; U; en)" |
+    out-null
+
+    Invoke-WebRequest #{domain} -UserAgent "*<|>*" | out-null
+
+    '
+  cleanup: ''
+  input_arguments:
+    domain:
+      description: Default domain to simulate against
+      type: string
+      default: www.google.com
+- name: Malicious User Agents - CMD
+  description: "This test simulates an infected host beaconing to command and control.\
+    \ Upon execution, no out put will be displayed. \nUse an application such as Wireshark\
+    \ to record the session and observe user agent strings and responses.\n\nInspired\
+    \ by APTSimulator - https://github.com/NextronSystems/APTSimulator/blob/master/test-sets/command-and-control/malicious-user-agents.bat"
+  command: '#{curl_path} -s -A "HttpBrowser/1.0" -m3 #{domain} >nul 2>&1
+
+    #{curl_path} -s -A "Wget/1.9+cvs-stable (Red Hat modified)" -m3 #{domain} >nul
+    2>&1
+
+    #{curl_path} -s -A "Opera/8.81 (Windows NT 6.0; U; en)" -m3 #{domain} >nul 2>&1
+
+    #{curl_path} -s -A "*<|>*" -m3 #{domain} >nul 2>&1
+
+    '
+  cleanup: ''
+  input_arguments:
+    domain:
+      description: Default domain to simulate against
+      type: string
+      default: www.google.com
+    curl_path:
+      description: path to curl.exe
+      type: path
+      default: C:\Windows\System32\Curl.exe

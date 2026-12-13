@@ -1,0 +1,50 @@
+{
+  "profile_id": "profile_t1016_001",
+  "name": "T1016.001: System Network Configuration Discovery: Internet Connection Discovery",
+  "tactical_phase": "Discovery",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1016.001.",
+  "technique_ids": [
+    "T1016.001"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1016.001",
+      "technique_name": "System Network Configuration Discovery: Internet Connection Discovery",
+      "name": "Check internet connection using ping Windows",
+      "auto_generated_guid": "e184b6bd-fb28-48aa-9a59-13012e33d7dc",
+      "executor": "command_prompt",
+      "command": "ping -n 4 #{ping_target}\n"
+    },
+    {
+      "technique_id": "T1016.001",
+      "technique_name": "System Network Configuration Discovery: Internet Connection Discovery",
+      "name": "Check internet connection using Test-NetConnection in PowerShell (ICMP-Ping)",
+      "auto_generated_guid": "f8160cde-4e16-4c8b-8450-6042d5363eb0",
+      "executor": "powershell",
+      "command": "Test-NetConnection -ComputerName #{target}\n"
+    },
+    {
+      "technique_id": "T1016.001",
+      "technique_name": "System Network Configuration Discovery: Internet Connection Discovery",
+      "name": "Check internet connection using Test-NetConnection in PowerShell (TCP-HTTP)",
+      "auto_generated_guid": "7c35779d-42ec-42ab-a283-6255b28e9d68",
+      "executor": "powershell",
+      "command": "Test-NetConnection -CommonTCPPort HTTP -ComputerName #{target}\n"
+    },
+    {
+      "technique_id": "T1016.001",
+      "technique_name": "System Network Configuration Discovery: Internet Connection Discovery",
+      "name": "Check internet connection using Test-NetConnection in PowerShell (TCP-SMB)",
+      "auto_generated_guid": "d9c32b3b-7916-45ad-aca5-6c902da80319",
+      "executor": "powershell",
+      "command": "Test-NetConnection -CommonTCPPort SMB -ComputerName #{target}\n"
+    }
+  ]
+}

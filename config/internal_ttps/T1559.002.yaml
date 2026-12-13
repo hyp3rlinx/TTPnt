@@ -1,0 +1,32 @@
+technique_id: T1559.002
+name: 'Inter-Process Communication: Dynamic Data Exchange'
+platform: windows
+tests:
+- name: Execute Commands
+  description: Executes commands via DDE using Microsfot Word
+  command: ''
+  cleanup: ''
+  input_arguments: {}
+- name: Execute PowerShell script via Word DDE
+  description: When the word document opens it will prompt the user to click ok on
+    a dialogue box, then attempt to run PowerShell with DDEAUTO to download and execute
+    a powershell script
+  command: 'start "$PathToAtomicsFolder\T1559.002\bin\DDE_Document.docx"
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: DDEAUTO
+  description: 'TrustedSec - Unicorn - https://github.com/trustedsec/unicorn
+
+
+    SensePost DDEAUTO - https://sensepost.com/blog/2017/macro-less-code-exec-in-msword/
+
+
+    Word VBA Macro
+
+
+    [Dragon''s Tail](https://github.com/redcanaryco/native-red-team/tree/master/ARTifacts/Adversary/Dragons_Tail)'
+  command: ''
+  cleanup: ''
+  input_arguments: {}

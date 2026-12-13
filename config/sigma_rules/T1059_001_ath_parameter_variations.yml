@@ -1,0 +1,24 @@
+title: ATHPowerShell Command Line Parameter Variations Execution
+id: a782b1c4-9e32-4f1a-b8c3-411eb64486d5
+status: test
+description: Detects the execution of ATHPowerShellCommandLineParameter test variants used for PowerShell command-line parameter obfuscation and variation analysis.
+references:
+    - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1059.001/T1059.001.md
+author: Internal SOC Engineering
+date: 2026/10/11
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    product: windows
+    service: powershell
+detection:
+    selection:
+        ScriptBlockText|contains:
+            - 'Out-ATHPowerShellCommandLineParameter'
+            - '-CommandLineSwitchType'
+    condition: selection
+falsepositives:
+    - Authorized penetration testing
+    - Atomic Red Team local emulation execution
+level: medium

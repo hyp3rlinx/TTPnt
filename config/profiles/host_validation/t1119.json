@@ -1,0 +1,50 @@
+{
+  "profile_id": "profile_t1119",
+  "name": "T1119: Automated Collection",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1119.",
+  "technique_ids": [
+    "T1119"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1119",
+      "technique_name": "Automated Collection",
+      "name": "Automated Collection Command Prompt",
+      "auto_generated_guid": "cb379146-53f1-43e0-b884-7ce2c635ff5b",
+      "executor": "command_prompt",
+      "command": "mkdir %temp%\\T1119_command_prompt_collection >nul 2>&1\ndir c: /b /s .docx | findstr /e .docx\nfor /R c:\\ %f in (*.docx) do copy /Y %f %temp%\\T1119_command_prompt_collection\n"
+    },
+    {
+      "technique_id": "T1119",
+      "technique_name": "Automated Collection",
+      "name": "Automated Collection PowerShell",
+      "auto_generated_guid": "634bd9b9-dc83-4229-b19f-7f83ba9ad313",
+      "executor": "powershell",
+      "command": "New-Item -Path $env:TEMP\\T1119_powershell_collection -ItemType Directory -Force | Out-Null\nGet-ChildItem -Recurse -Include *.doc | % {Copy-Item $_.FullName -destination $env:TEMP\\T1119_powershell_collection}\n"
+    },
+    {
+      "technique_id": "T1119",
+      "technique_name": "Automated Collection",
+      "name": "Recon information for export with PowerShell",
+      "auto_generated_guid": "c3f6d794-50dd-482f-b640-0384fbb7db26",
+      "executor": "powershell",
+      "command": "Get-Service > $env:TEMP\\T1119_1.txt\nGet-ChildItem Env: > $env:TEMP\\T1119_2.txt\nGet-Process > $env:TEMP\\T1119_3.txt\n"
+    },
+    {
+      "technique_id": "T1119",
+      "technique_name": "Automated Collection",
+      "name": "Recon information for export with Command Prompt",
+      "auto_generated_guid": "aa1180e2-f329-4e1e-8625-2472ec0bfaf3",
+      "executor": "command_prompt",
+      "command": "sc query type=service > %TEMP%\\T1119_1.txt\ndoskey /history > %TEMP%\\T1119_2.txt\nwmic process list > %TEMP%\\T1119_3.txt\ntree C:\\AtomicRedTeam\\atomics > %TEMP%\\T1119_4.txt\n"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+technique_id: T1564.006
+name: Run Virtual Instance
+platform: windows
+tests:
+- name: Register Portable Virtualbox
+  description: "ransomware payloads via virtual machines (VM). \n[Maze ransomware](https://threatpost.com/maze-ransomware-ragnar-locker-virtual-machine/159350/)"
+  command: '"C:\Program Files\Oracle\VirtualBox\VBoxSVC.exe" /reregserver
+
+    regsvr32 /S "C:\Program Files\Oracle\VirtualBox\VboxC.dll"
+
+    rundll32 "C:\Program Files\Oracle\VirtualBox\VBoxRT.dll,RTR3Init"
+
+    sc create VBoxDRV binpath= "C:\Program Files\Oracle\VirtualBox\drivers\VboxDrv.sys"
+    type= kernel start= auto error= normal displayname= PortableVBoxDRV
+
+    sc start VBoxDRV
+
+    '
+  cleanup: 'sc stop VBoxDRV
+
+    sc delete VBoxDRV
+
+    regsvr32 /u /S "C:\Program Files\Oracle\VirtualBox\VboxC.dll"
+
+    msiexec /x "#{msi_file_path}" /qn
+
+    '
+  input_arguments:
+    msi_file_path:
+      description: Path to the MSI file
+      type: path
+      default: PathToAtomicsFolder\T1564.006\bin\Virtualbox_52.msi
+    cab_file_path:
+      description: Path to the CAB file
+      type: path
+      default: PathToAtomicsFolder\T1564.006\bin\common.cab
+- name: Create and start VirtualBox virtual machine
+  description: 'Create a simple VirtualBox VM and start up the machine
+
+    Cleanup command stops and deletes the newly created VM and associated files
+
+    https://www.virtualbox.org/manual/ch08.html#vboxmanage-startvm
+
+    https://news.sophos.com/en-us/2020/05/21/ragnar-locker-ransomware-deploys-virtual-machine-to-dodge-security/
+
+    https://attack.mitre.org/techniques/T1564/006/'
+  command: '"#{vboxmanage_exe}" createvm --name "#{vm_name}" --register
+
+    "#{vboxmanage_exe}" modifyvm "#{vm_name}" --firmware efi
+
+    "#{vboxmanage_exe}" startvm "#{vm_name}"
+
+    '
+  cleanup: '"#{vboxmanage_exe}" controlvm "#{vm_name}" poweroff
+
+    "#{vboxmanage_exe}" unregistervm "#{vm_name}" --delete'
+  input_arguments:
+    vm_name:
+      description: Name of the new virtual machine
+      type: string
+      default: Atomic VM
+    virtualbox_exe:
+      description: Path to the VirtualBox executable
+      type: path
+      default: C:\Program Files\Oracle\VirtualBox\VirtualBox.exe
+    vboxmanage_exe:
+      description: Path to the executable for VBoxManage, the command-line interface
+        to VirtualBox
+      type: path
+      default: C:\Program Files\Oracle\VirtualBox\VBoxManage.exe
+    virtualbox_download:
+      description: URL for the current installer for the Windows version of VirtualBox,
+        as of March 2022
+      type: url
+      default: https://download.virtualbox.org/virtualbox/6.1.32/VirtualBox-6.1.32-149290-Win.exe
+    virtualbox_installer:
+      description: Executable for the Virtualbox installer
+      type: string
+      default: VirtualBox-6.1.32-149290-Win.exe
+- name: Create and start Hyper-V virtual machine
+  description: 'Create a simple Hyper-V VM (Windows native hypervisor) and start up
+    the machine
+
+    Cleanup command stops and deletes the newly created VM
+
+    https://docs.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v
+
+    https://embracethered.com/blog/posts/2020/shadowbunny-virtual-machine-red-teaming-technique/
+
+    https://attack.mitre.org/techniques/T1564/006/'
+  command: '$VM = "#{vm_name}"
+
+    New-VM -Name $VM -Generation 2
+
+    Set-VMFirmware $VM -EnableSecureBoot Off
+
+    Start-VM $VM'
+  cleanup: 'Stop-VM $VM -Force
+
+    Remove-VM $VM -Force'
+  input_arguments:
+    vm_name:
+      description: Name of the new virtual machine
+      type: string
+      default: Atomic VM

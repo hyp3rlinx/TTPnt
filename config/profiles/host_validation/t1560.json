@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1560",
+  "name": "T1560: Archive Collected Data",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1560.",
+  "technique_ids": [
+    "T1560"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1560",
+      "technique_name": "Archive Collected Data",
+      "name": "Compress Data for Exfiltration With PowerShell",
+      "auto_generated_guid": "41410c60-614d-4b9d-b66e-b0192dd9c597",
+      "executor": "powershell",
+      "command": "dir #{input_file} -Recurse | Compress-Archive -DestinationPath #{output_file}\n"
+    }
+  ]
+}

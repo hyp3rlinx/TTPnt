@@ -1,0 +1,48 @@
+technique_id: T1039
+name: Data from Network Shared Drive
+platform: windows
+tests:
+- name: Copy a sensitive File over Administrative share with copy
+  description: 'Copy from sensitive File from the c$ of another LAN computer with
+    copy cmd
+
+    https://twitter.com/SBousseaden/status/1211636381086339073'
+  command: copy \\#{remote}\C$\#{share_file} %TEMP%\#{local_file}
+  cleanup: 'del \\#{remote}\C$\#{share_file}
+
+    del %TEMP%\#{local_file}'
+  input_arguments:
+    remote:
+      description: Remote server name
+      type: string
+      default: 127.0.0.1
+    share_file:
+      description: Remote Path to the file
+      type: path
+      default: Windows\temp\Easter_Bunny.password
+    local_file:
+      description: Local name
+      type: string
+      default: Easter_egg.password
+- name: Copy a sensitive File over Administrative share with Powershell
+  description: 'Copy from sensitive File from the c$ of another LAN computer with
+    powershell
+
+    https://twitter.com/SBousseaden/status/1211636381086339073'
+  command: copy-item -Path "\\#{remote}\C$\#{share_file}" -Destination "$Env:TEMP\#{local_file}"
+  cleanup: 'Remove-Item -Path "\\#{remote}\C$\#{share_file}"
+
+    Remove-Item -Path "$Env:TEMP\#{local_file}"'
+  input_arguments:
+    remote:
+      description: Remote server name
+      type: string
+      default: 127.0.0.1
+    share_file:
+      description: Remote Path to the file
+      type: path
+      default: Windows\temp\Easter_Bunny.password
+    local_file:
+      description: Local name
+      type: string
+      default: Easter_egg.password

@@ -1,0 +1,95 @@
+{
+  "profile_id": "profile_t1518_001",
+  "name": "T1518.001: Software Discovery: Security Software Discovery",
+  "tactical_phase": "Discovery",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1518.001.",
+  "technique_ids": [
+    "T1518.001"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1518.001",
+      "technique_name": "Software Discovery: Security Software Discovery",
+      "name": "Security Software Discovery",
+      "auto_generated_guid": "f92a380f-ced9-491f-b338-95a991418ce2",
+      "executor": "command_prompt",
+      "command": "netsh.exe advfirewall  show allprofiles \nnetsh.exe advfirewall firewall dump\nnetsh.exe advfirewall show currentprofile\nnetsh.exe advfirewall firewall show rule name=all\nnetsh.exe firewall show state\nnetsh.exe firewall show config\nsc query windefend\npowershell.exe /c \"Get-Process | Where-Object { $_.ProcessName -eq 'Sysmon' }\"\npowershell.exe /c \"Get-Service | where-object {$_.DisplayName -like '*sysm*'}\"\npowershell.exe /c \"Get-CimInstance Win32_Service -Filter 'Description = ''System Monitor service'''\"\ntasklist.exe\ntasklist.exe | findstr /i virus\ntasklist.exe | findstr /i cb\ntasklist.exe | findstr /i defender\ntasklist.exe | findstr /i cylance\ntasklist.exe | findstr /i mc\ntasklist.exe | findstr /i \"virus cb defender cylance mc\"\n"
+    },
+    {
+      "technique_id": "T1518.001",
+      "technique_name": "Software Discovery: Security Software Discovery",
+      "name": "Security Software Discovery - powershell",
+      "auto_generated_guid": "7f566051-f033-49fb-89de-b6bacab730f0",
+      "executor": "powershell",
+      "command": "get-process | ?{$_.Description -like \"*virus*\"}\nget-process | ?{$_.Description -like \"*carbonblack*\"}\nget-process | ?{$_.Description -like \"*defender*\"}\nget-process | ?{$_.Description -like \"*cylance*\"}\nget-process | ?{$_.Description -like \"*mc*\"}\nget-process | ?{$_.ProcessName -like \"*mc*\"}\nget-process | Where-Object { $_.ProcessName -eq \"Sysmon\" }\n"
+    },
+    {
+      "technique_id": "T1518.001",
+      "technique_name": "Software Discovery: Security Software Discovery",
+      "name": "Security Software Discovery - Sysmon Service",
+      "auto_generated_guid": "fe613cf3-8009-4446-9a0f-bc78a15b66c9",
+      "executor": "command_prompt",
+      "command": "fltmc.exe | findstr.exe 385201\n"
+    },
+    {
+      "technique_id": "T1518.001",
+      "technique_name": "Software Discovery: Security Software Discovery",
+      "name": "Security Software Discovery - AV Discovery via WMI",
+      "auto_generated_guid": "1553252f-14ea-4d3b-8a08-d7a4211aa945",
+      "executor": "command_prompt",
+      "command": "wmic.exe /Namespace:\\\\root\\SecurityCenter2 Path AntiVirusProduct Get displayName /Format:List"
+    },
+    {
+      "technique_id": "T1518.001",
+      "technique_name": "Software Discovery: Security Software Discovery",
+      "name": "Security Software Discovery - AV Discovery via Get-CimInstance and Get-WmiObject cmdlets",
+      "auto_generated_guid": "015cd268-996e-4c32-8347-94c80c6286ee",
+      "executor": "command_prompt",
+      "command": "powershell Get-CimInstance -Namespace root/securityCenter2 -classname antivirusproduct\npowershell Get-WmiObject -Namespace root\\securitycenter2 -Class antivirusproduct\n"
+    },
+    {
+      "technique_id": "T1518.001",
+      "technique_name": "Software Discovery: Security Software Discovery",
+      "name": "Security Software Discovery - Windows Defender Enumeration",
+      "auto_generated_guid": "d3415a0e-66ef-429b-acf4-a768876954f6",
+      "executor": "powershell",
+      "command": "Get-Service WinDefend #check the service state of Windows Defender\nGet-MpComputerStatus #provides the current status of security solution elements, including Anti-Spyware, Antivirus, LoavProtection, Real-time protection, etc\nGet-MpThreat #threats details that have been detected using MS Defender\n"
+    },
+    {
+      "technique_id": "T1518.001",
+      "technique_name": "Software Discovery: Security Software Discovery",
+      "name": "Security Software Discovery - Windows Firewall Enumeration",
+      "auto_generated_guid": "9dca5a1d-f78c-4a8d-accb-d6de67cfed6b",
+      "executor": "powershell",
+      "command": "Get-NetFirewallProfile | Format-Table Name, Enabled\nGet-NetFirewallSetting\nGet-NetFirewallRule | select DisplayName, Enabled, Description\n"
+    },
+    {
+      "technique_id": "T1518.001",
+      "technique_name": "Software Discovery: Security Software Discovery",
+      "name": "Get Windows Defender exclusion settings using WMIC",
+      "auto_generated_guid": "e31564c8-4c60-40cd-a8f4-9261307e8336",
+      "executor": "command_prompt",
+      "command": "wmic /Node:localhost /Namespace:\\\\root\\Microsoft\\Windows\\Defender Path MSFT_MpPreference Get /format:list | findstr /i /C:\"DisableRealtimeMonitoring\" /C:\"ExclusionPath\" /C:\"ExclusionExtension\" /C:\"ExclusionProcess\"\n"
+    },
+    {
+      "technique_id": "T1518.001",
+      "technique_name": "Software Discovery: Security Software Discovery",
+      "name": "Enumerate Windows Defender exclusion paths via MpCmdRun.exe",
+      "auto_generated_guid": "8eb337ee-fa17-4da7-890a-0204ea470718",
+      "executor": "powershell",
+      "command": "\"#{exclusion_paths}\".Split(\",\") | ForEach-Object {\n  $path = $_.Trim()\n  if ($path) {\n    & \"#{mpcmdrun_path}\" -Scan -ScanType 3 -File \"$path\\|*\"\n  }\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+technique_id: T1074.001
+name: 'Data Staged: Local Data Staging'
+platform: windows
+tests:
+- name: Stage data from Discovery.bat
+  description: 'Utilize powershell to download discovery.bat and save to a local file.
+    This emulates an attacker downloading data collection tools onto the host. Upon
+    execution,
+
+    verify that the file is saved in the temp directory.'
+  command: 'Invoke-WebRequest "https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1074.001/src/Discovery.bat"
+    -OutFile #{output_file}
+
+    '
+  cleanup: 'Remove-Item -Force #{output_file} -ErrorAction Ignore
+
+    '
+  input_arguments:
+    output_file:
+      description: Location to save downloaded discovery.bat file
+      type: path
+      default: $env:TEMP\discovery.bat
+- name: Zip a Folder with PowerShell for Staging in Temp
+  description: 'Use living off the land tools to zip a file and stage it in the Windows
+    temporary folder for later exfiltration. Upon execution, Verify that a zipped
+    folder named Folder_to_zip.zip
+
+    was placed in the temp directory.'
+  command: 'Compress-Archive -Path "#{input_file}" -DestinationPath #{output_file}
+    -Force
+
+    '
+  cleanup: 'Remove-Item -Path #{output_file} -ErrorAction Ignore
+
+    '
+  input_arguments:
+    output_file:
+      description: Location to save zipped file or folder
+      type: path
+      default: $env:TEMP\Folder_to_zip.zip
+    input_file:
+      description: Location of file or folder to zip
+      type: path
+      default: PathToAtomicsFolder\T1074.001\bin\Folder_to_zip

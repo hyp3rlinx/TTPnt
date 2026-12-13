@@ -1,0 +1,20 @@
+title: PowerShell Profile Modification for Persistence
+id: b5b78988-486d-4a80-b991-930eff3ff8bf
+status: test
+description: Detects the creation or modification of a PowerShell profile script, which can be leveraged for persistence.
+references:
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/file/file_event/file_event_win_susp_powershell_profile.yml
+tags:
+    - attack.t1546
+    - attack.t1546.013
+    - attack.persistence
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        TargetFilename|contains:
+            - '\WindowsPowerShell\profile.ps1'
+            - '\Microsoft.PowerShell_profile.ps1'
+    condition: selection
+level: medium

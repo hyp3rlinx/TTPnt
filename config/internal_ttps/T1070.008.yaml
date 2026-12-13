@@ -1,0 +1,41 @@
+technique_id: T1070.008
+name: 'Email Collection: Mailbox Manipulation'
+platform: windows
+tests:
+- name: Copy and Delete Mailbox Data on Windows
+  description: Copies and deletes mail data on Windows
+  command: 'New-Item -Path "C:\Users\$env:USERNAME\AppData\Local\Comms\Unistore\data\copy"
+    -ItemType Directory -ErrorAction Ignore
+
+    Get-ChildItem -Path "C:\Users\$env:USERNAME\AppData\Local\Comms\Unistore\data"
+    -Exclude copy | ForEach-Object { Copy-Item -Path $_.FullName -Destination "C:\Users\$env:USERNAME\AppData\Local\Comms\Unistore\data\copy"
+    -Recurse -Force -ErrorAction Ignore }
+
+    Remove-Item -Path "C:\Users\$env:USERNAME\AppData\Local\Comms\Unistore\data\copy"
+    -Recurse -Force -ErrorAction Ignore
+
+    '
+  cleanup: 'Remove-Item -Path "C:\Users\$env:USERNAME\AppData\Local\Comms\Unistore\data\copy"
+    -Recurse -Force -ErrorAction Ignore
+
+    '
+  input_arguments: {}
+- name: Copy and Modify Mailbox Data on Windows
+  description: Copies and modifies mail data on Windows
+  command: 'New-Item -Path "C:\Users\$env:USERNAME\AppData\Local\Comms\Unistore\data\copy"
+    -ItemType Directory -ErrorAction Ignore
+
+    Get-ChildItem -Path "C:\Users\$env:USERNAME\AppData\Local\Comms\Unistore\data"
+    -Exclude copy | ForEach-Object { Copy-Item -Path $_.FullName -Destination "C:\Users\$env:USERNAME\AppData\Local\Comms\Unistore\data\copy"
+    -Recurse -Force -ErrorAction Ignore }
+
+    Get-ChildItem -Path "C:\Users\$env:USERNAME\AppData\Local\Comms\Unistore\data\copy"
+    -File | ForEach-Object { Add-Content -Path $_.FullName -Value "Modification for
+    Atomic Red Test" -ErrorAction Ignore }
+
+    '
+  cleanup: 'Remove-Item -Path "C:\Users\$env:USERNAME\AppData\Local\Comms\Unistore\data\copy"
+    -Recurse -Force -ErrorAction Ignore
+
+    '
+  input_arguments: {}

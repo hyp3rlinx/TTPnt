@@ -1,0 +1,21 @@
+technique_id: T1614
+name: System Location Discovery
+platform: windows
+tests:
+- name: Get geolocation info through IP-Lookup services using curl Windows
+  description: 'Get geolocation info through IP-Lookup services using curl Windows.
+    The default URL of the IP-Lookup service is https://ipinfo.io/. References: https://securelist.com/transparent-tribe-part-1/98127/
+    and https://news.sophos.com/en-us/2016/05/03/location-based-ransomware-threat-research/'
+  command: '#{curl_path} -k #{ip_lookup_url}
+
+    '
+  cleanup: ''
+  input_arguments:
+    ip_lookup_url:
+      description: URL of the IP-Lookup service
+      type: url
+      default: https://ipinfo.io/
+    curl_path:
+      description: path to curl.exe
+      type: path
+      default: C:\Windows\System32\Curl.exe

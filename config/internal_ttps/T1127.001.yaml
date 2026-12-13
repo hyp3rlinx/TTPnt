@@ -1,0 +1,46 @@
+technique_id: T1127.001
+name: 'Trusted Developer Utilities Proxy Execution: MSBuild'
+platform: windows
+tests:
+- name: MSBuild Bypass Using Inline Tasks (C#)
+  description: Executes the code in a project file using msbuild.exe. The default
+    C# project example file (T1127.001.csproj) will simply print "Hello From a Code
+    Fragment" and "Hello From a Class." to the screen.
+  command: '#{msbuildpath}\#{msbuildname} "#{filename}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    filename:
+      description: Location of the project file
+      type: path
+      default: PathToAtomicsFolder\T1127.001\src\T1127.001.csproj
+    msbuildpath:
+      description: Default location of MSBuild
+      type: path
+      default: C:\Windows\Microsoft.NET\Framework\v4.0.30319
+    msbuildname:
+      description: Default name of MSBuild
+      type: path
+      default: msbuild.exe
+- name: MSBuild Bypass Using Inline Tasks (VB)
+  description: Executes the code in a project file using msbuild.exe. The default
+    Visual Basic example file (vb.xml) will simply print "Hello from a Visual Basic
+    inline task!" to the screen.
+  command: '#{msbuildpath}\#{msbuildname} "#{filename}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    filename:
+      description: Location of the project file
+      type: path
+      default: PathToAtomicsFolder\T1127.001\src\vb.xml
+    msbuildpath:
+      description: Default location of MSBuild
+      type: path
+      default: C:\Windows\Microsoft.NET\Framework\v4.0.30319
+    msbuildname:
+      description: Default name of MSBuild
+      type: path
+      default: msbuild.exe

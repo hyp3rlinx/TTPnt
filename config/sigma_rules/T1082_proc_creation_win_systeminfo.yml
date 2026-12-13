@@ -1,0 +1,23 @@
+title: System Information Discovery Via Systeminfo.EXE
+id: 085288bf-a664-4f01-b5eb-d27878368f59
+status: test
+description: Detects execution of systeminfo.exe to gather detailed information about the system and operating system.
+references:
+    - https://github.com/redcanaryco/atomic-red-team/blob/1b24a7375276326e17e33e9d89ccbe344d95b58c/atomics/T1082/T1082.md
+author: Florian Roth (Nextron Systems)
+date: 2018/10/30
+modified: 2023/12/12
+tags:
+    - attack.discovery
+    - attack.t1082
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\systeminfo.exe'
+    condition: selection
+falsepositives:
+    - Inventory tool execution
+    - Administrative activity
+level: low

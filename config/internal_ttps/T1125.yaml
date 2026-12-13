@@ -1,0 +1,18 @@
+technique_id: T1125
+name: Video Capture
+platform: windows
+tests:
+- name: Registry artefact when application use webcam
+  description: '[can-you-track-processes-accessing-the-camera-and-microphone](https://svch0st.medium.com/can-you-track-processes-accessing-the-camera-and-microphone-7e6885b37072)'
+  command: 'reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam\NonPackaged\C:#Windows#Temp#atomic.exe
+    /v LastUsedTimeStart /t REG_BINARY /d a273b6f07104d601 /f
+
+    reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam\NonPackaged\C:#Windows#Temp#atomic.exe
+    /v LastUsedTimeStop /t REG_BINARY /d 96ef514b7204d601 /f
+
+    '
+  cleanup: 'reg DELETE HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam\NonPackaged\C:#Windows#Temp#atomic.exe
+    /f
+
+    '
+  input_arguments: {}

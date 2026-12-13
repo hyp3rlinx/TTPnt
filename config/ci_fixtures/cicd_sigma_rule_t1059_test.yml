@@ -1,0 +1,17 @@
+title: Test Rule for T1059 Delta Gate
+id: 12345678-1234-1234-1234-123456781234
+status: test
+description: Temporary test rule for validating local CI pre-push gate.
+author: Local Engineer
+references:
+  - internal testing
+logsource:
+  product: windows
+  service: powershell
+detection:
+  selection:
+    CommandLine|contains: 'cmd.exe'
+  condition: selection
+falsepositives:
+  - Unknown
+level: low# delta gate run

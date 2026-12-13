@@ -1,0 +1,20 @@
+technique_id: T1553.003
+name: 'Subvert Trust Controls: SIP and Trust Provider Hijacking'
+platform: windows
+tests:
+- name: SIP (Subject Interface Package) Hijacking via Custom DLL
+  description: "Registers a DLL that logs signature checks, mimicking SIP hijacking.\
+    \ This test uses a DLL from \nhttps://github.com/gtworek/PSBits/tree/master/SIP\
+    \ and registers it using regsvr32, thereby causing\nthe system to utilize it during\
+    \ signature checks, and logging said checks."
+  command: 'regsvr32.exe #{dll_payload}
+
+    '
+  cleanup: 'regsvr32.exe /u #{dll_payload}
+
+    '
+  input_arguments:
+    dll_payload:
+      description: Path to GTSIPProvider.dll
+      type: path
+      default: PathToAtomicsFolder\T1553.003\bin\GTSIPProvider.dll

@@ -1,0 +1,83 @@
+technique_id: T1217
+name: Browser Bookmark Discovery
+platform: windows
+tests:
+- name: List Google Chrome / Opera Bookmarks on Windows with powershell
+  description: 'Searches for Google Chrome''s and Opera''s Bookmarks file (on Windows
+    distributions) that contains bookmarks.
+
+    Upon execution, paths that contain bookmark files will be displayed.'
+  command: 'Get-ChildItem -Path C:\Users\ -Filter Bookmarks -Recurse -ErrorAction
+    SilentlyContinue -Force
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: List Google Chrome / Edge Chromium Bookmarks on Windows with command prompt
+  description: 'Searches for Google Chromes''s and Edge Chromium''s Bookmarks file
+    (on Windows distributions) that contains bookmarks.
+
+    Upon execution, paths that contain bookmark files will be displayed.'
+  command: 'where /R C:\Users\ Bookmarks
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: List Mozilla Firefox bookmarks on Windows with command prompt
+  description: 'Searches for Mozilla Firefox bookmarks file (on Windows distributions)
+    that contains bookmarks in a SQLITE database.
+
+    Upon execution, paths that contain bookmark files will be displayed.'
+  command: 'where /R C:\Users\ places.sqlite
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: List Internet Explorer Bookmarks using the command prompt
+  description: This test will list the bookmarks for Internet Explorer that are found
+    in the Favorites folder
+  command: 'dir /s /b %USERPROFILE%\Favorites
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Extract Edge Browsing History
+  description: This test will extract Microsoft Edge browser's history of current
+    user
+  command: '$URL_Regex = ''(htt(p|s))://([\w-]+\.)+[\w-]+(/[\w- ./?%&=]*)*?''
+
+    $History = Get-Content -Path "#{history_path}" | Select-String -AllMatches $URL_Regex
+    | ForEach-Object { $_.Matches.Value } | Sort -Unique
+
+    $History | Out-File -FilePath "#{dest_path}"
+
+    '
+  cleanup: 'Remove-Item -Path "#{dest_path}"
+
+    '
+  input_arguments:
+    history_path:
+      description: Microsoft Edge browser history file path
+      type: String
+      default: $Env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\History
+    dest_path:
+      description: Target file path to where the history to be extracted
+      type: String
+      default: $Env:USERPROFILE\Downloads\edgebrowsinghistory.txt
+- name: Extract chrome Browsing History
+  description: This test will extract browsing history of the chrome user
+  command: '$Username = (whoami).Split(''\'')[1]
+
+    $URL_Regex = ''(htt(p|s))://([\w-]+\.)+[\w-]+(/[\w- ./?%&=]*)*?''
+
+    $History = Get-Content -Path "$Env:systemdrive\Users\$UserName\AppData\Local\Google\Chrome\User
+    Data\Default\History" | Select-String -AllMatches $URL_Regex | ForEach-Object
+    { $_.Matches.Value } | Sort -Unique
+
+    $History | Out-File -FilePath "$Env:USERPROFILE\Downloads\chromebrowsinghistory.txt"
+
+    '
+  cleanup: 'Remove-Item -Path "$Env:USERPROFILE\Downloads\chromebrowsinghistory.txt"
+
+    '
+  input_arguments: {}

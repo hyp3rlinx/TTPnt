@@ -1,0 +1,24 @@
+title: Bypass UAC via Fodhelper.exe
+id: 7f741dcf-fc22-4759-87b4-9ae8376676a2
+status: test
+description: Identifies use of Fodhelper.exe to bypass User Account Control. Adversaries use this technique to execute privileged processes.
+references:
+  - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1548.002/T1548.002.md
+  - https://attack.mitre.org/techniques/T1548/002/
+author: E.M. Anhaus (originally from Atomic Blue Detections, Tony Lambert), oscd.community
+date: 2020/10/24
+modified: 2022/11/27
+tags:
+  - attack.defense-evasion
+  - attack.privilege-escalation
+  - attack.t1548.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith: '\fodhelper.exe'
+  condition: selection
+falsepositives:
+  - Legitimate use of fodhelper.exe utility by a legitimate user.
+level: high

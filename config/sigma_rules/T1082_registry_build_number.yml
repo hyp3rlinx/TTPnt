@@ -1,0 +1,27 @@
+title: Discovery Via Registry Queries
+id: 56980e12-416b-4813-80b2-73bc11497a7a
+status: test
+description: Detects the execution of reg.exe or similar commands to perform system, software, or configuration discovery via the registry.
+references:
+    - https://github.com/redcanaryco/atomic-red-team/blob/f339e7da7d05f6057fdfcdd3742bfcf365fee2a9/atomics/T1012/T1012.md
+author: SigmaHQ
+date: 2025-10-25
+tags:
+    - attack.discovery
+    - attack.t1012
+    - attack.t1082
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\reg.exe'
+        - OriginalFileName: 'reg.exe'
+    selection_cli:
+        CommandLine|contains:
+            - '\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+            - '\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'
+    condition: all of selection_*
+falsepositives:
+    - Legitimate administrative inventory or script execution.
+level: low

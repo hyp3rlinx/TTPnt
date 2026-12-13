@@ -1,0 +1,15 @@
+technique_id: T1689
+name: Downgrade Attack
+platform: windows
+tests:
+- name: PowerShell Version 2 Downgrade
+  description: Executes outdated PowerShell Version 2 which does not support security
+    features like AMSI. By default the native will attempt to execute the cmdlet Invoke-Mimikatz
+    whether it exists or not, as this cmdlet will be blocked by AMSI when active.
+  command: PowerShell -version 2 -command '#{v2_command}'
+  cleanup: ''
+  input_arguments:
+    v2_command:
+      description: Specify the command to execute with Version 2
+      type: string
+      default: Invoke-Mimikatz

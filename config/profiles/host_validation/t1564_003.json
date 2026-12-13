@@ -1,0 +1,41 @@
+{
+  "profile_id": "profile_t1564_003",
+  "name": "T1564.003: Hide Artifacts: Hidden Window",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1564.003.",
+  "technique_ids": [
+    "T1564.003"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1564.003",
+      "technique_name": "Hide Artifacts: Hidden Window",
+      "name": "Hidden Window",
+      "auto_generated_guid": "f151ee37-9e2b-47e6-80e4-550b9f999b7a",
+      "executor": "powershell",
+      "command": "Start-Process #{powershell_command}\n"
+    },
+    {
+      "technique_id": "T1564.003",
+      "technique_name": "Hide Artifacts: Hidden Window",
+      "name": "Headless Browser Accessing Mockbin",
+      "auto_generated_guid": "0ad9ab92-c48c-4f08-9b20-9633277c4646",
+      "executor": "command_prompt",
+      "command": "start \"\" #{browser} --headless --disable-gpu https://mockbin.org/bin/#{bin_id}\n"
+    },
+    {
+      "technique_id": "T1564.003",
+      "technique_name": "Hide Artifacts: Hidden Window",
+      "name": "Hidden Window-Conhost Execution",
+      "auto_generated_guid": "5510d22f-2595-4911-8456-4d630c978616",
+      "executor": "powershell",
+      "command": "conhost.exe --headless calc.exe\n"
+    }
+  ]
+}

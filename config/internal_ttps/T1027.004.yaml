@@ -1,0 +1,41 @@
+technique_id: T1027.004
+name: 'Obfuscated Files or Information: Compile After Delivery'
+platform: windows
+tests:
+- name: Compile After Delivery using csc.exe
+  description: 'Compile C# code using csc.exe binary used by .NET
+
+    Upon execution an exe named T1027.004.exe will be placed in the temp folder'
+  command: 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /out:#{output_file}
+    "#{input_file}"
+
+    '
+  cleanup: 'del #{output_file} >nul 2>&1
+
+    '
+  input_arguments:
+    output_file:
+      description: Output compiled binary
+      type: path
+      default: C:\Windows\Temp\T1027.004.exe
+    input_file:
+      description: C# code that launches calc.exe from a hidden cmd.exe Window
+      type: path
+      default: PathToAtomicsFolder\T1027.004\src\calc.cs
+- name: Dynamic C# Compile
+  description: "When C# is compiled dynamically, a .cmdline file will be created as\
+    \ a part of the process. \nCertain processes are not typically observed compiling\
+    \ C# code, but can do so without touching disk. This can be used to unpack a payload\
+    \ for execution.\nThe exe file that will be executed is named as T1027.004_DynamicCompile.exe\
+    \ is contained in the 'bin' folder of this native, and the source code to the\
+    \ file is in the 'src' folder.\nUpon execution, the exe will print 'T1027.004\
+    \ Dynamic Compile'."
+  command: 'Invoke-Expression "#{input_file}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    input_file:
+      description: exe program containing dynamically compiled C# code
+      type: path
+      default: PathToAtomicsFolder\T1027.004\bin\T1027.004_DynamicCompile.exe

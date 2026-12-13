@@ -1,0 +1,30 @@
+{
+  "scenario_id": "scenario-001",
+  "name": "Turla Persistence & Execution Chain",
+  "sequence": [
+    {
+      "step": 1,
+      "tech_id": "T1059.001",
+      "test_name": "PowerShell Command Execution",
+      "target_channel": "Microsoft-Windows-PowerShell/Operational",
+      "event_id": 4104,
+      "time_offset_seconds": 0
+    },
+    {
+      "step": 2,
+      "tech_id": "T1546.013",
+      "test_name": "Turla Malicious Powershell Profile for Persistence",
+      "target_channel": "Application",
+      "event_id": 4688,
+      "time_offset_seconds": 2
+    },
+    {
+      "step": 3,
+      "tech_id": "T1558.001",
+      "test_name": "Crafting Active Directory golden tickets with Rubeus",
+      "target_channel": "Security",
+      "event_id": 4768,
+      "time_offset_seconds": 5
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "invoke-mimikatz": "Mock execution of Invoke-Mimikatz (Credentials Dump)",
+  "invoke-bloodhound": "Mock execution of Invoke-BloodHound (AD Enumeration)",
+  "invoke-allchecks": "Mock execution of PowerUp AllChecks",
+  "get-bloodhounddata": "Mock execution of BloodHound Data Collection"
+}

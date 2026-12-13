@@ -1,0 +1,59 @@
+{
+  "profile_id": "profile_t1124",
+  "name": "T1124: System Time Discovery",
+  "tactical_phase": "Discovery",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1124.",
+  "technique_ids": [
+    "T1124"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1124",
+      "technique_name": "System Time Discovery",
+      "name": "System Time Discovery",
+      "auto_generated_guid": "20aba24b-e61f-4b26-b4ce-4784f763ca20",
+      "executor": "command_prompt",
+      "command": "net time \\\\#{computer_name}\nw32tm /tz\n"
+    },
+    {
+      "technique_id": "T1124",
+      "technique_name": "System Time Discovery",
+      "name": "System Time Discovery - PowerShell",
+      "auto_generated_guid": "1d5711d6-655c-4a47-ae9c-6503c74fa877",
+      "executor": "powershell",
+      "command": "Get-Date\n"
+    },
+    {
+      "technique_id": "T1124",
+      "technique_name": "System Time Discovery",
+      "name": "System Time Discovery W32tm as a Delay",
+      "auto_generated_guid": "d5d5a6b0-0f92-42d8-985d-47aafa2dd4db",
+      "executor": "command_prompt",
+      "command": "W32tm /stripchart /computer:localhost /period:5 /dataonly /samples:2\n"
+    },
+    {
+      "technique_id": "T1124",
+      "technique_name": "System Time Discovery",
+      "name": "System Time with Windows time Command",
+      "auto_generated_guid": "53ead5db-7098-4111-bb3f-563be390e72e",
+      "executor": "command_prompt",
+      "command": "time\n"
+    },
+    {
+      "technique_id": "T1124",
+      "technique_name": "System Time Discovery",
+      "name": "Discover System Time Zone via Registry",
+      "auto_generated_guid": "25c5d1f1-a24b-494a-a6c5-5f50a1ae7f47",
+      "executor": "command_prompt",
+      "command": "reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation\" /v TimeZoneKeyName\n"
+    }
+  ]
+}

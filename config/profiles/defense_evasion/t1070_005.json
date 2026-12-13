@@ -1,0 +1,59 @@
+{
+  "profile_id": "profile_t1070_005",
+  "name": "T1070.005: Indicator Removal on Host: Network Share Connection Removal",
+  "tactical_phase": "Defense Evasion",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1070.005.",
+  "technique_ids": [
+    "T1070.005"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1070.005",
+      "technique_name": "Indicator Removal on Host: Network Share Connection Removal",
+      "name": "Add Network Share",
+      "auto_generated_guid": "14c38f32-6509-46d8-ab43-d53e32d2b131",
+      "executor": "command_prompt",
+      "command": "net use c: #{share_name}\nnet share test=#{share_name} /REMARK:\"test share\" /CACHE:No\n"
+    },
+    {
+      "technique_id": "T1070.005",
+      "technique_name": "Indicator Removal on Host: Network Share Connection Removal",
+      "name": "Remove Network Share",
+      "auto_generated_guid": "09210ad5-1ef2-4077-9ad3-7351e13e9222",
+      "executor": "command_prompt",
+      "command": "net share #{share_name} /delete\n"
+    },
+    {
+      "technique_id": "T1070.005",
+      "technique_name": "Indicator Removal on Host: Network Share Connection Removal",
+      "name": "Remove Network Share PowerShell",
+      "auto_generated_guid": "0512d214-9512-4d22-bde7-f37e058259b3",
+      "executor": "powershell",
+      "command": "Remove-SmbShare -Name #{share_name}\nRemove-FileShare -Name #{share_name}\n"
+    },
+    {
+      "technique_id": "T1070.005",
+      "technique_name": "Indicator Removal on Host: Network Share Connection Removal",
+      "name": "Disable Administrative Share Creation at Startup",
+      "auto_generated_guid": "99c657aa-ebeb-4179-a665-69288fdd12b8",
+      "executor": "command_prompt",
+      "command": "reg add \"HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\" /v AutoShareServer /t REG_DWORD /d 0 /f\nreg add \"HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\" /v AutoShareWks /t REG_DWORD /d 0 /f\n"
+    },
+    {
+      "technique_id": "T1070.005",
+      "technique_name": "Indicator Removal on Host: Network Share Connection Removal",
+      "name": "Remove Administrative Shares",
+      "auto_generated_guid": "4299eff5-90f1-4446-b2f3-7f4f5cfd5d62",
+      "executor": "command_prompt",
+      "command": "for %i in (C$ IPC$ ADMIN$) do net share %i /delete"
+    }
+  ]
+}

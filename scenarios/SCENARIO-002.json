@@ -1,0 +1,13 @@
+{
+  "scenario_id": "SCENARIO-002",
+  "name": "T1082 Discovery Check",
+  "description": "",
+  "sequence": [
+    {
+      "step": 1,
+      "tech_id": "T1082",
+      "test_name": "System Information Discovery",
+      "time_offset_seconds": 2
+    }
+  ]
+}

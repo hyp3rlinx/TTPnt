@@ -1,0 +1,130 @@
+technique_id: T1057
+name: Process Discovery
+platform: windows
+tests:
+- name: Process Discovery - tasklist
+  description: 'Utilize tasklist to identify processes.
+
+
+    Upon successful execution, cmd.exe will execute tasklist.exe to list processes.
+    Output will be via stdout.'
+  command: 'tasklist
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Process Discovery - Get-Process
+  description: 'Utilize Get-Process PowerShell cmdlet to identify processes.
+
+
+    Upon successful execution, powershell.exe will execute Get-Process to list processes.
+    Output will be via stdout.'
+  command: 'Get-Process
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Process Discovery - get-wmiObject
+  description: 'Utilize get-wmiObject PowerShell cmdlet to identify processes.
+
+
+    Upon successful execution, powershell.exe will execute get-wmiObject to list processes.
+    Output will be via stdout.'
+  command: 'get-wmiObject -class Win32_Process
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Process Discovery - wmic process
+  description: 'Utilize windows management instrumentation to identify processes.
+
+
+    Upon successful execution, WMIC will execute process to list processes. Output
+    will be via stdout.'
+  command: 'wmic process get /format:list
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Discover Specific Process - tasklist
+  description: "Adversaries may use command line tools to discover specific processes\
+    \ in preparation of further attacks. \nExamples of this could be discovering the\
+    \ PID of lsass.exe to dump its memory or discovering whether specific security\
+    \ processes (e.g. AV or EDR) are running."
+  command: 'tasklist | findstr #{process_to_enumerate}
+
+    '
+  cleanup: ''
+  input_arguments:
+    process_to_enumerate:
+      description: Process name string to search for.
+      type: string
+      default: lsass
+- name: Process Discovery - Process Hacker
+  description: Process Hacker can be exploited to infiltrate system processes, identify
+    weak points, or achieve unauthorized control over systems. However, its malicious
+    use can often be flagged by security defenses, rendering it a perilous tool for
+    illegitimate purposes.
+  command: Start-Process -FilePath "$Env:ProgramFiles\Process Hacker 2\#{processhacker_exe}"
+  cleanup: ''
+  input_arguments:
+    processhacker_exe:
+      description: Process hacker installation executables.
+      type: string
+      default: ProcessHacker.exe
+- name: Process Discovery - PC Hunter
+  description: PC Hunter is a toolkit with access to hundreds of settings including
+    kernels, kernel modules, processes, network, startup, and more. When abused, this
+    tool can allow threat actors to effectively access sensitive processes, collect
+    system information, and terminate security software.
+  command: Start-Process -FilePath "C:\Temp\ExternalPayloads\PCHunter_free\#{pchunter64_exe}"
+  cleanup: ''
+  input_arguments:
+    pchunter64_exe:
+      description: Process hacker installation executables.
+      type: string
+      default: PChunter64.exe
+- name: Launch Taskmgr from cmd to View running processes
+  description: 'An adverary may launch taskmgr.exe with the /7 switch via command
+    prompt to view processes running on the system.
+
+    [Reference](https://github.com/trellix-enterprise/ac3-threat-sightings/blob/main/sightings/Sightings_Conti_Ransomware.yml)'
+  command: 'taskmgr.exe /7
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Check Process Token Elevation via GetTokenInformation
+  description: 'Uses C# P/Invoke to call OpenProcessToken and GetTokenInformation
+    with TokenElevation
+
+    to discover whether the current process is running with elevated privileges. Adversaries
+
+    use this API-level check to determine their privilege context before deciding
+    whether
+
+    to attempt privilege escalation. Turla''s ApolloShadow does this to determine
+    its path of execution.
+
+
+    Reference: https://www.microsoft.com/en-us/security/blog/2025/07/31/frozen-in-transit-secret-blizzards-aitm-campaign-against-diplomats/'
+  command: "Add-Type -TypeDefinition @'\nusing System;\nusing System.Runtime.InteropServices;\n\
+    \npublic class TokenElevationCheck\n{\n    [DllImport(\"advapi32.dll\", SetLastError\
+    \ = true)]\n    static extern bool OpenProcessToken(IntPtr ProcessHandle, uint\
+    \ DesiredAccess, out IntPtr TokenHandle);\n\n    [DllImport(\"advapi32.dll\",\
+    \ SetLastError = true)]\n    static extern bool GetTokenInformation(IntPtr TokenHandle,\
+    \ int TokenInformationClass, out int TokenInformation, int TokenInformationLength,\
+    \ out int ReturnLength);\n\n    [DllImport(\"kernel32.dll\")]\n    static extern\
+    \ IntPtr GetCurrentProcess();\n\n    [DllImport(\"kernel32.dll\", SetLastError\
+    \ = true)]\n    static extern bool CloseHandle(IntPtr hObject);\n\n    const uint\
+    \ TOKEN_QUERY = 0x0008;\n    const int TokenElevationType = 18;\n\n    public\
+    \ static void Check()\n    {\n        IntPtr hToken;\n        if (!OpenProcessToken(GetCurrentProcess(),\
+    \ TOKEN_QUERY, out hToken))\n        {\n            Console.WriteLine(\"OpenProcessToken\
+    \ failed: \" + Marshal.GetLastWin32Error());\n            return;\n        }\n\
+    \n        int elevationType, returnLength;\n        if (GetTokenInformation(hToken,\
+    \ TokenElevationType, out elevationType, 4, out returnLength))\n        {\n  \
+    \          string[] labels = { \"\", \"Default\", \"Full\", \"Limited\" };\n \
+    \           Console.WriteLine(\"TokenElevationType: \" + labels[elevationType]);\n\
+    \        }\n\n\n        CloseHandle(hToken);\n    }\n}\n'@\n[TokenElevationCheck]::Check()\n"
+  cleanup: ''
+  input_arguments: {}

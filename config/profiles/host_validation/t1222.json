@@ -1,0 +1,41 @@
+{
+  "profile_id": "profile_t1222",
+  "name": "T1222: File and Directory Permissions Modification",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1222.",
+  "technique_ids": [
+    "T1222"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1222",
+      "technique_name": "File and Directory Permissions Modification",
+      "name": "Enable Local and Remote Symbolic Links via fsutil",
+      "auto_generated_guid": "6c4ac96f-d4fa-44f4-83ca-56d8f4a55c02",
+      "executor": "command_prompt",
+      "command": "fsutil behavior set SymlinkEvaluation R2L:1\nfsutil behavior set SymlinkEvaluation R2R:1\n"
+    },
+    {
+      "technique_id": "T1222",
+      "technique_name": "File and Directory Permissions Modification",
+      "name": "Enable Local and Remote Symbolic Links via reg.exe",
+      "auto_generated_guid": "78bef0d4-57fb-417d-a67a-b75ae02ea3ab",
+      "executor": "command_prompt",
+      "command": "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v SymlinkRemoteToLocalEvaluation /t REG_DWORD /d \"1\" /f\nreg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\" /v SymlinkRemoteToRemoteEvaluation /t REG_DWORD /d \"1\" /f\n"
+    },
+    {
+      "technique_id": "T1222",
+      "technique_name": "File and Directory Permissions Modification",
+      "name": "Enable Local and Remote Symbolic Links via Powershell",
+      "auto_generated_guid": "6cd715aa-20ac-4be1-a8f1-dda7bae160bd",
+      "executor": "powershell",
+      "command": "New-ItemProperty -Path HKLM:\\Software\\Policies\\Microsoft\\Windows\\Filesystems\\NTFS -Name SymlinkRemoteToLocalEvaluation -PropertyType DWORD -Value 1 -Force -ErrorAction Ignore\nNew-ItemProperty -Path HKLM:\\Software\\Policies\\Microsoft\\Windows\\Filesystems\\NTFS -Name SymlinkRemoteToRemoteEvaluation -PropertyType DWORD -Value 1 -Force -ErrorAction Ignore\n"
+    }
+  ]
+}

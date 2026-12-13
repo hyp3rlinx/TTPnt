@@ -1,0 +1,32 @@
+{
+  "profile_id": "profile_t1074_001",
+  "name": "T1074.001: Data Staged: Local Data Staging",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1074.001.",
+  "technique_ids": [
+    "T1074.001"
+  ],
+  "chain_sequence": [
+    1,
+    2
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1074.001",
+      "technique_name": "Data Staged: Local Data Staging",
+      "name": "Stage data from Discovery.bat",
+      "auto_generated_guid": "107706a5-6f9f-451a-adae-bab8c667829f",
+      "executor": "powershell",
+      "command": "Invoke-WebRequest \"https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1074.001/src/Discovery.bat\" -OutFile #{output_file}\n"
+    },
+    {
+      "technique_id": "T1074.001",
+      "technique_name": "Data Staged: Local Data Staging",
+      "name": "Zip a Folder with PowerShell for Staging in Temp",
+      "auto_generated_guid": "a57fbe4b-3440-452a-88a7-943531ac872a",
+      "executor": "powershell",
+      "command": "Compress-Archive -Path \"#{input_file}\" -DestinationPath #{output_file} -Force\n"
+    }
+  ]
+}

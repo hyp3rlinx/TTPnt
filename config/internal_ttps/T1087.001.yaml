@@ -1,0 +1,54 @@
+technique_id: T1087.001
+name: 'Account Discovery: Local Account'
+platform: windows
+tests:
+- name: Enumerate all accounts on Windows (Local)
+  description: 'Enumerate all accounts
+
+    Upon execution, multiple enumeration commands will be run and their output displayed
+    in the PowerShell session'
+  command: 'net user
+
+    dir c:\Users\
+
+    cmdkey.exe /list
+
+    net localgroup "Users"
+
+    net localgroup
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Enumerate all accounts via PowerShell (Local)
+  description: Enumerate all accounts via PowerShell. Upon execution, lots of user
+    account and group information will be displayed.
+  command: 'net user
+
+    get-localuser
+
+    get-localgroupmember -group Users
+
+    cmdkey.exe /list
+
+    ls C:/Users
+
+    get-childitem C:\Users\
+
+    dir C:\Users\
+
+    get-localgroup
+
+    net localgroup
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Enumerate logged on users via CMD (Local)
+  description: Enumerate logged on users. Upon execution, logged on users will be
+    displayed.
+  command: 'query user
+
+    '
+  cleanup: ''
+  input_arguments: {}

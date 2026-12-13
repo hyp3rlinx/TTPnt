@@ -1,0 +1,24 @@
+title: Volume Shadow Copy Enumeration via Vssadmin
+id: 3a2f8b12-9c4d-4e5f-8a12-123456789abc
+status: experimental
+description: Detects enumeration of volume shadow copies using vssadmin.exe list shadows.
+references:
+    - https://attack.mitre.org/techniques/T1082/
+author: TTPnt Engineering
+date: 2026-10-27
+tags:
+    - attack.discovery
+    - attack.t1082
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\vssadmin.exe'
+        CommandLine|contains:
+            - 'list'
+            - 'shadows'
+    condition: selection
+falsepositives:
+    - Legitimate administrative backup checks.
+level: low

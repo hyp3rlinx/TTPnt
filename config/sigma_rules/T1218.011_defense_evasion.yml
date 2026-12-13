@@ -1,0 +1,29 @@
+title: Suspicious Rundll32 Script Execution or Network Pattern
+id: 5b778736-1e96-48c5-9252-78d911b34c51
+status: test
+description: Detects suspicious rundll32.exe execution involving script protocols or URL references, indicative of defense evasion via proxy execution.
+references:
+    - https://attack.mitre.org/techniques/T1218/011/
+author: SigmaHQ
+date: 2021/08/26
+modified: 2023/12/12
+tags:
+    - attack.defense_evasion
+    - attack.t1218.011
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\rundll32.exe'
+    selection_cli:
+        CommandLine|contains:
+            - 'javascript:'
+            - 'vbscript:'
+            - 'http://'
+            - 'https://'
+            - 'ftp://'
+    condition: selection_img and selection_cli
+falsepositives:
+    - Legitimate software updates or administrative scripts utilizing rundll32.
+level: high

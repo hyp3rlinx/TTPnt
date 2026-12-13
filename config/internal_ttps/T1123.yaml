@@ -1,0 +1,32 @@
+technique_id: T1123
+name: Audio Capture
+platform: windows
+tests:
+- name: using device audio capture commandlet
+  description: 'Uses AudioDeviceCmdlets to set the default recording device and simulate
+    audio capture.
+
+    Module repo: [AudioDeviceCmdlets](https://github.com/frgnca/AudioDeviceCmdlets)'
+  command: '$mic = Get-AudioDevice -Recording
+
+    Set-AudioDevice -ID $mic.ID
+
+    Start-Sleep -Seconds 5
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Registry artefact when application use microphone
+  description: '[can-you-track-processes-accessing-the-camera-and-microphone](https://svch0st.medium.com/can-you-track-processes-accessing-the-camera-and-microphone-7e6885b37072)'
+  command: 'reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\NonPackaged\C:#Windows#Temp#atomic.exe
+    /v LastUsedTimeStart /t REG_BINARY /d a273b6f07104d601 /f
+
+    reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\NonPackaged\C:#Windows#Temp#atomic.exe
+    /v LastUsedTimeStop /t REG_BINARY /d 96ef514b7204d601 /f
+
+    '
+  cleanup: 'reg DELETE HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\NonPackaged\C:#Windows#Temp#atomic.exe
+    /f
+
+    '
+  input_arguments: {}

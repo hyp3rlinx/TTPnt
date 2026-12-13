@@ -1,0 +1,32 @@
+{
+  "profile_id": "profile_t1068",
+  "name": "T1068: Exploitation for Privilege Escalation",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1068.",
+  "technique_ids": [
+    "T1068"
+  ],
+  "chain_sequence": [
+    1,
+    2
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1068",
+      "technique_name": "Exploitation for Privilege Escalation",
+      "name": "Scattered Spider BYOVD (CVE-2015-2291 for Intel Ethernet Diagnostics Driver)",
+      "auto_generated_guid": "1c9ef3e6-bde6-402c-83bc-d89ea8bfd372",
+      "executor": "powershell",
+      "command": "sc.exe create iqvw64e.sys binPath=\"#{driver_path}\" type=kernel\nsc.exe start iqvw64e.sys\n"
+    },
+    {
+      "technique_id": "T1068",
+      "technique_name": "Exploitation for Privilege Escalation",
+      "name": "Turla Snake Malware Privilege Escalation Through VM Driver",
+      "auto_generated_guid": "97f621a5-851c-484f-b784-4a9c475006ec",
+      "executor": "powershell",
+      "command": "sc.exe create vboxdrv.sys binPath=\"#{driver_path}\" type=kernel\nsc.exe start vboxdrv.sys\n"
+    }
+  ]
+}

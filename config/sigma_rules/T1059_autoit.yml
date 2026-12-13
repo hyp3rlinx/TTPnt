@@ -1,0 +1,24 @@
+title: Renamed AutoIt Execution
+id: f4264e47-f522-4c38-a420-04525d5b880f
+status: test
+description: Detects the execution of a renamed AutoIt2.exe or AutoIt3.exe scripting environment often abused by attackers to distribute malware.
+references:
+    - https://www.autoitscript.com/site/
+author: Florian Roth (Nextron Systems)
+date: 2023-06-04
+modified: 2024-11-23
+tags:
+    - attack.execution
+    - attack.t1059
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        CommandLine|contains:
+            - ' /AutoIt3ExecuteScript'
+            - ' /ErrorStdOut'
+    condition: selection
+falsepositives:
+    - Legitimate administrative scripts using AutoIt automation
+level: high

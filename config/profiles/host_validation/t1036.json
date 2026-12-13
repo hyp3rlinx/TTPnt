@@ -1,0 +1,32 @@
+{
+  "profile_id": "profile_t1036",
+  "name": "T1036: Masquerading",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1036.",
+  "technique_ids": [
+    "T1036"
+  ],
+  "chain_sequence": [
+    1,
+    2
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1036",
+      "technique_name": "Masquerading",
+      "name": "System File Copied to Unusual Location",
+      "auto_generated_guid": "51005ac7-52e2-45e0-bdab-d17c6d4916cd",
+      "executor": "powershell",
+      "command": "copy-item \"$env:windir\\System32\\cmd.exe\" -destination \"$env:allusersprofile\\cmd.exe\"\nstart-process \"$env:allusersprofile\\cmd.exe\"\nsleep -s 5 \nstop-process -name \"cmd\" | out-null"
+    },
+    {
+      "technique_id": "T1036",
+      "technique_name": "Masquerading",
+      "name": "Malware Masquerading and Execution from Zip File",
+      "auto_generated_guid": "4449c89b-ec82-43a4-89c1-91e2f1abeecc",
+      "executor": "powershell",
+      "command": "Expand-Archive -Path \"PathToAtomicsFolder\\..\\ExternalPayloads\\T1036.zip\" -DestinationPath \"$env:userprofile\\Downloads\\T1036\" -Force\ncd \"$env:userprofile\\Downloads\\T1036\"\ncmd /c \"$env:userprofile\\Downloads\\T1036\\README.cmd\" >$null 2>$null"
+    }
+  ]
+}

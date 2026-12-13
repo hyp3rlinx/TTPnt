@@ -1,0 +1,40 @@
+title: Shadow Copies Deletion Using Operating Systems Utilities
+id: c947b146-0abc-4c87-9c64-b17e9d7274a2
+status: stable
+description: Shadow Copies deletion using operating systems utilities.
+references:
+    - https://www.slideshare.net/heirhabarov/hunting-for-credentials-dumping-in-windows-environment.
+    - https://blog.talosintelligence.com/2017/05/wannacry.html
+    - https://www.bleepingcomputer.com/news/security/why-everyone-should-disable-vssadmin-exe-now/
+author: Florian Roth (Nextron Systems), Michael Haag, Teymur Kheirkhabarov, Daniil Yugoslavskiy, oscd.community, Andreas Hunkeler (@Karneades)
+date: 2019-10-22
+modified: 2022-11-03
+tags:
+    - attack.impact
+    - attack.stealth
+    - attack.t1490
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection1_img:
+        - Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\wmic.exe'
+            - '\vssadmin.exe'
+            - '\diskshadow.exe'
+        - OriginalFileName:
+            - 'PowerShell.EXE'
+            - 'pwsh.dll'
+            - 'wmic.exe'
+            - 'VSSADMIN.EXE'
+            - 'diskshadow.exe'
+    selection1_cli:
+        CommandLine|contains|all:
+            - 'shadow'
+            - 'delete'
+    condition: selection1_img and selection1_cli
+falsepositives:
+    - Legitimate Administrator deletes Shadow Copies using operating systems utilities for legitimate reason.
+level: high

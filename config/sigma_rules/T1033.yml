@@ -1,0 +1,22 @@
+title: Whoami Execution - PowerShell
+id: b2227d82-8440-429d-9d4d-0453a258837a
+status: test
+description: Detects execution of whoami.exe or whoami commands within PowerShell script blocks.
+references:
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/powershell/powershell_script/posh_ps_whoami.yml
+author: Florian Roth (Nextron Systems)
+date: 2022/03/24
+tags:
+    - attack.discovery
+    - attack.t1033
+logsource:
+    category: powershell
+    product: windows
+detection:
+    selection:
+        ScriptBlockText|contains:
+            - 'whoami'
+    condition: selection
+falsepositives:
+    - Administrative scripts
+level: low

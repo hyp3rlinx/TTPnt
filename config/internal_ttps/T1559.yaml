@@ -1,0 +1,137 @@
+technique_id: T1559
+name: Inter-Process Communication
+platform: windows
+tests:
+- name: Cobalt Strike Artifact Kit pipe
+  description: 'Uses the [Named Pipes Micro Emulation](https://github.com/center-for-threat-informed-defense/adversary_emulation_library/tree/master/micro_emulation_plans/src/named_pipes)
+    executable from the Center for Threat Informed Defense to create a named pipe
+    for inter-process communication.
+
+
+    The named pipe executable will pause for 30 seconds to allow the client and server
+    to exchange a message through the pipe.'
+  command: '"PathToAtomicsFolder\..\ExternalPayloads\build\namedpipes_executor.exe"
+    --pipe 1
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Cobalt Strike Lateral Movement (psexec_psh) pipe
+  description: 'Uses the [Named Pipes Micro Emulation](https://github.com/center-for-threat-informed-defense/adversary_emulation_library/tree/master/micro_emulation_plans/src/named_pipes)
+    executable from the Center for Threat Informed Defense to create a named pipe
+    for inter-process communication.
+
+
+    The named pipe executable will pause for 30 seconds to allow the client and server
+    to exchange a message through the pipe.'
+  command: '"PathToAtomicsFolder\..\ExternalPayloads\build\namedpipes_executor.exe"
+    --pipe 2
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Cobalt Strike SSH (postex_ssh) pipe
+  description: 'Uses the [Named Pipes Micro Emulation](https://github.com/center-for-threat-informed-defense/adversary_emulation_library/tree/master/micro_emulation_plans/src/named_pipes)
+    executable from the Center for Threat Informed Defense to create a named pipe
+    for inter-process communication.
+
+
+    The named pipe executable will pause for 30 seconds to allow the client and server
+    to exchange a message through the pipe.'
+  command: '"PathToAtomicsFolder\..\ExternalPayloads\build\namedpipes_executor.exe"
+    --pipe 3
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Cobalt Strike post-exploitation pipe (4.2 and later)
+  description: 'Uses the [Named Pipes Micro Emulation](https://github.com/center-for-threat-informed-defense/adversary_emulation_library/tree/master/micro_emulation_plans/src/named_pipes)
+    executable from the Center for Threat Informed Defense to create a named pipe
+    for inter-process communication.
+
+
+    The named pipe executable will pause for 30 seconds to allow the client and server
+    to exchange a message through the pipe.'
+  command: '"PathToAtomicsFolder\..\ExternalPayloads\build\namedpipes_executor.exe"
+    --pipe 4
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Cobalt Strike post-exploitation pipe (before 4.2)
+  description: 'Uses the [Named Pipes Micro Emulation](https://github.com/center-for-threat-informed-defense/adversary_emulation_library/tree/master/micro_emulation_plans/src/named_pipes)
+    executable from the Center for Threat Informed Defense to create a named pipe
+    for inter-process communication.
+
+
+    The named pipe executable will pause for 30 seconds to allow the client and server
+    to exchange a message through the pipe.'
+  command: '"PathToAtomicsFolder\..\ExternalPayloads\build\namedpipes_executor.exe"
+    --pipe 5
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Create Named Pipe
+  description: 'Creates a named pipe using PowerShell. Named pipes are a common inter-process
+    communication mechanism
+
+    that adversaries use to facilitate data exchange between processes or as a command-and-control
+    channel.'
+  command: '$pipe = New-Object System.IO.Pipes.NamedPipeServerStream("#{pipe_name}",
+    [System.IO.Pipes.PipeDirection]::InOut)
+
+    Start-Sleep -Seconds 30
+
+    $pipe.Dispose()
+
+    '
+  cleanup: ''
+  input_arguments:
+    pipe_name:
+      description: Name of the named pipe to create (without the \\.\pipe\ prefix)
+      type: string
+      default: atomic_pipe
+- name: Named Pipe Integrity Reduction for Turla's RPC backdoor
+  description: 'Emulates the server-side behavior of Turla''s RPC backdoors. First
+    checks to see if the named pipe atctl is in the
+
+    registry key for NullSessionPipes, and if so, modifies the security descriptor
+    of the pipe to allow untrusted/anonymous
+
+    integrity level callers via SetSecurityInfo. Essentially allows unauthenticated
+    users to have privileged RCE on the server machine through RPC.
+
+
+    Reference: https://www.welivesecurity.com/2019/05/29/turla-powershell-usage/'
+  command: "Add-Type @'\nusing System;\nusing System.IO.Pipes;\nusing System.Runtime.InteropServices;\n\
+    \npublic class TurlaPipe {\n    [DllImport(\"advapi32.dll\", SetLastError = true)]\n\
+    \    static extern uint SetSecurityInfo(SafeHandle handle, int objectType, int\
+    \ securityInformation, IntPtr owner, IntPtr group, IntPtr dacl, IntPtr sacl);\n\
+    \n    [DllImport(\"advapi32.dll\", SetLastError = true, CharSet = CharSet.Unicode)]\n\
+    \    static extern bool ConvertStringSecurityDescriptorToSecurityDescriptorW(string\
+    \ sddl, uint revision, out IntPtr sd, out uint size);\n\n    [DllImport(\"advapi32.dll\"\
+    )]\n    static extern bool GetSecurityDescriptorSacl(IntPtr pSd, out bool present,\
+    \ out IntPtr pSacl, out bool defaulted);\n\n    [DllImport(\"kernel32.dll\")]\n\
+    \    static extern IntPtr LocalFree(IntPtr hMem);\n\n    public static void CreateAndSetLabel(string\
+    \ pipeName) {\n        var pipe = new NamedPipeServerStream(pipeName, PipeDirection.InOut);\n\
+    \        IntPtr pSd;\n        uint sdSize;\n        ConvertStringSecurityDescriptorToSecurityDescriptorW(\"\
+    S:(ML;;NW;;;S-1-16-0)\", 1, out pSd, out sdSize);\n        bool present, defaulted;\n\
+    \        IntPtr pSacl;\n        GetSecurityDescriptorSacl(pSd, out present, out\
+    \ pSacl, out defaulted);\n        SetSecurityInfo(pipe.SafePipeHandle, 6, 0x10,\
+    \ IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, pSacl);\n        LocalFree(pSd);\n  \
+    \      pipe.Dispose();\n    }\n}\n'@\n[TurlaPipe]::CreateAndSetLabel(\"#{pipe_name}\"\
+    )\n"
+  cleanup: "if (Test-Path \"$env:TEMP\\T1559_nullsession_added\") {\n  $regPath =\
+    \ \"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\"\n \
+    \ $current = (Get-ItemProperty -Path $regPath -Name \"NullSessionPipes\" -ErrorAction\
+    \ SilentlyContinue).NullSessionPipes\n  if ($current -contains \"#{pipe_name}\"\
+    ) {\n    $updated = $current | Where-Object { $_ -ne \"#{pipe_name}\" }\n    Set-ItemProperty\
+    \ -Path $regPath -Name \"NullSessionPipes\" -Value $updated -Type MultiString\n\
+    \  }\n}\nRemove-Item \"$env:TEMP\\T1559_nullsession_added\" -Force -ErrorAction\
+    \ SilentlyContinue\n"
+  input_arguments:
+    pipe_name:
+      description: Name of the named pipe to create
+      type: string
+      default: atctl

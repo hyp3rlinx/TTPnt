@@ -1,0 +1,159 @@
+technique_id: T1560.001
+name: 'Archive Collected Data: Archive via Utility'
+platform: windows
+tests:
+- name: Compress Data for Exfiltration With Rar
+  description: 'An adversary may compress data (e.g., sensitive documents) that is
+    collected prior to exfiltration.
+
+    When the test completes you should find the txt files from the %USERPROFILE% directory
+    compressed in a file called T1560.001-data.rar in the %USERPROFILE% directory'
+  command: '"#{rar_exe}" a -r #{output_file} #{input_path}\*#{file_extension}
+
+    '
+  cleanup: 'del /f /q /s #{output_file} >nul 2>&1
+
+    '
+  input_arguments:
+    input_path:
+      description: Path that should be compressed into our output file
+      type: path
+      default: '%USERPROFILE%'
+    file_extension:
+      description: Extension of files to compress
+      type: string
+      default: .txt
+    output_file:
+      description: Path where resulting compressed data should be placed
+      type: path
+      default: '%USERPROFILE%\T1560.001-data.rar'
+    rar_installer:
+      description: Winrar installer
+      type: path
+      default: '%TEMP%\winrar.exe'
+    rar_exe:
+      description: The RAR executable from Winrar
+      type: path
+      default: '%programfiles%/WinRAR/Rar.exe'
+- name: Compress Data and lock with password for Exfiltration with winrar
+  description: 'Note: Requires winrar installation
+
+    rar a -p"blue" hello.rar (VARIANT)'
+  command: 'mkdir .\tmp\victim-files
+
+    cd .\tmp\victim-files
+
+    echo "This file will be encrypted" > .\encrypted_file.txt
+
+    "#{rar_exe}" a -hp"blue" hello.rar
+
+    dir
+
+    '
+  cleanup: ''
+  input_arguments:
+    rar_installer:
+      description: Winrar installer
+      type: path
+      default: '%TEMP%\winrar.exe'
+    rar_exe:
+      description: The RAR executable from Winrar
+      type: path
+      default: '%programfiles%/WinRAR/Rar.exe'
+- name: Compress Data and lock with password for Exfiltration with winzip
+  description: 'Note: Requires winzip installation
+
+    wzzip sample.zip -s"blueblue" *.txt (VARIANT)'
+  command: 'path=%path%;"C:\Program Files (x86)\winzip"
+
+    mkdir .\tmp\victim-files
+
+    cd .\tmp\victim-files
+
+    echo "This file will be encrypted" > .\encrypted_file.txt
+
+    "#{winzip_exe}" -min -a -s"hello" archive.zip *
+
+    dir
+
+    '
+  cleanup: ''
+  input_arguments:
+    winzip_exe:
+      description: Path to installed Winzip executable
+      type: path
+      default: '%ProgramFiles%\WinZip\winzip64.exe'
+    winzip_url:
+      description: Path to download Windows Credential Editor zip file
+      type: url
+      default: https://download.winzip.com/gl/nkln/winzip24-home.exe
+    winzip_hash:
+      description: File hash of the Windows Credential Editor zip file
+      type: string
+      default: B59DB592B924E963C21DA8709417AC0504F6158CFCB12FE5536F4A0E0D57D7FB
+- name: Compress Data and lock with password for Exfiltration with 7zip
+  description: 'Note: This test requires 7zip installation'
+  command: 'mkdir $PathToAtomicsFolder\T1560.001\victim-files
+
+    cd $PathToAtomicsFolder\T1560.001\victim-files
+
+    echo "This file will be encrypted" > .\encrypted_file.txt
+
+    "#{7zip_exe}" u archive.7z *txt -pblue
+
+    dir
+
+    '
+  cleanup: 'rmdir /s /Q $PathToAtomicsFolder\T1560.001\victim-files >nul 2>&1
+
+    '
+  input_arguments:
+    7zip_installer:
+      description: 7zip installer
+      type: path
+      default: '%TEMP%\7zip.exe'
+    7zip_exe:
+      description: Path to installed 7zip executable
+      type: path
+      default: '%ProgramFiles%\7-zip\7z.exe'
+- name: Compress a File for Exfiltration using Makecab
+  description: 'An adversary may compress data using Makecab (in-built Windows binary)
+    that is collected prior to exfiltration.
+
+    [reference](https://unit42.paloaltonetworks.com/exchange-server-credential-harvesting/)'
+  command: 'makecab.exe #{input_file} #{output_file}
+
+    '
+  cleanup: 'del #{output_file}
+
+    '
+  input_arguments:
+    input_file:
+      description: Path to source file for compression
+      type: path
+      default: C:\Temp\sam.hiv
+    output_file:
+      description: Path of the CAB file
+      type: path
+      default: C:\Temp\art.zip
+- name: Copy and Compress AppData Folder
+  description: Copies the AppData folder, compresses it, and cleans up temporary files.
+  command: "$AppData=\"$env:USERPROFILE\\AppData\"\n$Copy=\"#{destination_folder}\"\
+    \n$Zip=\"#{zip_file_path}\"\n\nif (Test-Path $Copy) { Remove-Item $Copy -Recurse\
+    \ -Force }\nNew-Item -ItemType Directory -Path $Copy | Out-Null\n\nGet-ChildItem\
+    \ $AppData -Recurse -Force | ForEach-Object {\n  $rel = $_.FullName.Substring($AppData.Length\
+    \ + 1)\n  $dest = Join-Path $Copy $rel\n  if ($_.PSIsContainer) { New-Item -ItemType\
+    \ Directory -Path $dest -Force | Out-Null }\n  else { Copy-Item $_.FullName -Destination\
+    \ $dest -Force -ErrorAction SilentlyContinue }\n}\n\nAdd-Type -AssemblyName System.IO.Compression.FileSystem\n\
+    [System.IO.Compression.ZipFile]::CreateFromDirectory($Copy, $Zip, [System.IO.Compression.CompressionLevel]::Optimal,\
+    \ $false)\n"
+  cleanup: ''
+  input_arguments:
+    destination_folder:
+      type: Path
+      default: $env:USERPROFILE\Desktop\AppDataCopy
+      description: Temporary copy location
+    zip_file_path:
+      type: Path
+      default: $env:USERPROFILE\Desktop\AppDataBackup.zip
+      description: ZIP archive path

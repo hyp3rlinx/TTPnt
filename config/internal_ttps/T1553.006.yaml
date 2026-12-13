@@ -1,0 +1,10 @@
+technique_id: T1553.006
+name: 'Subvert Trust Controls: Code Signing Policy Modification'
+platform: windows
+tests:
+- name: Code Signing Policy Modification
+  description: Allows adversaries to subvert trust controls by modifying the code
+    signing policy, enabling the execution of unsigned drivers.
+  command: bcdedit /set testsigning on
+  cleanup: bcdedit /set testsigning off
+  input_arguments: {}

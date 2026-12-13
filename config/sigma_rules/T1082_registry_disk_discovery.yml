@@ -1,0 +1,24 @@
+title: System Information Discovery via Registry Disk Enumeration
+id: c45f23d1-9e2b-41a3-8f12-7b2d1e9f0a4b
+status: experimental
+description: Detects system information discovery via registry queries checking disk or hardware configuration keys.
+references:
+  - https://attack.mitre.org/techniques/T1082/
+tags:
+  - attack.discovery
+  - attack.t1082
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith:
+        - '\reg.exe'
+  selection_cli:
+    - CommandLine|contains:
+        - 'CurrentControlSet\Services\Disk'
+        - 'Disk\Enum'
+  condition: selection_img and selection_cli
+falsepositives:
+  - Legitimate administrative troubleshooting or hardware inventory scripts.
+level: low

@@ -1,0 +1,126 @@
+technique_id: T1482
+name: Domain Trust Discovery
+platform: windows
+tests:
+- name: Windows - Discover domain trusts with dsquery
+  description: 'Uses the dsquery command to discover domain trusts.
+
+    Requires the installation of dsquery via Windows RSAT or the Windows Server AD
+    DS role.'
+  command: 'dsquery * -filter "(objectClass=trustedDomain)" -attr *
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Windows - Discover domain trusts with nltest
+  description: 'Uses the nltest command to discover domain trusts.
+
+    Requires the installation of nltest via Windows RSAT or the Windows Server AD
+    DS role.
+
+    This technique has been used by the Trickbot malware family.'
+  command: 'nltest /domain_trusts
+
+    nltest /trusted_domains
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Powershell enumerate domains and forests
+  description: 'Use powershell to enumerate AD information.
+
+    Requires the installation of PowerShell AD admin cmdlets via Windows RSAT or the
+    Windows Server AD DS role.'
+  command: 'Import-Module "PathToAtomicsFolder\..\ExternalPayloads\PowerView.ps1"
+
+    Get-NetDomainTrust
+
+    Get-NetForestTrust
+
+    Get-ADDomain
+
+    Get-ADGroupMember Administrators -Recursive
+
+    ([System.DirectoryServices.ActiveDirectory.Domain]::GetCurrentDomain()).GetAllTrustRelationships()
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Adfind - Enumerate Active Directory OUs
+  description: 'Adfind tool can be used for reconnaissance in an Active directory
+    environment. This example has been documented by ransomware actors enumerating
+    Active Directory OUs
+
+    reference- http://www.joeware.net/freetools/tools/adfind/, https://www.fireeye.com/blog/threat-research/2019/04/pick-six-intercepting-a-fin6-intrusion.html'
+  command: '"PathToAtomicsFolder\..\ExternalPayloads\AdFind.exe" -f (objectcategory=organizationalUnit)
+    #{optional_args}
+
+    '
+  cleanup: ''
+  input_arguments:
+    optional_args:
+      description: Allows defining arguments to add to the adfind command to tailor
+        it to the specific needs of the environment. Use "-arg" notation to add arguments
+        separated by spaces.
+      type: string
+      default: null
+- name: Adfind - Enumerate Active Directory Trusts
+  description: 'Adfind tool can be used for reconnaissance in an Active directory
+    environment. This example has been documented by ransomware actors enumerating
+    Active Directory Trusts
+
+    reference- http://www.joeware.net/freetools/tools/adfind/, https://www.fireeye.com/blog/threat-research/2019/04/pick-six-intercepting-a-fin6-intrusion.html'
+  command: '"PathToAtomicsFolder\..\ExternalPayloads\AdFind.exe" #{optional_args}
+    -gcb -sc trustdmp
+
+    '
+  cleanup: ''
+  input_arguments:
+    optional_args:
+      description: Allows defining arguments to add to the adfind command to tailor
+        it to the specific needs of the environment. Use "-arg" notation to add arguments
+        separated by spaces.
+      type: string
+      default: null
+- name: Get-DomainTrust with PowerView
+  description: Utilizing PowerView, run Get-DomainTrust to identify domain trusts.
+    Upon execution, progress and info about trusts within the domain being scanned
+    will be displayed.
+  command: '[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+    IEX (IWR ''https://raw.githubusercontent.com/PowerShellMafia/PowerSploit/f94a5d298a1b4c5dfb1f30a246d9c73d13b22888/Recon/PowerView.ps1''
+    -UseBasicParsing); Get-DomainTrust -Verbose
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Get-ForestTrust with PowerView
+  description: Utilizing PowerView, run Get-ForestTrust to identify forest trusts.
+    Upon execution, progress and info about forest trusts within the domain being
+    scanned will be displayed.
+  command: '[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+    IEX (IWR ''https://raw.githubusercontent.com/PowerShellMafia/PowerSploit/f94a5d298a1b4c5dfb1f30a246d9c73d13b22888/Recon/PowerView.ps1''
+    -UseBasicParsing); Get-ForestTrust -Verbose
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: TruffleSnout - Listing AD Infrastructure
+  description: Iterative AD discovery toolkit for offensive operators. Situational
+    awareness and targeted low noise enumeration. Preference for OpSec.- https://github.com/dsnezhkov/TruffleSnout
+  command: '"#{trufflesnout_path}" forest -n #{domain}
+
+    "#{trufflesnout_path}" domain -n #{domain}
+
+    '
+  cleanup: ''
+  input_arguments:
+    trufflesnout_path:
+      description: Path to the TruffleSnout executable
+      type: path
+      default: PathToAtomicsFolder\..\ExternalPayloads\TruffleSnout.exe
+    domain:
+      description: Domain name to search on
+      type: string
+      default: '%userdomain%'

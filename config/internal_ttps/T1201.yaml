@@ -1,0 +1,53 @@
+technique_id: T1201
+name: Password Policy Discovery
+platform: windows
+tests:
+- name: Examine local password policy - Windows
+  description: Lists the local password policy to console on Windows.
+  command: 'net accounts
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Examine domain password policy - Windows
+  description: Lists the domain password policy to console on Windows.
+  command: 'net accounts /domain
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Get-DomainPolicy with PowerView
+  description: Utilizing PowerView, run Get-DomainPolicy to return the default domain
+    policy or the domain controller policy for the current domain or a specified domain/domain
+    controller.
+  command: '[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+    IEX (IWR ''https://raw.githubusercontent.com/PowerShellMafia/PowerSploit/master/Recon/PowerView.ps1''
+    -UseBasicParsing); Get-DomainPolicy -verbose
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Enumerate Active Directory Password Policy with get-addefaultdomainpasswordpolicy
+  description: 'The following native test will utilize get-addefaultdomainpasswordpolicy
+    to enumerate domain password policy.
+
+    Upon successful execution a listing of the policy implemented will display.
+
+    Reference: https://docs.microsoft.com/en-us/powershell/module/activedirectory/get-addefaultdomainpasswordpolicy?view=windowsserver2022-ps'
+  command: 'get-addefaultdomainpasswordpolicy
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Use of SecEdit.exe to export the local security policy (including the password
+    policy)
+  description: 'SecEdit.exe can be used to export the current local security policy
+    applied to a host.
+
+    [Reference](https://blueteamops.medium.com/secedit-and-i-know-it-595056dee53d)'
+  command: 'secedit.exe /export /areas SECURITYPOLICY /cfg output_mysecpol.txt
+
+    '
+  cleanup: ''
+  input_arguments: {}

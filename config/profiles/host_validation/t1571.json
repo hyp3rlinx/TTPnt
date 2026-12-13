@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1571",
+  "name": "T1571: Non-Standard Port",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1571.",
+  "technique_ids": [
+    "T1571"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1571",
+      "technique_name": "Non-Standard Port",
+      "name": "Testing usage of uncommonly used port with PowerShell",
+      "auto_generated_guid": "21fe622f-8e53-4b31-ba83-6d333c2583f4",
+      "executor": "powershell",
+      "command": "Test-NetConnection -ComputerName #{domain} -port #{port}\n"
+    }
+  ]
+}

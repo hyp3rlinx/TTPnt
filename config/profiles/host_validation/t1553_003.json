@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1553_003",
+  "name": "T1553.003: Subvert Trust Controls: SIP and Trust Provider Hijacking",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1553.003.",
+  "technique_ids": [
+    "T1553.003"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1553.003",
+      "technique_name": "Subvert Trust Controls: SIP and Trust Provider Hijacking",
+      "name": "SIP (Subject Interface Package) Hijacking via Custom DLL",
+      "auto_generated_guid": "e12f5d8d-574a-4e9d-8a84-c0e8b4a8a675",
+      "executor": "command_prompt",
+      "command": "regsvr32.exe #{dll_payload}\n"
+    }
+  ]
+}

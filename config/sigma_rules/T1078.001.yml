@@ -1,0 +1,21 @@
+title: Default Account Use or Activity
+id: d7329412-13bd-44ba-a072-3387f804a106
+status: test
+description: Detects activity or administrative modifications involving default accounts (such as built-in guest or admin accounts).
+references:
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_admin_rdp_login.yml
+tags:
+    - attack.t1078
+    - attack.t1078.001
+    - attack.initial-access
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4624
+        TargetUserName:
+            - 'Administrator'
+            - 'Guest'
+    condition: selection
+level: medium

@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1216_002",
+  "name": "T1216.002: System Script Proxy Execution: SyncAppvPublishingServer",
+  "tactical_phase": "Execution",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1216.002.",
+  "technique_ids": [
+    "T1216.002"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1216.002",
+      "technique_name": "System Script Proxy Execution: SyncAppvPublishingServer",
+      "name": "SyncAppvPublishingServer Signed Script PowerShell Command Execution",
+      "auto_generated_guid": "275d963d-3f36-476c-8bef-a2a3960ee6eb",
+      "executor": "command_prompt",
+      "command": "C:\\windows\\system32\\SyncAppvPublishingServer.vbs \"\\n;#{command_to_execute}\"\n"
+    }
+  ]
+}

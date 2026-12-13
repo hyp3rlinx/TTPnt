@@ -1,0 +1,67 @@
+technique_id: T1222
+name: File and Directory Permissions Modification
+platform: windows
+tests:
+- name: Enable Local and Remote Symbolic Links via fsutil
+  description: 'Use fsutil to enable both ‘remote to local’ and ‘remote to remote’
+    symbolic links. This allows access to files from local shortcuts with local or
+    remote paths.
+
+    [reference](https://symantec-enterprise-blogs.security.com/threat-intelligence/noberus-blackcat-alphv-rust-ransomware/)'
+  command: 'fsutil behavior set SymlinkEvaluation R2L:1
+
+    fsutil behavior set SymlinkEvaluation R2R:1
+
+    '
+  cleanup: 'fsutil behavior set SymlinkEvaluation R2L:0
+
+    fsutil behavior set SymlinkEvaluation R2R:0
+
+    '
+  input_arguments: {}
+- name: Enable Local and Remote Symbolic Links via reg.exe
+  description: 'Use reg.exe to enable both ‘remote to local’ and ‘remote to remote’
+    symbolic links. This allows access to files from local shortcuts with local or
+    remote paths.
+
+    [reference](https://symantec-enterprise-blogs.security.com/threat-intelligence/noberus-blackcat-alphv-rust-ransomware/)'
+  command: 'reg add "HKLM\SYSTEM\CurrentControlSet\Control\FileSystem" /v SymlinkRemoteToLocalEvaluation
+    /t REG_DWORD /d "1" /f
+
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\FileSystem" /v SymlinkRemoteToRemoteEvaluation
+    /t REG_DWORD /d "1" /f
+
+    '
+  cleanup: 'reg add "HKLM\SYSTEM\CurrentControlSet\Control\FileSystem" /v SymlinkRemoteToLocalEvaluation
+    /t REG_DWORD /d "0" /f
+
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\FileSystem" /v SymlinkRemoteToRemoteEvaluation
+    /t REG_DWORD /d "0" /f
+
+    '
+  input_arguments: {}
+- name: Enable Local and Remote Symbolic Links via Powershell
+  description: 'Use Powershell to enable both ‘remote to local’ and ‘remote to remote’
+    symbolic links. This allows access to files from local shortcuts with local or
+    remote paths.
+
+    [reference](https://symantec-enterprise-blogs.security.com/threat-intelligence/noberus-blackcat-alphv-rust-ransomware/)'
+  command: 'New-ItemProperty -Path HKLM:\Software\Policies\Microsoft\Windows\Filesystems\NTFS
+    -Name SymlinkRemoteToLocalEvaluation -PropertyType DWORD -Value 1 -Force -ErrorAction
+    Ignore
+
+    New-ItemProperty -Path HKLM:\Software\Policies\Microsoft\Windows\Filesystems\NTFS
+    -Name SymlinkRemoteToRemoteEvaluation -PropertyType DWORD -Value 1 -Force -ErrorAction
+    Ignore
+
+    '
+  cleanup: 'New-ItemProperty -Path HKLM:\Software\Policies\Microsoft\Windows\Filesystems\NTFS
+    -Name SymlinkRemoteToLocalEvaluation -PropertyType DWORD -Value 0 -Force -ErrorAction
+    Ignore
+
+    New-ItemProperty -Path HKLM:\Software\Policies\Microsoft\Windows\Filesystems\NTFS
+    -Name SymlinkRemoteToRemoteEvaluation -PropertyType DWORD -Value 0 -Force -ErrorAction
+    Ignore
+
+    '
+  input_arguments: {}

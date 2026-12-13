@@ -1,0 +1,24 @@
+title: Service Creation Masquerading As Built-in Windows Service
+id: f5a1b2c3-5678-8765-dcba-0123456789ab
+status: test
+description: Detects process creation using sc.exe to create a service masquerading as a legitimate Windows service name.
+references:
+    - https://github.com/SigmaHQ/sigma
+author: SigmaHQ
+date: 2023/01/15
+tags:
+    - attack.defense_evasion
+    - attack.t1036.004
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_sc:
+        Image|endswith: '\sc.exe'
+        CommandLine|contains:
+            - 'create'
+            - 'win32times'
+    condition: selection_sc
+falsepositives:
+    - Legitimate service deployment by deployment tools
+level: high

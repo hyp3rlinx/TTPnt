@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1055_003",
+  "name": "T1055.003: Thread Execution Hijacking",
+  "tactical_phase": "Execution",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1055.003.",
+  "technique_ids": [
+    "T1055.003"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1055.003",
+      "technique_name": "Thread Execution Hijacking",
+      "name": "Thread Execution Hijacking",
+      "auto_generated_guid": "578025d5-faa9-4f6d-8390-aae527d503e1",
+      "executor": "powershell",
+      "command": "$notepad = Start-Process notepad -passthru\nStart-Process \"$PathToAtomicsFolder\\T1055.003\\bin\\InjectContext.exe\"\nStart-Sleep -Seconds 5\nStop-Process $notepad.id"
+    }
+  ]
+}

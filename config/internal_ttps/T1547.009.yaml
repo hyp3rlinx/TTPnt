@@ -1,0 +1,70 @@
+technique_id: T1547.009
+name: 'Boot or Logon Autostart Execution: Shortcut Modification'
+platform: windows
+tests:
+- name: Shortcut Modification
+  description: 'This test to simulate shortcut modification and then execute. example
+    shortcut (*.lnk , .url) strings check with powershell;
+
+    gci -path "C:\Users" -recurse -include *.url -ea SilentlyContinue | Select-String
+    -Pattern "exe" | FL.
+
+    Upon execution, calc.exe will be launched.'
+  command: 'echo [InternetShortcut] > #{shortcut_file_path}
+
+    echo URL=C:\windows\system32\calc.exe >> #{shortcut_file_path}
+
+    #{shortcut_file_path}
+
+    '
+  cleanup: 'del -f #{shortcut_file_path} >nul 2>&1
+
+    '
+  input_arguments:
+    shortcut_file_path:
+      description: shortcut modified and execute
+      type: path
+      default: '%temp%\T1547.009_modified_shortcut.url'
+- name: Create shortcut to cmd in startup folders
+  description: 'LNK file to launch CMD placed in startup folder. Upon execution, open
+    File Explorer and browse to "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\"
+
+    to view the new shortcut.'
+  command: '$Shell = New-Object -ComObject ("WScript.Shell")
+
+    $ShortCut = $Shell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\T1547.009.lnk")
+
+    $ShortCut.TargetPath="cmd.exe"
+
+    $ShortCut.WorkingDirectory = "C:\Windows\System32";
+
+    $ShortCut.WindowStyle = 1;
+
+    $ShortCut.Description = "T1547.009.";
+
+    $ShortCut.Save()
+
+
+    $Shell = New-Object -ComObject ("WScript.Shell")
+
+    $ShortCut = $Shell.CreateShortcut("$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\T1547.009.lnk")
+
+    $ShortCut.TargetPath="cmd.exe"
+
+    $ShortCut.WorkingDirectory = "C:\Windows\System32";
+
+    $ShortCut.WindowStyle = 1;
+
+    $ShortCut.Description = "T1547.009.";
+
+    $ShortCut.Save()
+
+    '
+  cleanup: 'Remove-Item "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\T1547.009.lnk"
+    -ErrorAction Ignore
+
+    Remove-Item "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\T1547.009.lnk"
+    -ErrorAction Ignore
+
+    '
+  input_arguments: {}

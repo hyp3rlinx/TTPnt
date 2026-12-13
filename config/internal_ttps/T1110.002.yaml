@@ -1,0 +1,31 @@
+technique_id: T1110.002
+name: 'Brute Force: Password Cracking'
+platform: windows
+tests:
+- name: Password Cracking with Hashcat
+  description: Execute Hashcat.exe with provided SAM file from registry of Windows
+    and Password list to crack against
+  command: 'cd #{hashcat_exe}\..
+
+    #{hashcat_exe} -a 0 -m 1000 -r .\rules\Incisive-leetspeak.rule #{input_file_sam}
+    #{input_file_passwords}'
+  cleanup: 'del "PathToAtomicsFolder\..\ExternalPayloads\hashcat6.7z" >nul 2>&1
+
+    del "PathToAtomicsFolder\..\ExternalPayloads\7z1900.exe" >nul 2>&1
+
+    del "PathToAtomicsFolder\..\ExternalPayloads\7z" /Q /S >nul 2>&1
+
+    del "PathToAtomicsFolder\..\ExternalPayloads\hashcat-unzip" /Q /S >nul 2>&1'
+  input_arguments:
+    hashcat_exe:
+      description: Path to Hashcat executable
+      type: string
+      default: PathToAtomicsFolder\..\ExternalPayloads\hashcat6\hashcat-6.1.1\hashcat.exe
+    input_file_sam:
+      description: Path to SAM file
+      type: string
+      default: PathToAtomicsFolder\T1110.002\src\sam.txt
+    input_file_passwords:
+      description: Path to password list
+      type: string
+      default: PathToAtomicsFolder\T1110.002\src\password.lst

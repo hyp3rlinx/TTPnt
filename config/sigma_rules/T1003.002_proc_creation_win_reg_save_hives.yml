@@ -1,0 +1,27 @@
+title: Registry Hive Backup via Reg Save
+id: 41c82894-3a21-4f11-92b1-5e81d7f8045a
+status: experimental
+description: Detects execution of the Windows reg utility to save sensitive registry hives (SAM, SYSTEM, SECURITY) for credential extraction.
+references:
+    - https://attack.mitre.org/techniques/T1003/002/
+author: Automated Telemetry Framework
+date: 2026/09/13
+tags:
+    - attack.t1003.002
+    - attack.credential_access
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_reg:
+        CommandLine|contains:
+            - 'reg save'
+    selection_hives:
+        CommandLine|contains:
+            - 'sam'
+            - 'system'
+            - 'security'
+    condition: selection_reg and selection_hives
+falsepositives:
+    - Authorized administrative backup scripts.
+level: high

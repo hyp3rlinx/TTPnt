@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1129",
+  "name": "T1129: Shared Modules",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1129.",
+  "technique_ids": [
+    "T1129"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1129",
+      "technique_name": "Shared Modules",
+      "name": "ESXi - Install a custom VIB on an ESXi host",
+      "auto_generated_guid": "7f843046-abf2-443f-b880-07a83cf968ec",
+      "executor": "command_prompt",
+      "command": "#{pscp_file} -pw #{vm_pass} #{vib_file} #{vm_user}@#{vm_host}:/tmp\necho \"\" | \"#{plink_file}\" \"#{vm_host}\" -ssh  -l \"#{vm_user}\" -pw \"#{vm_pass}\" -m \"#{vib_install}\"\n"
+    }
+  ]
+}

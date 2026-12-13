@@ -1,0 +1,74 @@
+technique_id: T1497.001
+name: 'Virtualization/Sandbox Evasion: System Checks'
+platform: windows
+tests:
+- name: Detect Virtualization Environment (Windows)
+  description: Windows Management Instrumentation(WMI) objects contains system information
+    which helps to detect virtualization. This command will specifically attempt to
+    get the CurrentTemperature value from this object and will check to see if the
+    attempt results in an error that contains the word supported. This is meant to
+    find the result of Not supported, which is the result if run in a virtual machine
+  command: '$error.clear()
+
+    Get-WmiObject -Query "SELECT * FROM MSAcpi_ThermalZoneTemperature" -ErrorAction
+    SilentlyContinue
+
+    if($error) {echo "Virtualization Environment detected"}
+
+    '
+  cleanup: '$error.clear()
+
+    '
+  input_arguments: {}
+- name: Detect Virtualization Environment via WMI Manufacturer/Model Listing (Windows)
+  description: Windows Management Instrumentation(WMI) objects contain system information
+    which helps to detect virtualization. This test will get the model and manufacturer
+    of the machine to determine if it is a virtual machine, such as through VMware
+    or VirtualBox.
+  command: '$Manufacturer = Get-WmiObject -Class Win32_ComputerSystem | select-object
+    -expandproperty "Manufacturer"
+
+    $Model = Get-WmiObject -Class Win32_ComputerSystem | select-object -expandproperty
+    "Model"
+
+    if((($Manufacturer.ToLower() -eq "microsoft corporation") -and ($Model.ToLower().contains("virtual")))
+    -or ($Manufacturer.ToLower().contains("vmware")) -or ($Model.ToLower() -eq "virtualbox"))
+    {write-host "Virtualization environment detected!"} else {write-host "No virtualization
+    environment detected!"}
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Turla Mosquito Sandbox Evasion via SetupDiGetClassDevs Check
+  description: 'Emulates the anti-sandbox / anti-emulation system check performed
+    by the crypter used with Turla''s Mosquito
+
+    backdoor, where after de-obfuscating its first layer, the backdoor calls the Win32
+    API SetupDiGetClassDevs(0,0,0,0xFFFFFFFF). On real Windows 7/10
+
+    hosts the call reliably returns 0xE000021A, whereas sandboxes and emulators that
+    do not implement SetupAPI
+
+    correctly return a different value, allowing the malware to detect and evade analysis
+    environments.
+
+
+    This test reproduces the same SetupDiGetClassDevs call via P/Invoke. It performs
+    the API call the malware makes
+
+    but deliberately does not branch or exit on the result; the observable behavior
+    under test is the anomalous
+
+    invocation of setupapi.dll!SetupDiGetClassDevs with the undocumented 0xFFFFFFFF
+    (4294967295 in decimal) flag.
+
+
+    Reference: https://www.welivesecurity.com/wp-content/uploads/2018/01/ESET_Turla_Mosquito.pdf'
+  command: "Add-Type @\"\n    using System;\n    using System.Runtime.InteropServices;\n\
+    \    public static class MosquitoSandboxCheck {\n        [DllImport(\"setupapi.dll\"\
+    , SetLastError=true)]\n        public static extern IntPtr SetupDiGetClassDevs(IntPtr\
+    \ ClassGuid, IntPtr Enumerator, IntPtr hwndParent, uint Flags);\n    }\n\"@\n\n\
+    $null = [MosquitoSandboxCheck]::SetupDiGetClassDevs([IntPtr]::Zero, [IntPtr]::Zero,\
+    \ [IntPtr]::Zero, 4294967295)\n"
+  cleanup: ''
+  input_arguments: {}

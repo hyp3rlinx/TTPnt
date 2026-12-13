@@ -1,0 +1,21 @@
+title: Explorer Hidden Files Feature Disabled
+id: 79040375-728b-4b2a-8c33-6e2ee792c39e
+status: test
+description: Detects modifications to the "Hidden" and "ShowSuperHidden" explorer registry values in order to disable showing of hidden files and system files.
+references:
+  - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1564.001/T1564.001.md
+tags:
+  - attack.defense_evasion
+  - attack.t1564.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains:
+      - '\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowSuperHidden'
+      - '\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Hidden'
+  condition: selection
+falsepositives:
+  - Legitimate administrative user configuration changes.
+level: medium

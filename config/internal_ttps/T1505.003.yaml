@@ -1,0 +1,30 @@
+technique_id: T1505.003
+name: 'Server Software Component: Web Shell'
+platform: windows
+tests:
+- name: Web Shell Written to Disk
+  description: 'This test simulates an adversary leveraging Web Shells by simulating
+    the file modification to disk.
+
+    Idea from APTSimulator.
+
+    cmd.aspx source - https://github.com/tennc/webshell/blob/master/fuzzdb-webshell/asp/cmd.aspx'
+  command: 'xcopy /I /Y "#{web_shells}" #{web_shell_path}
+
+    '
+  cleanup: 'del #{web_shell_path}\b.jsp /q >nul 2>&1
+
+    del #{web_shell_path}\tests.jsp /q >nul 2>&1
+
+    del #{web_shell_path}\cmd.aspx /q >nul 2>&1
+
+    '
+  input_arguments:
+    web_shell_path:
+      description: The path to drop the web shell
+      type: string
+      default: C:\inetpub\wwwroot
+    web_shells:
+      description: Path of Web Shell
+      type: path
+      default: PathToAtomicsFolder\T1505.003\src

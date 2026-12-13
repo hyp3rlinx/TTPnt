@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1546_010",
+  "name": "T1546.010: Event Triggered Execution: AppInit DLLs",
+  "tactical_phase": "Execution",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1546.010.",
+  "technique_ids": [
+    "T1546.010"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1546.010",
+      "technique_name": "Event Triggered Execution: AppInit DLLs",
+      "name": "Install AppInit Shim",
+      "auto_generated_guid": "a58d9386-3080-4242-ab5f-454c16503d18",
+      "executor": "command_prompt",
+      "command": "reg.exe import \"#{registry_file}\"\n"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1547_010",
+  "name": "T1547.010: Boot or Logon Autostart Execution: Port Monitors",
+  "tactical_phase": "Persistence",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1547.010.",
+  "technique_ids": [
+    "T1547.010"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1547.010",
+      "technique_name": "Boot or Logon Autostart Execution: Port Monitors",
+      "name": "Add Port Monitor persistence in Registry",
+      "auto_generated_guid": "d34ef297-f178-4462-871e-9ce618d44e50",
+      "executor": "command_prompt",
+      "command": "reg add \"hklm\\system\\currentcontrolset\\control\\print\\monitors\\AtomicRedTeam\" /v \"Driver\" /d \"#{monitor_dll}\" /t REG_SZ /f\n"
+    }
+  ]
+}

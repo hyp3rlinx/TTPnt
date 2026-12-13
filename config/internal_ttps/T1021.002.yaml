@@ -1,0 +1,84 @@
+technique_id: T1021.002
+name: 'Remote Services: SMB/Windows Admin Shares'
+platform: windows
+tests:
+- name: Map admin share
+  description: Connecting To Remote Shares
+  command: 'cmd.exe /c "net use \\#{computer_name}\#{share_name} #{password} /u:#{user_name}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    user_name:
+      description: Username
+      type: string
+      default: DOMAIN\Administrator
+    share_name:
+      description: Examples C$, IPC$, Admin$
+      type: string
+      default: C$
+    password:
+      description: Password
+      type: string
+      default: P@ssw0rd1
+    computer_name:
+      description: Target Computer Name
+      type: string
+      default: Target
+- name: Map Admin Share PowerShell
+  description: Map Admin share utilizing PowerShell
+  command: 'New-PSDrive -name #{map_name} -psprovider filesystem -root \\#{computer_name}\#{share_name}
+
+    '
+  cleanup: ''
+  input_arguments:
+    share_name:
+      description: Examples C$, IPC$, Admin$
+      type: string
+      default: C$
+    map_name:
+      description: Mapped Drive Letter
+      type: string
+      default: g
+    computer_name:
+      description: Target Computer Name
+      type: string
+      default: Target
+- name: Copy and Execute File with PsExec
+  description: Copies a file to a remote host and executes it using PsExec. Requires
+    the download of PsExec from [https://docs.microsoft.com/en-us/sysinternals/downloads/psexec](https://docs.microsoft.com/en-us/sysinternals/downloads/psexec).
+  command: '"#{psexec_exe}" #{remote_host} -accepteula -c #{command_path}
+
+    '
+  cleanup: ''
+  input_arguments:
+    command_path:
+      description: File to copy and execute
+      type: path
+      default: C:\Windows\System32\cmd.exe
+    remote_host:
+      description: Remote computer to receive the copy and execute the file
+      type: string
+      default: \\localhost
+    psexec_exe:
+      description: Path to PsExec
+      type: string
+      default: PathToAtomicsFolder\..\ExternalPayloads\PsExec.exe
+- name: Execute command writing output to local Admin Share
+  description: 'Executes a command, writing the output to a local Admin Share.
+
+    This technique is used by post-exploitation frameworks.'
+  command: 'cmd.exe /Q /c #{command_to_execute} 1> \\127.0.0.1\ADMIN$\#{output_file}
+    2>&1
+
+    '
+  cleanup: ''
+  input_arguments:
+    output_file:
+      description: Remote computer to receive the copy and execute the file
+      type: string
+      default: output.txt
+    command_to_execute:
+      description: Command to execute for output.
+      type: string
+      default: hostname

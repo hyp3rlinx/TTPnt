@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1689",
+  "name": "T1689: Downgrade Attack",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1689.",
+  "technique_ids": [
+    "T1689"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1689",
+      "technique_name": "Downgrade Attack",
+      "name": "PowerShell Version 2 Downgrade",
+      "auto_generated_guid": "47c96489-2f55-4774-a6df-39faff428f6f",
+      "executor": "powershell",
+      "command": "PowerShell -version 2 -command '#{v2_command}'"
+    }
+  ]
+}

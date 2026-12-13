@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1133",
+  "name": "T1133: External Remote Services",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1133.",
+  "technique_ids": [
+    "T1133"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1133",
+      "technique_name": "External Remote Services",
+      "name": "Running Chrome VPN Extensions via the Registry 2 vpn extension",
+      "auto_generated_guid": "4c8db261-a58b-42a6-a866-0a294deedde4",
+      "executor": "powershell",
+      "command": "$extList = #{extension_id}\nforeach ($extension in $extList) {\n  New-Item -Path HKLM:\\Software\\Wow6432Node\\Google\\Chrome\\Extensions\\$extension -Force\n  New-ItemProperty -Path \"HKLM:\\Software\\Wow6432Node\\Google\\Chrome\\Extensions\\$extension\" -Name \"update_url\" -Value \"https://clients2.google.com/service/update2/crx\" -PropertyType \"String\" -Force}\nStart chrome\nStart-Sleep -Seconds 30\nStop-Process -Name \"chrome\"\n"
+    }
+  ]
+}

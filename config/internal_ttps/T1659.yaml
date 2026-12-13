@@ -1,0 +1,34 @@
+technique_id: T1659
+name: Content Injection
+platform: windows
+tests:
+- name: MITM Proxy Injection (Windows)
+  description: Start mitmdump proxy with injection script in the background.
+  command: 'curl.exe -skI --proxy http://127.0.0.1:8080 http://example.com | Tee-Object
+    -FilePath "$env:TEMP\curl_out.txt"
+
+    if (-not (Select-String -Path "$env:TEMP\curl_out.txt" -Pattern "X-Atomic")) {
+    Write-Error "Header not found"; exit 1 }
+
+    $OutPath = "$env:TEMP\atomic_t1659_page.html"
+
+    curl.exe -sk --proxy http://127.0.0.1:8080 http://example.com | Out-File -FilePath
+    $OutPath -Encoding utf8
+
+    $Content = Get-Content -Path $OutPath -Raw
+
+    if ($Content -notmatch "Atomic T1659 Injection") { exit 1 }
+
+    '
+  cleanup: 'Stop-Process -Name "mitmdump" -ErrorAction SilentlyContinue
+
+    Remove-Item "$env:TEMP\atomic_t1659_inject.py" -ErrorAction SilentlyContinue
+
+    Remove-Item "$env:TEMP\atomic_t1659.log" -ErrorAction SilentlyContinue
+
+    Remove-Item "$env:TEMP\curl_out.txt" -ErrorAction SilentlyContinue
+
+    Remove-Item "$env:TEMP\atomic_t1659_page.html" -ErrorAction SilentlyContinue
+
+    '
+  input_arguments: {}

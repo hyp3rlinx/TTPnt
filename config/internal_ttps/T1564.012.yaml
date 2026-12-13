@@ -1,0 +1,57 @@
+technique_id: T1564.012
+name: 'Hide Artifacts: File/Path Exclusions'
+platform: windows
+tests:
+- name: Stage and execute a payload from a Windows Defender excluded path
+  description: 'Writes an executable payload into a directory that is excluded from
+    Microsoft Defender scanning
+
+    and executes it from that location. Rather than modifying tool settings to create
+    a new
+
+    exclusion, adversaries may place file-based payloads in existing default or otherwise
+
+    well-known exclusions so that the artifact is never scanned.
+
+
+    A copy of a benign signed binary (calc.exe) is used as the payload so that no
+    malicious content
+
+    is written to disk.
+
+
+    Upon successful execution, the payload is copied into the excluded directory and
+    launched from
+
+    there.'
+  command: 'Copy-Item "#{payload_source}" -Destination "#{excluded_path}\#{payload_name}"
+    -Force
+
+    Start-Process "#{excluded_path}\#{payload_name}"
+
+    '
+  cleanup: "$payloadProcess = [System.IO.Path]::GetFileNameWithoutExtension(\"#{payload_name}\"\
+    )\nStop-Process -Name $payloadProcess -Force -ErrorAction SilentlyContinue\nRemove-Item\
+    \ \"#{excluded_path}\\#{payload_name}\" -Force -ErrorAction SilentlyContinue\n\
+    $markerPath = Join-Path \"#{excluded_path}\" \".art-created-defender-exclusion\"\
+    \nif (Test-Path $markerPath) {\n  Remove-Item $markerPath -Force -ErrorAction\
+    \ SilentlyContinue\n  Remove-MpPreference -ExclusionPath \"#{excluded_path}\"\
+    \ -ErrorAction SilentlyContinue\n  Remove-Item \"#{excluded_path}\" -Force -ErrorAction\
+    \ SilentlyContinue\n}\n"
+  input_arguments:
+    excluded_path:
+      description: 'Directory that is present in the Defender exclusion list, used
+        to stage the payload.
+
+        '
+      type: path
+      default: C:\Temp\ARTExclusionTest
+    payload_source:
+      description: Benign binary copied into the excluded directory to act as the
+        staged payload.
+      type: path
+      default: C:\Windows\System32\calc.exe
+    payload_name:
+      description: File name given to the staged payload inside the excluded directory.
+      type: string
+      default: art-staged-payload.exe

@@ -1,0 +1,34 @@
+technique_id: T1218.008
+name: 'Signed Binary Proxy Execution: Odbcconf'
+platform: windows
+tests:
+- name: Odbcconf.exe - Execute Arbitrary DLL
+  description: Execute arbitrary DLL file stored locally.
+  command: 'odbcconf.exe /S /A {REGSVR "#{dll_payload}"}
+
+    '
+  cleanup: ''
+  input_arguments:
+    dll_payload:
+      description: DLL to execute
+      type: path
+      default: PathToAtomicsFolder\T1218.008\src\Win32\T1218-2.dll
+- name: Odbcconf.exe - Load Response File
+  description: 'Execute arbitrary response file that will spawn PowerShell.exe.
+
+    Source files: https://github.com/woanware/application-restriction-bypasses'
+  command: 'cd "#{rsp_file_path}"
+
+    odbcconf.exe -f "#{rsp_file_name}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    rsp_file_name:
+      description: Response file name to load
+      type: string
+      default: T1218.008.rsp
+    rsp_file_path:
+      description: Response file path
+      type: string
+      default: PathToAtomicsFolder\T1218.008\bin\

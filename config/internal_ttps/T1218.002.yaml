@@ -1,0 +1,17 @@
+technique_id: T1218.002
+name: 'Signed Binary Proxy Execution: Control Panel'
+platform: windows
+tests:
+- name: Control Panel Items
+  description: 'This test simulates an adversary leveraging control.exe
+
+    Upon execution calc.exe will be launched'
+  command: 'control.exe "#{cpl_file_path}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    cpl_file_path:
+      description: path to cpl file
+      type: path
+      default: PathToAtomicsFolder\T1218.002\bin\calc.cpl

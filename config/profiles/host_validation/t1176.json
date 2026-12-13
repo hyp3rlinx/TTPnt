@@ -1,0 +1,50 @@
+{
+  "profile_id": "profile_t1176",
+  "name": "T1176: Browser Extensions",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1176.",
+  "technique_ids": [
+    "T1176"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1176",
+      "technique_name": "Browser Extensions",
+      "name": "Chrome/Chromium (Developer Mode)",
+      "auto_generated_guid": "3ecd790d-2617-4abf-9a8c-4e8d47da9ee1",
+      "executor": "manual",
+      "command": ""
+    },
+    {
+      "technique_id": "T1176",
+      "technique_name": "Browser Extensions",
+      "name": "Firefox",
+      "auto_generated_guid": "cb790029-17e6-4c43-b96f-002ce5f10938",
+      "executor": "manual",
+      "command": ""
+    },
+    {
+      "technique_id": "T1176",
+      "technique_name": "Browser Extensions",
+      "name": "Edge Chromium Addon - VPN",
+      "auto_generated_guid": "3d456e2b-a7db-4af8-b5b3-720e7c4d9da5",
+      "executor": "manual",
+      "command": ""
+    },
+    {
+      "technique_id": "T1176",
+      "technique_name": "Browser Extensions",
+      "name": "Google Chrome Load Unpacked Extension With Command Line",
+      "auto_generated_guid": "7a714703-9f6b-461c-b06d-e6aeac650f27",
+      "executor": "powershell",
+      "command": "\n# Chromium\n$chromium =  \"https://commondatastorage.googleapis.com/chromium-browser-snapshots/Win_x64/1153778/chrome-win.zip\"\n\n# uBlock Origin Lite to test side-loading\n$extension = \"https://github.com/uBlockOrigin/uBOL-home/releases/download/uBOLite_2024.11.25.1376/uBOLite_2024.11.25.1376.chromium.mv3.zip\"\n\nSet-Location \"#{working_dir}\"\n\nSet-Variable ProgressPreference SilentlyContinue\nInvoke-WebRequest -URI $chromium -OutFile \"#{working_dir}\\chrome.zip\"\nInvoke-WebRequest -URI $extension -OutFile \"#{working_dir}\\extension.zip\"\n\n\nExpand-Archive chrome.zip -DestinationPath \"#{working_dir}\" -Force\nExpand-Archive extension.zip -Force\n\nStart-Process .\\chrome-win\\chrome.exe --load-extension=\"#{working_dir}\\extension\\\" -PassThru"
+    }
+  ]
+}

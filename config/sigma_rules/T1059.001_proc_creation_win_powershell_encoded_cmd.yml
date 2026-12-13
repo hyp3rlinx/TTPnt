@@ -1,0 +1,18 @@
+title: PowerShell Encoded Command Line Execution
+id: b1290352-70b3-4f9e-a612-4cf4a1795b5f
+status: test
+description: Detects execution of PowerShell with encoded commands.
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        CommandLine|contains:
+            - ' -e '
+            - ' -enc '
+            - ' -encodedcommand '
+    condition: selection
+level: medium

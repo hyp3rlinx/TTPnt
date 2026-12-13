@@ -1,0 +1,25 @@
+title: Network Port Scanning via PowerShell TcpClient
+id: b34f12c9-82a1-43e4-8b12-9c18241f093a
+status: experimental
+description: Detects PowerShell command execution utilizing System.Net.Sockets.TcpClient for port scanning or egress testing.
+references:
+  - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1016/T1016.md
+tags:
+  - attack.discovery
+  - attack.t1016
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith:
+        - '\powershell.exe'
+        - '\pwsh.exe'
+  selection_cli:
+    - CommandLine|contains:
+        - 'System.Net.Sockets.TcpClient'
+        - 'TcpClient'
+  condition: selection_img and selection_cli
+falsepositives:
+  - Legitimate administrative networking or application monitoring scripts.
+level: medium

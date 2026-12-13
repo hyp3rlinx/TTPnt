@@ -1,0 +1,50 @@
+{
+  "profile_id": "profile_t1021_001",
+  "name": "T1021.001: Remote Services: Remote Desktop Protocol",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1021.001.",
+  "technique_ids": [
+    "T1021.001"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1021.001",
+      "technique_name": "Remote Services: Remote Desktop Protocol",
+      "name": "RDP to Remote Host",
+      "auto_generated_guid": "355d4632-8cb9-449d-91ce-b566d0253d3e",
+      "executor": "powershell",
+      "command": "$Server = \"#{target_host}\"\n$User = if (\"#{domain}\") { \"#{domain}\\#{username}\" } else { \"#{username}\" }\n$Password = \"#{password}\"\ncmdkey /generic:TERMSRV/$Server /user:$User /pass:$Password\nmstsc /v:$Server\necho \"RDP connection attempted\"\n"
+    },
+    {
+      "technique_id": "T1021.001",
+      "technique_name": "Remote Services: Remote Desktop Protocol",
+      "name": "Changing RDP Port to Non Standard Port via Powershell",
+      "auto_generated_guid": "2f840dd4-8a2e-4f44-beb3-6b2399ea3771",
+      "executor": "powershell",
+      "command": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp' -name \"PortNumber\" -Value #{NEW_Remote_Port}\nNew-NetFirewallRule -DisplayName 'RDPPORTLatest-TCP-In' -Profile 'Public' -Direction Inbound -Action Allow -Protocol TCP -LocalPort #{NEW_Remote_Port}\n"
+    },
+    {
+      "technique_id": "T1021.001",
+      "technique_name": "Remote Services: Remote Desktop Protocol",
+      "name": "Changing RDP Port to Non Standard Port via Command_Prompt",
+      "auto_generated_guid": "74ace21e-a31c-4f7d-b540-53e4eb6d1f73",
+      "executor": "command_prompt",
+      "command": "reg add \"HKLM\\System\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp\" /v PortNumber /t REG_DWORD /d #{NEW_Remote_Port} /f\nnetsh advfirewall firewall add rule name=\"RDPPORTLatest-TCP-In\" dir=in action=allow protocol=TCP localport=#{NEW_Remote_Port}\n"
+    },
+    {
+      "technique_id": "T1021.001",
+      "technique_name": "Remote Services: Remote Desktop Protocol",
+      "name": "Disable NLA for RDP via Command Prompt",
+      "auto_generated_guid": "01d1c6c0-faf0-408e-b368-752a02285cb2",
+      "executor": "command_prompt",
+      "command": "reg add \"HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp\" /v UserAuthentication /d 0 /t REG_DWORD /f\n"
+    }
+  ]
+}

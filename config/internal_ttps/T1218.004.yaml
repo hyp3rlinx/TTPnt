@@ -1,0 +1,348 @@
+technique_id: T1218.004
+name: 'Signed Binary Proxy Execution: InstallUtil'
+platform: windows
+tests:
+- name: CheckIfInstallable method call
+  description: 'Executes the CheckIfInstallable class constructor runner instead of
+    executing InstallUtil. Upon execution, the InstallUtil test harness will be executed.
+
+    If no output is displayed the test executed successfuly.'
+  command: "# Import the required test harness function, Invoke-BuildAndInvokeInstallUtilAssembly\n\
+    . \"#{test_harness}\"\n\n$InstallerAssemblyDir = \"#{assembly_dir}\"\n$InstallerAssemblyFileName\
+    \ = \"#{assembly_filename}\"\n$InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir\
+    \ -ChildPath $InstallerAssemblyFileName\n\n$ExpectedOutput = 'Constructor_'\n\n\
+    $TestArgs = @{\n    OutputAssemblyDirectory = $InstallerAssemblyDir\n    OutputAssemblyFileName\
+    \ = $InstallerAssemblyFileName\n    InvocationMethod = '#{invocation_method}'\n\
+    }\n\n$ActualOutput = Invoke-BuildAndInvokeInstallUtilAssembly @TestArgs -MinimumViableAssembly\n\
+    \nif ($ActualOutput -ne $ExpectedOutput) {\n    throw @\"\nCheckIfInstallable\
+    \ method execution test failure. Installer assembly execution output did not match\
+    \ the expected output.\nExpected: $ExpectedOutput\nActual: $ActualOutput\n\"@\n\
+    }\n"
+  cleanup: '$InstallerAssemblyDir = "#{assembly_dir}"
+
+    $InstallerAssemblyFileName = "#{assembly_filename}"
+
+    $InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir -ChildPath
+    $InstallerAssemblyFileName
+
+    Remove-Item -Path $InstallerAssemblyFullPath -ErrorAction Ignore
+
+    '
+  input_arguments:
+    test_harness:
+      description: location of the test harness script - Invoke-BuildAndInvokeInstallUtilAssembly
+      type: path
+      default: PathToAtomicsFolder\T1218.004\src\InstallUtilTestHarness.ps1
+    assembly_dir:
+      description: directory to drop the compiled installer assembly
+      type: path
+      default: $Env:TEMP\
+    invocation_method:
+      description: the type of InstallUtil invocation variant - Executable, InstallHelper,
+        or CheckIfInstallable
+      type: string
+      default: CheckIfInstallable
+    assembly_filename:
+      description: filename of the compiled installer assembly
+      type: string
+      default: T1218.004.dll
+- name: InstallHelper method call
+  description: 'Executes the InstallHelper class constructor runner instead of executing
+    InstallUtil. Upon execution, no output will be displayed if the test
+
+    executed successfuly.'
+  command: "# Import the required test harness function, Invoke-BuildAndInvokeInstallUtilAssembly\n\
+    . \"#{test_harness}\"\n\n$InstallerAssemblyDir = \"#{assembly_dir}\"\n$InstallerAssemblyFileName\
+    \ = \"#{assembly_filename}\"\n$InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir\
+    \ -ChildPath $InstallerAssemblyFileName\n\n$CommandLine = \"/logfile= /logtoconsole=false\
+    \ `\"$InstallerAssemblyFullPath`\"\"\n$ExpectedOutput = 'Constructor_'\n\n$TestArgs\
+    \ = @{\n    OutputAssemblyDirectory = $InstallerAssemblyDir\n    OutputAssemblyFileName\
+    \ = $InstallerAssemblyFileName\n    InvocationMethod = '#{invocation_method}'\n\
+    \    CommandLine = $CommandLine\n}\n\n$ActualOutput = Invoke-BuildAndInvokeInstallUtilAssembly\
+    \ @TestArgs -MinimumViableAssembly\n\nif ($ActualOutput -ne $ExpectedOutput) {\n\
+    \    throw @\"\nInstallHelper method execution test failure. Installer assembly\
+    \ execution output did not match the expected output.\nExpected: $ExpectedOutput\n\
+    Actual: $ActualOutput\n\"@\n}\n"
+  cleanup: '$InstallerAssemblyDir = "#{assembly_dir}"
+
+    $InstallerAssemblyFileName = "#{assembly_filename}"
+
+    $InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir -ChildPath
+    $InstallerAssemblyFileName
+
+    Remove-Item -Path $InstallerAssemblyFullPath -ErrorAction Ignore
+
+    '
+  input_arguments:
+    test_harness:
+      description: location of the test harness script - Invoke-BuildAndInvokeInstallUtilAssembly
+      type: path
+      default: PathToAtomicsFolder\T1218.004\src\InstallUtilTestHarness.ps1
+    assembly_dir:
+      description: directory to drop the compiled installer assembly
+      type: path
+      default: $Env:TEMP\
+    invocation_method:
+      description: the type of InstallUtil invocation variant - Executable, InstallHelper,
+        or CheckIfInstallable
+      type: string
+      default: InstallHelper
+    assembly_filename:
+      description: filename of the compiled installer assembly
+      type: string
+      default: T1218.004.dll
+- name: InstallUtil class constructor method call
+  description: Executes the installer assembly class constructor. Upon execution,
+    version information will be displayed the .NET framework install utility.
+  command: "# Import the required test harness function, Invoke-BuildAndInvokeInstallUtilAssembly\n\
+    . \"#{test_harness}\"\n\n$InstallerAssemblyDir = \"#{assembly_dir}\"\n$InstallerAssemblyFileName\
+    \ = \"#{assembly_filename}\"\n$InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir\
+    \ -ChildPath $InstallerAssemblyFileName\n\n$CommandLine = \"/logfile= /logtoconsole=false\
+    \ `\"$InstallerAssemblyFullPath`\"\"\n$ExpectedOutput = 'Constructor_'\n\n$TestArgs\
+    \ = @{\n    OutputAssemblyDirectory = $InstallerAssemblyDir\n    OutputAssemblyFileName\
+    \ = $InstallerAssemblyFileName\n    InvocationMethod = '#{invocation_method}'\n\
+    \    CommandLine = $CommandLine\n}\n\n$ActualOutput = Invoke-BuildAndInvokeInstallUtilAssembly\
+    \ @TestArgs -MinimumViableAssembly\n\nif ($ActualOutput -ne $ExpectedOutput) {\n\
+    \    throw @\"\nInstallUtil class constructor execution test failure. Installer\
+    \ assembly execution output did not match the expected output.\nExpected: $ExpectedOutput\n\
+    Actual: $ActualOutput\n\"@\n}\n"
+  cleanup: '$InstallerAssemblyDir = "#{assembly_dir}"
+
+    $InstallerAssemblyFileName = "#{assembly_filename}"
+
+    $InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir -ChildPath
+    $InstallerAssemblyFileName
+
+    Remove-Item -Path $InstallerAssemblyFullPath -ErrorAction Ignore
+
+    '
+  input_arguments:
+    test_harness:
+      description: location of the test harness script - Invoke-BuildAndInvokeInstallUtilAssembly
+      type: path
+      default: PathToAtomicsFolder\T1218.004\src\InstallUtilTestHarness.ps1
+    assembly_dir:
+      description: directory to drop the compiled installer assembly
+      type: path
+      default: $Env:TEMP\
+    invocation_method:
+      description: the type of InstallUtil invocation variant - Executable, InstallHelper,
+        or CheckIfInstallable
+      type: string
+      default: Executable
+    assembly_filename:
+      description: filename of the compiled installer assembly
+      type: string
+      default: T1218.004.dll
+- name: InstallUtil Install method call
+  description: Executes the Install Method. Upon execution, version information will
+    be displayed the .NET framework install utility.
+  command: "# Import the required test harness function, Invoke-BuildAndInvokeInstallUtilAssembly\n\
+    . \"#{test_harness}\"\n\n$InstallerAssemblyDir = \"#{assembly_dir}\"\n$InstallerAssemblyFileName\
+    \ = \"#{assembly_filename}\"\n$InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir\
+    \ -ChildPath $InstallerAssemblyFileName\n\n$CommandLine = \"/logfile= /logtoconsole=false\
+    \ /installtype=notransaction /action=install `\"$InstallerAssemblyFullPath`\"\"\
+    \n$ExpectedOutput = 'Constructor_Install_'\n\n$TestArgs = @{\n    OutputAssemblyDirectory\
+    \ = $InstallerAssemblyDir\n    OutputAssemblyFileName = $InstallerAssemblyFileName\n\
+    \    InvocationMethod = '#{invocation_method}'\n    CommandLine = $CommandLine\n\
+    }\n\n$ActualOutput = Invoke-BuildAndInvokeInstallUtilAssembly @TestArgs\n\nif\
+    \ ($ActualOutput -ne $ExpectedOutput) {\n    throw @\"\nInstallUtil Install method\
+    \ execution test failure. Installer assembly execution output did not match the\
+    \ expected output.\nExpected: $ExpectedOutput\nActual: $ActualOutput\n\"@\n}\n"
+  cleanup: '$InstallerAssemblyDir = "#{assembly_dir}"
+
+    $InstallerAssemblyFileName = "#{assembly_filename}"
+
+    $InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir -ChildPath
+    $InstallerAssemblyFileName
+
+    Remove-Item -Path $InstallerAssemblyFullPath -ErrorAction Ignore
+
+    '
+  input_arguments:
+    test_harness:
+      description: location of the test harness script - Invoke-BuildAndInvokeInstallUtilAssembly
+      type: path
+      default: PathToAtomicsFolder\T1218.004\src\InstallUtilTestHarness.ps1
+    assembly_dir:
+      description: directory to drop the compiled installer assembly
+      type: path
+      default: $Env:TEMP\
+    invocation_method:
+      description: the type of InstallUtil invocation variant - Executable, InstallHelper,
+        or CheckIfInstallable
+      type: string
+      default: Executable
+    assembly_filename:
+      description: filename of the compiled installer assembly
+      type: string
+      default: T1218.004.dll
+- name: InstallUtil Uninstall method call - /U variant
+  description: Executes the Uninstall Method. Upon execution, version information
+    will be displayed the .NET framework install utility.
+  command: "# Import the required test harness function, Invoke-BuildAndInvokeInstallUtilAssembly\n\
+    . \"#{test_harness}\"\n\n$InstallerAssemblyDir = \"#{assembly_dir}\"\n$InstallerAssemblyFileName\
+    \ = \"#{assembly_filename}\"\n$InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir\
+    \ -ChildPath $InstallerAssemblyFileName\n\n$CommandLine = \"/logfile= /logtoconsole=false\
+    \ /U `\"$InstallerAssemblyFullPath`\"\"\n$ExpectedOutput = 'Constructor_Uninstall_'\n\
+    \n$TestArgs = @{\n    OutputAssemblyDirectory = $InstallerAssemblyDir\n    OutputAssemblyFileName\
+    \ = $InstallerAssemblyFileName\n    InvocationMethod = '#{invocation_method}'\n\
+    \    CommandLine = $CommandLine\n}\n\n$ActualOutput = Invoke-BuildAndInvokeInstallUtilAssembly\
+    \ @TestArgs\n\nif ($ActualOutput -ne $ExpectedOutput) {\n    throw @\"\nInstallUtil\
+    \ Uninstall method execution test failure. Installer assembly execution output\
+    \ did not match the expected output.\nExpected: $ExpectedOutput\nActual: $ActualOutput\n\
+    \"@\n}\n"
+  cleanup: '$InstallerAssemblyDir = "#{assembly_dir}"
+
+    $InstallerAssemblyFileName = "#{assembly_filename}"
+
+    $InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir -ChildPath
+    $InstallerAssemblyFileName
+
+    Remove-Item -Path $InstallerAssemblyFullPath -ErrorAction Ignore
+
+    '
+  input_arguments:
+    test_harness:
+      description: location of the test harness script - Invoke-BuildAndInvokeInstallUtilAssembly
+      type: path
+      default: PathToAtomicsFolder\T1218.004\src\InstallUtilTestHarness.ps1
+    assembly_dir:
+      description: directory to drop the compiled installer assembly
+      type: path
+      default: $Env:TEMP\
+    invocation_method:
+      description: the type of InstallUtil invocation variant - Executable, InstallHelper,
+        or CheckIfInstallable
+      type: string
+      default: Executable
+    assembly_filename:
+      description: filename of the compiled installer assembly
+      type: string
+      default: T1218.004.dll
+- name: InstallUtil Uninstall method call - '/installtype=notransaction /action=uninstall'
+    variant
+  description: Executes the Uninstall Method. Upon execution, version information
+    will be displayed the .NET framework install utility.
+  command: "# Import the required test harness function, Invoke-BuildAndInvokeInstallUtilAssembly\n\
+    . \"#{test_harness}\"\n\n$InstallerAssemblyDir = \"#{assembly_dir}\"\n$InstallerAssemblyFileName\
+    \ = \"#{assembly_filename}\"\n$InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir\
+    \ -ChildPath $InstallerAssemblyFileName\n\n$CommandLine = \"/logfile= /logtoconsole=false\
+    \ /installtype=notransaction /action=uninstall `\"$InstallerAssemblyFullPath`\"\
+    \"\n$ExpectedOutput = 'Constructor_Uninstall_'\n\n$TestArgs = @{\n    OutputAssemblyDirectory\
+    \ = $InstallerAssemblyDir\n    OutputAssemblyFileName = $InstallerAssemblyFileName\n\
+    \    InvocationMethod = '#{invocation_method}'\n    CommandLine = $CommandLine\n\
+    }\n\n$ActualOutput = Invoke-BuildAndInvokeInstallUtilAssembly @TestArgs\n\nif\
+    \ ($ActualOutput -ne $ExpectedOutput) {\n    throw @\"\nInstallUtil Uninstall\
+    \ method execution test failure. Installer assembly execution output did not match\
+    \ the expected output.\nExpected: $ExpectedOutput\nActual: $ActualOutput\n\"@\n\
+    }\n"
+  cleanup: '$InstallerAssemblyDir = "#{assembly_dir}"
+
+    $InstallerAssemblyFileName = "#{assembly_filename}"
+
+    $InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir -ChildPath
+    $InstallerAssemblyFileName
+
+    Remove-Item -Path $InstallerAssemblyFullPath -ErrorAction Ignore
+
+    '
+  input_arguments:
+    test_harness:
+      description: location of the test harness script - Invoke-BuildAndInvokeInstallUtilAssembly
+      type: path
+      default: PathToAtomicsFolder\T1218.004\src\InstallUtilTestHarness.ps1
+    assembly_dir:
+      description: directory to drop the compiled installer assembly
+      type: path
+      default: $Env:TEMP\
+    invocation_method:
+      description: the type of InstallUtil invocation variant - Executable, InstallHelper,
+        or CheckIfInstallable
+      type: string
+      default: Executable
+    assembly_filename:
+      description: filename of the compiled installer assembly
+      type: string
+      default: T1218.004.dll
+- name: InstallUtil HelpText method call
+  description: Executes the Uninstall Method. Upon execution, help information will
+    be displayed for InstallUtil.
+  command: "# Import the required test harness function, Invoke-BuildAndInvokeInstallUtilAssembly\n\
+    . \"#{test_harness}\"\n\n$InstallerAssemblyDir = \"#{assembly_dir}\"\n$InstallerAssemblyFileName\
+    \ = \"#{assembly_filename}\"\n$InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir\
+    \ -ChildPath $InstallerAssemblyFileName\n\n$CommandLine = \"/? `\"$InstallerAssemblyFullPath`\"\
+    \"\n$ExpectedOutput = 'Constructor_HelpText_'\n\n$TestArgs = @{\n    OutputAssemblyDirectory\
+    \ = $InstallerAssemblyDir\n    OutputAssemblyFileName = $InstallerAssemblyFileName\n\
+    \    InvocationMethod = '#{invocation_method}'\n    CommandLine = $CommandLine\n\
+    }\n\n$ActualOutput = Invoke-BuildAndInvokeInstallUtilAssembly @TestArgs\n\nif\
+    \ ($ActualOutput -ne $ExpectedOutput) {\n    throw @\"\nInstallUtil HelpText property\
+    \ execution test failure. Installer assembly execution output did not match the\
+    \ expected output.\nExpected: $ExpectedOutput\nActual: $ActualOutput\n\"@\n}\n"
+  cleanup: '$InstallerAssemblyDir = "#{assembly_dir}"
+
+    $InstallerAssemblyFileName = "#{assembly_filename}"
+
+    $InstallerAssemblyFullPath = Join-Path -Path $InstallerAssemblyDir -ChildPath
+    $InstallerAssemblyFileName
+
+    Remove-Item -Path $InstallerAssemblyFullPath -ErrorAction Ignore
+
+    '
+  input_arguments:
+    test_harness:
+      description: location of the test harness script - Invoke-BuildAndInvokeInstallUtilAssembly
+      type: path
+      default: PathToAtomicsFolder\T1218.004\src\InstallUtilTestHarness.ps1
+    assembly_dir:
+      description: directory to drop the compiled installer assembly
+      type: path
+      default: $Env:TEMP\
+    invocation_method:
+      description: the type of InstallUtil invocation variant - Executable, InstallHelper,
+        or CheckIfInstallable
+      type: string
+      default: Executable
+    assembly_filename:
+      description: filename of the compiled installer assembly
+      type: string
+      default: T1218.004.dll
+- name: InstallUtil evasive invocation
+  description: 'Executes an InstallUtil assembly by renaming InstallUtil.exe and using
+    a nonstandard extension for the assembly. Upon execution, "Running a transacted
+    installation."
+
+    will be displayed, along with other information about the opperation. "The transacted
+    install has completed." will be displayed upon completion.'
+  command: "# Import the required test harness function, Invoke-BuildAndInvokeInstallUtilAssembly\n\
+    . \"#{test_harness}\"\n\n$InstallerAssemblyDir = \"$Env:windir\\System32\\Tasks\"\
+    \n$InstallerAssemblyFileName = 'readme.txt'\n$InstallerAssemblyFullPath = Join-Path\
+    \ -Path $InstallerAssemblyDir -ChildPath $InstallerAssemblyFileName\n\n$CommandLine\
+    \ = \"readme.txt\"\n$ExpectedOutput = 'Constructor_'\n\n# Explicitly set the directory\
+    \ so that a relative path to readme.txt can be supplied.\nSet-Location \"$Env:windir\\\
+    System32\\Tasks\"\n\nCopy-Item -Path \"$([System.Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory())InstallUtil.exe\"\
+    \ -Destination \"$Env:windir\\System32\\Tasks\\notepad.exe\"\n\n$TestArgs = @{\n\
+    \    OutputAssemblyDirectory = $InstallerAssemblyDir\n    OutputAssemblyFileName\
+    \ = $InstallerAssemblyFileName\n    InvocationMethod = 'Executable'\n    CommandLine\
+    \ = $CommandLine\n    InstallUtilPath = \"$Env:windir\\System32\\Tasks\\notepad.exe\"\
+    \n}\n\n$ActualOutput = Invoke-BuildAndInvokeInstallUtilAssembly @TestArgs -MinimumViableAssembly\n\
+    \nif ($ActualOutput -ne $ExpectedOutput) {\n    throw @\"\nEvasive Installutil\
+    \ invocation test failure. Installer assembly execution output did not match the\
+    \ expected output.\nExpected: $ExpectedOutput\nActual: $ActualOutput\n\"@\n}\n"
+  cleanup: 'Remove-Item -Path "$Env:windir\System32\Tasks\readme.txt" -ErrorAction
+    Ignore
+
+    Remove-Item -Path "$Env:windir\System32\Tasks\readme.InstallLog" -ErrorAction
+    Ignore
+
+    Remove-Item -Path "$Env:windir\System32\Tasks\readme.InstallState" -ErrorAction
+    Ignore
+
+    Remove-Item -Path "$Env:windir\System32\Tasks\notepad.exe" -ErrorAction Ignore
+
+    '
+  input_arguments:
+    test_harness:
+      description: location of the test harness script - Invoke-BuildAndInvokeInstallUtilAssembly
+      type: path
+      default: PathToAtomicsFolder\T1218.004\src\InstallUtilTestHarness.ps1

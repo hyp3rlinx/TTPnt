@@ -1,0 +1,154 @@
+technique_id: T1686
+name: Disable or Modify System Firewall
+platform: windows
+tests:
+- name: Disable Microsoft Defender Firewall
+  description: 'Disables the Microsoft Defender Firewall for the current profile.
+
+    Caution if you access remotely the host where the test runs! Especially with the
+    cleanup command which will re-enable firewall for the current profile...'
+  command: 'netsh advfirewall set currentprofile state off
+
+    '
+  cleanup: 'netsh advfirewall set currentprofile state on >nul 2>&1
+
+    '
+  input_arguments: {}
+- name: Disable Microsoft Defender Firewall via Registry
+  description: 'Disables the Microsoft Defender Firewall for the public profile via
+    registry
+
+    Caution if you access remotely the host where the test runs! Especially with the
+    cleanup command which will re-enable firewall for the current profile...'
+  command: 'reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\PublicProfile"
+    /v "EnableFirewall" /t REG_DWORD /d 0 /f
+
+    '
+  cleanup: 'reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\PublicProfile"
+    /v "EnableFirewall" /t REG_DWORD /d 1 /f
+
+    '
+  input_arguments: {}
+- name: Allow SMB and RDP on Microsoft Defender Firewall
+  description: 'Allow all SMB and RDP rules on the Microsoft Defender Firewall for
+    all profiles.
+
+    Caution if you access remotely the host where the test runs! Especially with the
+    cleanup command which will reset the firewall and risk disabling those services...'
+  command: 'netsh advfirewall firewall set rule group="remote desktop" new enable=Yes
+
+    netsh advfirewall firewall set rule group="file and printer sharing" new enable=Yes
+
+    '
+  cleanup: 'netsh advfirewall reset >nul 2>&1
+
+    '
+  input_arguments: {}
+- name: Opening ports for proxy - HARDRAIN
+  description: 'This test creates a listening interface on a victim device. This tactic
+    was used by HARDRAIN for proxying.
+
+
+    reference: https://www.us-cert.gov/sites/default/files/publications/MAR-10135536-F.pdf'
+  command: "netsh advfirewall firewall add rule name=\"atomic testing\" action=allow\
+    \ dir=in protocol=TCP localport=450 \n"
+  cleanup: netsh advfirewall firewall delete rule name="atomic testing" protocol=TCP
+    localport=450 >nul 2>&1
+  input_arguments: {}
+- name: Open a local port through Windows Firewall to any profile
+  description: This test will attempt to open a local port defined by input arguments
+    to any profile
+  command: netsh advfirewall firewall add rule name="Open Port to Any" dir=in protocol=tcp
+    localport=#{local_port} action=allow profile=any
+  cleanup: netsh advfirewall firewall delete rule name="Open Port to Any" | Out-Null
+  input_arguments:
+    local_port:
+      description: This is the local port you wish to test opening
+      type: integer
+      default: '3389'
+- name: Allow Executable Through Firewall Located in Non-Standard Location
+  description: This test will attempt to allow an executable through the system firewall
+    located in the Users directory
+  command: 'Copy-Item "#{exe_file_path}" -Destination "C:\Users\$env:UserName" -Force
+
+    netsh advfirewall firewall add rule name="Atomic Test" dir=in action=allow program="C:\Users\$env:UserName\AtomicTest.exe"
+    enable=yes
+
+    '
+  cleanup: 'netsh advfirewall firewall delete rule name="Atomic Test" | Out-Null
+
+    Remove-Item C:\Users\$env:UserName\AtomicTest.exe -ErrorAction Ignore
+
+    '
+  input_arguments:
+    exe_file_path:
+      description: path to exe file
+      type: path
+      default: PathToAtomicsFolder\T1686\bin\AtomicTest.exe
+- name: LockBit Black - Unusual Windows firewall registry modification -cmd
+  description: An adversary tries to modify the windows firewall registry
+  command: 'reg add "HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile"
+    /v EnableFirewall /t REG_DWORD /d 0 /f
+
+    reg add "HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile" /v
+    EnableFirewall /t REG_DWORD /d 0 /f
+
+    '
+  cleanup: 'reg delete "HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile"
+    /v EnableFirewall /f >nul 2>&1
+
+    reg delete "HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile"
+    /v EnableFirewall /f >nul 2>&1
+
+    '
+  input_arguments: {}
+- name: LockBit Black - Unusual Windows firewall registry modification -Powershell
+  description: An adversary tries to modify the windows firewall registry.
+  command: 'New-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile"
+    -Name EnableFirewall -PropertyType DWORD -Value 0 -Force
+
+    New-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile"
+    -Name EnableFirewall -PropertyType DWORD -Value 0 -Force
+
+    '
+  cleanup: 'Remove-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile"  -Name
+    EnableFirewall -Force -ErrorAction Ignore
+
+    Remove-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile"
+    -Name EnableFirewall -Force -ErrorAction Ignore
+
+    '
+  input_arguments: {}
+- name: Blackbit - Disable Windows Firewall using netsh firewall
+  description: An adversary tries to modify the windows firewall configuration using
+    the deprecated netsh firewall command (command still works).
+  command: 'netsh firewall set opmode mode=disable
+
+    '
+  cleanup: 'netsh firewall set opmode mode=enable >nul 2>&1
+
+    '
+  input_arguments: {}
+- name: Set a firewall rule using New-NetFirewallRule
+  description: This test will attempt to create a new inbound/outbound firewall rule
+    using the New-NetFirewallRule commandlet.
+  command: New-NetFirewallRule -DisplayName "New rule" -Direction "#{direction}" -LocalPort
+    "#{local_port}" -Protocol "#{protocol}" -Action "#{action}"
+  cleanup: Remove-NetFirewallRule -DisplayName "New rule"
+  input_arguments:
+    direction:
+      description: Direction can be Inbound or Outbound
+      type: string
+      default: Inbound
+    local_port:
+      description: This is the local port you wish to test opening
+      type: integer
+      default: '21'
+    protocol:
+      description: This is the protocol
+      type: string
+      default: TCP
+    action:
+      description: This is the action
+      type: string
+      default: allow

@@ -1,0 +1,25 @@
+{
+  "scenario_id": "SCENARIO-007",
+  "name": "Chain: T1059.001, T1546.013, T1558.001",
+  "description": "",
+  "sequence": [
+    {
+      "step": 1,
+      "tech_id": "T1059.001",
+      "test_name": "Mimikatz",
+      "time_offset_seconds": 2
+    },
+    {
+      "step": 2,
+      "tech_id": "T1546.013",
+      "test_name": "Turla Malicious Powershell Profile for Persistence",
+      "time_offset_seconds": 2
+    },
+    {
+      "step": 3,
+      "tech_id": "T1558.001",
+      "test_name": "Crafting Active Directory golden tickets with mimikatz",
+      "time_offset_seconds": 2
+    }
+  ]
+}

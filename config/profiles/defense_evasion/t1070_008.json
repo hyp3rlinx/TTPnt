@@ -1,0 +1,32 @@
+{
+  "profile_id": "profile_t1070_008",
+  "name": "T1070.008: Email Collection: Mailbox Manipulation",
+  "tactical_phase": "Defense Evasion",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1070.008.",
+  "technique_ids": [
+    "T1070.008"
+  ],
+  "chain_sequence": [
+    1,
+    2
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1070.008",
+      "technique_name": "Email Collection: Mailbox Manipulation",
+      "name": "Copy and Delete Mailbox Data on Windows",
+      "auto_generated_guid": "d29f01ea-ac72-4efc-8a15-bea64b77fabf",
+      "executor": "powershell",
+      "command": "New-Item -Path \"C:\\Users\\$env:USERNAME\\AppData\\Local\\Comms\\Unistore\\data\\copy\" -ItemType Directory -ErrorAction Ignore\nGet-ChildItem -Path \"C:\\Users\\$env:USERNAME\\AppData\\Local\\Comms\\Unistore\\data\" -Exclude copy | ForEach-Object { Copy-Item -Path $_.FullName -Destination \"C:\\Users\\$env:USERNAME\\AppData\\Local\\Comms\\Unistore\\data\\copy\" -Recurse -Force -ErrorAction Ignore }\nRemove-Item -Path \"C:\\Users\\$env:USERNAME\\AppData\\Local\\Comms\\Unistore\\data\\copy\" -Recurse -Force -ErrorAction Ignore\n"
+    },
+    {
+      "technique_id": "T1070.008",
+      "technique_name": "Email Collection: Mailbox Manipulation",
+      "name": "Copy and Modify Mailbox Data on Windows",
+      "auto_generated_guid": "edddff85-fee0-499d-9501-7d4d2892e79b",
+      "executor": "powershell",
+      "command": "New-Item -Path \"C:\\Users\\$env:USERNAME\\AppData\\Local\\Comms\\Unistore\\data\\copy\" -ItemType Directory -ErrorAction Ignore\nGet-ChildItem -Path \"C:\\Users\\$env:USERNAME\\AppData\\Local\\Comms\\Unistore\\data\" -Exclude copy | ForEach-Object { Copy-Item -Path $_.FullName -Destination \"C:\\Users\\$env:USERNAME\\AppData\\Local\\Comms\\Unistore\\data\\copy\" -Recurse -Force -ErrorAction Ignore }\nGet-ChildItem -Path \"C:\\Users\\$env:USERNAME\\AppData\\Local\\Comms\\Unistore\\data\\copy\" -File | ForEach-Object { Add-Content -Path $_.FullName -Value \"Modification for Atomic Red Test\" -ErrorAction Ignore }\n"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "profile_id": "profile_t1087_001",
+  "name": "T1087.001: Account Discovery: Local Account",
+  "tactical_phase": "Discovery",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1087.001.",
+  "technique_ids": [
+    "T1087.001"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1087.001",
+      "technique_name": "Account Discovery: Local Account",
+      "name": "Enumerate all accounts on Windows (Local)",
+      "auto_generated_guid": "80887bec-5a9b-4efc-a81d-f83eb2eb32ab",
+      "executor": "command_prompt",
+      "command": "net user\ndir c:\\Users\\\ncmdkey.exe /list\nnet localgroup \"Users\"\nnet localgroup\n"
+    },
+    {
+      "technique_id": "T1087.001",
+      "technique_name": "Account Discovery: Local Account",
+      "name": "Enumerate all accounts via PowerShell (Local)",
+      "auto_generated_guid": "ae4b6361-b5f8-46cb-a3f9-9cf108ccfe7b",
+      "executor": "powershell",
+      "command": "net user\nget-localuser\nget-localgroupmember -group Users\ncmdkey.exe /list\nls C:/Users\nget-childitem C:\\Users\\\ndir C:\\Users\\\nget-localgroup\nnet localgroup\n"
+    },
+    {
+      "technique_id": "T1087.001",
+      "technique_name": "Account Discovery: Local Account",
+      "name": "Enumerate logged on users via CMD (Local)",
+      "auto_generated_guid": "a138085e-bfe5-46ba-a242-74a6fb884af3",
+      "executor": "command_prompt",
+      "command": "query user\n"
+    }
+  ]
+}

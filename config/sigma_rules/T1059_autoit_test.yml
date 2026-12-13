@@ -1,0 +1,29 @@
+title: AutoIt Script Execution
+id: 7c6b9a10-3e5d-4b2a-9f11-8d2e4a6b0c14
+status: test
+description: Detects execution of AutoIt script interpreter (autoit3.exe) with script arguments in process creation or PowerShell script block telemetry.
+references:
+    - https://attack.mitre.org/techniques/T1059/
+    - https://www.autoitscript.com/autoit3/docs/intro/running.htm
+author: TTPnt Detection Engineering
+date: 2026/11/28
+tags:
+    - attack.execution
+    - attack.t1059
+logsource:
+    product: windows
+detection:
+    selection_proc_img:
+        Image|endswith: '\autoit3.exe'
+    selection_proc_cmd:
+        CommandLine|contains:
+            - 'autoit3.exe'
+            - '/AutoIt3ExecuteScript'
+    selection_ps_scriptblock:
+        ScriptBlockText|contains:
+            - 'autoit3.exe'
+            - '/AutoIt3ExecuteScript'
+    condition: selection_proc_img or selection_proc_cmd or selection_ps_scriptblock
+falsepositives:
+    - Legitimate administrative or software deployment scripts using AutoIt
+level: medium

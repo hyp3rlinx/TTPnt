@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1659",
+  "name": "T1659: Content Injection",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1659.",
+  "technique_ids": [
+    "T1659"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1659",
+      "technique_name": "Content Injection",
+      "name": "MITM Proxy Injection (Windows)",
+      "auto_generated_guid": "dcc2ca85-a21c-43a4-acc7-7314d4e5891c",
+      "executor": "powershell",
+      "command": "curl.exe -skI --proxy http://127.0.0.1:8080 http://example.com | Tee-Object -FilePath \"$env:TEMP\\curl_out.txt\"\nif (-not (Select-String -Path \"$env:TEMP\\curl_out.txt\" -Pattern \"X-Atomic\")) { Write-Error \"Header not found\"; exit 1 }\n$OutPath = \"$env:TEMP\\atomic_t1659_page.html\"\ncurl.exe -sk --proxy http://127.0.0.1:8080 http://example.com | Out-File -FilePath $OutPath -Encoding utf8\n$Content = Get-Content -Path $OutPath -Raw\nif ($Content -notmatch \"Atomic T1659 Injection\") { exit 1 }\n"
+    }
+  ]
+}

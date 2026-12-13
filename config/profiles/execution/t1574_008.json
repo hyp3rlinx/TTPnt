@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1574_008",
+  "name": "T1574.008: Hijack Execution Flow: Path Interception by Search Order Hijacking",
+  "tactical_phase": "Execution",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1574.008.",
+  "technique_ids": [
+    "T1574.008"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1574.008",
+      "technique_name": "Hijack Execution Flow: Path Interception by Search Order Hijacking",
+      "name": "powerShell Persistence via hijacking default modules - Get-Variable.exe",
+      "auto_generated_guid": "1561de08-0b4b-498e-8261-e922f3494aae",
+      "executor": "powershell",
+      "command": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe /out:\"$env:localappdata\\Microsoft\\WindowsApps\\Get-Variable.exe\" \"PathToAtomicsFolder\\T1574.008\\bin\\calc.cs\"\nPowershell -noprofile\n"
+    }
+  ]
+}

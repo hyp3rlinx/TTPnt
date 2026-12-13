@@ -1,0 +1,261 @@
+technique_id: T1018
+name: Remote System Discovery
+platform: windows
+tests:
+- name: Remote System Discovery - net
+  description: 'Identify remote systems with net.exe.
+
+
+    Upon successful execution, cmd.exe will execute `net.exe view` and display results
+    of local systems on the network that have file and print sharing enabled.'
+  command: 'net view /domain
+
+    net view
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Remote System Discovery - net group Domain Computers
+  description: 'Identify remote systems with net.exe querying the Active Directory
+    Domain Computers group.
+
+
+    Upon successful execution, cmd.exe will execute cmd.exe against Active Directory
+    to list the "Domain Computers" group. Output will be via stdout.'
+  command: 'net group "Domain Computers" /domain
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Remote System Discovery - nltest
+  description: 'Identify domain controllers for specified domain.
+
+
+    Upon successful execution, cmd.exe will execute nltest.exe against a target domain
+    to retrieve a list of domain controllers. Output will be via stdout.'
+  command: 'nltest.exe /dclist:#{target_domain}
+
+    '
+  cleanup: ''
+  input_arguments:
+    target_domain:
+      description: Domain to query for domain controllers
+      type: string
+      default: '%userdnsdomain%'
+- name: Remote System Discovery - ping sweep
+  description: 'Identify remote systems via ping sweep.
+
+
+    Upon successful execution, cmd.exe will perform a for loop against the 192.168.1.1/24
+    network. Output will be via stdout.'
+  command: "for /l %i in (#{start_host},1,#{stop_host}) do ping -n 1 -w 100 #{subnet}.%i\
+    \  \n"
+  cleanup: ''
+  input_arguments:
+    start_host:
+      description: Last octet starting value for ping sweep.
+      type: string
+      default: '1'
+    stop_host:
+      description: Last octet ending value for ping sweep.
+      type: string
+      default: '254'
+    subnet:
+      description: Subnet used for ping sweep.
+      type: string
+      default: 192.168.1
+- name: Remote System Discovery - arp
+  description: "Identify remote systems via arp. \n\nUpon successful execution, cmd.exe\
+    \ will execute arp to list out the arp cache. Output will be via stdout."
+  command: 'arp -a
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Remote System Discovery - nslookup
+  description: 'Powershell script that runs nslookup on cmd.exe against the local
+    /24 network of the first network adaptor listed in ipconfig.
+
+
+    Upon successful execution, powershell will identify the ip range (via ipconfig)
+    and perform a for loop and execute nslookup against that IP range. Output will
+    be via stdout.'
+  command: '$localip = ((ipconfig | findstr [0-9].\.)[0]).Split()[-1]
+
+    $pieces = $localip.split(".")
+
+    $firstOctet = $pieces[0]
+
+    $secondOctet = $pieces[1]
+
+    $thirdOctet = $pieces[2]
+
+    foreach ($ip in 1..255 | % { "$firstOctet.$secondOctet.$thirdOctet.$_" } ) {cmd.exe
+    /c nslookup $ip}
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Remote System Discovery - adidnsdump
+  description: 'This tool enables enumeration and exporting of all DNS records in
+    the zone for recon purposes of internal networks
+
+    Python 3 and adidnsdump must be installed, use the get_prereq_command''s to meet
+    the prerequisites for this test.
+
+    Successful execution of this test will list dns zones in the terminal.'
+  command: '"#{venv_path}\Scripts\adidnsdump" -u #{user_name} -p #{acct_pass} --print-zones
+    #{host_name}
+
+    '
+  cleanup: ''
+  input_arguments:
+    user_name:
+      description: username including domain.
+      type: string
+      default: domain\user
+    acct_pass:
+      description: Account password.
+      type: string
+      default: password
+    host_name:
+      description: hostname or ip address to connect to.
+      type: string
+      default: 192.168.1.1
+    venv_path:
+      description: Path to the folder for the tactics venv
+      type: string
+      default: PathToAtomicsFolder\..\ExternalPayloads\venv_t1018
+- name: Adfind - Enumerate Active Directory Computer Objects
+  description: 'Adfind tool can be used for reconnaissance in an Active directory
+    environment. This example has been documented by ransomware actors enumerating
+    Active Directory Computer Objects
+
+    reference- http://www.joeware.net/freetools/tools/adfind/, https://www.fireeye.com/blog/threat-research/2019/04/pick-six-intercepting-a-fin6-intrusion.html'
+  command: '"PathToAtomicsFolder\..\ExternalPayloads\AdFind.exe" -f (objectcategory=computer)
+    #{optional_args}
+
+    '
+  cleanup: ''
+  input_arguments:
+    optional_args:
+      description: Allows defining arguments to add to the adfind command to tailor
+        it to the specific needs of the environment. Use "-arg" notation to add arguments
+        separated by spaces.
+      type: string
+      default: null
+- name: Adfind - Enumerate Active Directory Domain Controller Objects
+  description: 'Adfind tool can be used for reconnaissance in an Active directory
+    environment. This example has been documented by ransomware actors enumerating
+    Active Directory Domain Controller Objects
+
+    reference- http://www.joeware.net/freetools/tools/adfind/, https://www.fireeye.com/blog/threat-research/2019/04/pick-six-intercepting-a-fin6-intrusion.html'
+  command: '"PathToAtomicsFolder\..\ExternalPayloads\AdFind.exe" #{optional_args}
+    -sc dclist
+
+    '
+  cleanup: ''
+  input_arguments:
+    optional_args:
+      description: Allows defining arguments to add to the adfind command to tailor
+        it to the specific needs of the environment. Use "-arg" notation to add arguments
+        separated by spaces.
+      type: string
+      default: null
+- name: Enumerate domain computers within Active Directory using DirectorySearcher
+  description: "This test is a Powershell script that enumerates Active Directory\
+    \ to determine computers that are joined to the domain. \nThis test is designed\
+    \ to mimic how SessionGopher can determine the additional systems within a domain,\
+    \ which has been used before by threat actors to aid in lateral movement. \nReference:\
+    \ [Head Fake: Tackling Disruptive Ransomware Attacks](https://www.mandiant.com/resources/head-fake-tackling-disruptive-ransomware-attacks).\
+    \ \nUpon successful execution, this test will output the names of the computers\
+    \ that reside on the domain to the console window."
+  command: "$DirectorySearcher = New-Object System.DirectoryServices.DirectorySearcher(\"\
+    (ObjectCategory=Computer)\")\n$DirectorySearcher.PropertiesToLoad.Add(\"Name\"\
+    )\n$Computers = $DirectorySearcher.findall()\nforeach ($Computer in $Computers)\
+    \ {\n  $Computer = $Computer.Properties.name\n  if (!$Computer) { Continue }\n\
+    \  Write-Host $Computer}\n"
+  cleanup: ''
+  input_arguments: {}
+- name: Enumerate Active Directory Computers with Get-AdComputer
+  description: 'The following native test will utilize Get-AdComputer to enumerate
+    Computers within Active Directory.
+
+    Upon successful execution a listing of Computers will output with their paths
+    in AD.
+
+    Reference: https://github.com/MicrosoftDocs/windows-powershell-docs/blob/main/docset/winserver2022-ps/activedirectory/Get-ADComputer.md'
+  command: 'Get-AdComputer -Filter *
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Enumerate Active Directory Computers with ADSISearcher
+  description: 'The following native test will utilize ADSISearcher to enumerate computers
+    within Active Directory.
+
+    Upon successful execution a listing of computers will output with their paths
+    in AD.
+
+    Reference: https://devblogs.microsoft.com/scripting/use-the-powershell-adsisearcher-type-accelerator-to-search-active-directory/'
+  command: '([adsisearcher]"objectcategory=computer").FindAll(); ([adsisearcher]"objectcategory=computer").FindOne()
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Get-DomainController with PowerView
+  description: Utilizing PowerView, run Get-DomainController to identify the Domain
+    Controller. Upon execution, information about the domain controller within the
+    domain will be displayed.
+  command: '[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+    IEX (IWR ''https://raw.githubusercontent.com/PowerShellMafia/PowerSploit/master/Recon/PowerView.ps1''
+    -UseBasicParsing); Get-DomainController -verbose
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Get-WmiObject to Enumerate Domain Controllers
+  description: 'The following native test will utilize get-wmiobject to enumerate
+    Active Directory for Domain Controllers.
+
+    Upon successful execution a listing of Systems from AD will output with their
+    paths.
+
+    Reference: https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-wmiobject?view=powershell-5.1'
+  command: 'try { get-wmiobject -class ds_computer -namespace root\directory\ldap
+    -ErrorAction Stop }
+
+    catch { $_; exit $_.Exception.HResult }
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Remote System Discovery - net group Domain Controller
+  description: 'Identify remote systems with net.exe querying the Active Directory
+    Domain Controller.
+
+    Upon successful execution, cmd.exe will execute cmd.exe against Active Directory
+    to list the "Domain Controller" in the domain. Output will be via stdout.'
+  command: 'net group /domain "Domain controllers"
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Enumerate Remote Hosts with Netscan
+  description: This test uses Netscan to identify remote hosts in a specified network
+    range.
+  command: cmd /c '#{netscan_path}' /hide /auto:"$env:temp\T1018NetscanOutput.txt"
+    /range:'#{range_to_scan}'
+  cleanup: 'remove-item "$env:temp\T1018NetscanOutput.txt" -force -erroraction silentlycontinue
+
+    '
+  input_arguments:
+    netscan_path:
+      description: NetScan exe location
+      type: path
+      default: PathToAtomicsFolder\..\ExternalPayloads\netscan\64-bit\netscan.exe
+    range_to_scan:
+      description: The IP range to scan with Netscan
+      type: string
+      default: 127.0.0.1-127.0.0.1

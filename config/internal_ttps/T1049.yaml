@@ -1,0 +1,70 @@
+technique_id: T1049
+name: System Network Connections Discovery
+platform: windows
+tests:
+- name: System Network Connections Discovery
+  description: 'Get a listing of network connections.
+
+
+    Upon successful execution, cmd.exe will execute `netstat`, `net use` and `net
+    sessions`. `net sessions` requires
+
+    elevated privileges; on standard user accounts this command may not return results.
+    Results will output via stdout.'
+  command: 'netstat -ano
+
+    net use
+
+    net sessions 2>nul
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: System Network Connections Discovery with PowerShell
+  description: 'Get a listing of network connections.
+
+    Upon successful execution, powershell.exe will execute `get-NetTCPConnection`.
+    Results will output via stdout.'
+  command: 'Get-NetTCPConnection
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: System Network Connections Discovery via PowerShell (Process Mapping)
+  description: Enumerate TCP connections and map to owning process names via PowerShell.
+  command: "Get-NetTCPConnection | ForEach-Object {\n  $p = Get-Process -Id $_.OwningProcess\
+    \ -ErrorAction SilentlyContinue\n  [pscustomobject]@{\n    Local   = \"$($_.LocalAddress):$($_.LocalPort)\"\
+    \n    Remote  = \"$($_.RemoteAddress):$($_.RemotePort)\"\n    State   = $_.State\n\
+    \    PID     = $_.OwningProcess\n    Process = if ($p) { $p.ProcessName } else\
+    \ { $null }\n  }\n} | Sort-Object State,Process | Format-Table -AutoSize\n"
+  cleanup: ''
+  input_arguments: {}
+- name: System Discovery using SharpView
+  description: "Get a listing of network connections, domains, domain users, and etc.\
+    \  \nsharpview.exe located in the bin folder, an opensource red-team tool.\nUpon\
+    \ successful execution, cmd.exe will execute sharpview.exe <method>. Results will\
+    \ output via stdout."
+  command: '$syntaxList = #{syntax}
+
+    foreach ($syntax in $syntaxList) {
+
+    #{SharpView} $syntax -}
+
+    '
+  cleanup: ''
+  input_arguments:
+    SharpView_url:
+      description: sharpview download URL
+      type: url
+      default: https://github.com/tevora-threat/SharpView/blob/b60456286b41bb055ee7bc2a14d645410cca9b74/Compiled/SharpView.exe?raw=true
+    SharpView:
+      description: Path of the executable opensource redteam tool used for the performing
+        this atomic.
+      type: path
+      default: PathToAtomicsFolder\..\ExternalPayloads\SharpView.exe
+    syntax:
+      description: Arguements method used along with SharpView to get listing of network
+        connections, domains, domain users, and etc.
+      type: string
+      default: "\"Invoke-ACLScanner\", \"Invoke-Kerberoast\", \"Find-DomainShare\"\
+        \ \n"

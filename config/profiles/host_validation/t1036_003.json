@@ -1,0 +1,77 @@
+{
+  "profile_id": "profile_t1036_003",
+  "name": "T1036.003: Masquerading: Rename System Utilities",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1036.003.",
+  "technique_ids": [
+    "T1036.003"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1036.003",
+      "technique_name": "Masquerading: Rename System Utilities",
+      "name": "Masquerading as Windows LSASS process",
+      "auto_generated_guid": "5ba5a3d1-cf3c-4499-968a-a93155d1f717",
+      "executor": "command_prompt",
+      "command": "copy %SystemRoot%\\System32\\cmd.exe %SystemRoot%\\Temp\\lsass.exe\n%SystemRoot%\\Temp\\lsass.exe /B\n"
+    },
+    {
+      "technique_id": "T1036.003",
+      "technique_name": "Masquerading: Rename System Utilities",
+      "name": "Masquerading - cscript.exe running as notepad.exe",
+      "auto_generated_guid": "3a2a578b-0a01-46e4-92e3-62e2859b42f0",
+      "executor": "command_prompt",
+      "command": "copy %SystemRoot%\\System32\\cscript.exe %APPDATA%\\notepad.exe /Y\ncmd.exe /c %APPDATA%\\notepad.exe /B\n"
+    },
+    {
+      "technique_id": "T1036.003",
+      "technique_name": "Masquerading: Rename System Utilities",
+      "name": "Masquerading - wscript.exe running as svchost.exe",
+      "auto_generated_guid": "24136435-c91a-4ede-9da1-8b284a1c1a23",
+      "executor": "command_prompt",
+      "command": "copy %SystemRoot%\\System32\\wscript.exe %APPDATA%\\svchost.exe /Y\ncmd.exe /c %APPDATA%\\svchost.exe \"PathToAtomicsFolder\\..\\ExternalPayloads\\T1036.003\\src\\T1036.003_masquerading.vbs\"\n"
+    },
+    {
+      "technique_id": "T1036.003",
+      "technique_name": "Masquerading: Rename System Utilities",
+      "name": "Masquerading - powershell.exe running as taskhostw.exe",
+      "auto_generated_guid": "ac9d0fc3-8aa8-4ab5-b11f-682cd63b40aa",
+      "executor": "command_prompt",
+      "command": "copy %windir%\\System32\\windowspowershell\\v1.0\\powershell.exe %APPDATA%\\taskhostw.exe /Y\ncmd.exe /K %APPDATA%\\taskhostw.exe\n"
+    },
+    {
+      "technique_id": "T1036.003",
+      "technique_name": "Masquerading: Rename System Utilities",
+      "name": "Masquerading - non-windows exe running as windows exe",
+      "auto_generated_guid": "bc15c13f-d121-4b1f-8c7d-28d95854d086",
+      "executor": "powershell",
+      "command": "copy \"#{inputfile}\" #{outputfile}\ntry { $myT1036_003 = (Start-Process -PassThru -FilePath #{outputfile}).Id }\ncatch { $_; exit $_.Exception.HResult}\nStop-Process -ID $myT1036_003\n"
+    },
+    {
+      "technique_id": "T1036.003",
+      "technique_name": "Masquerading: Rename System Utilities",
+      "name": "Masquerading - windows exe running as different windows exe",
+      "auto_generated_guid": "c3d24a39-2bfe-4c6a-b064-90cd73896cb0",
+      "executor": "powershell",
+      "command": "copy \"#{inputfile}\" #{outputfile}\n$myT1036_003 = (Start-Process -PassThru -FilePath #{outputfile}).Id\nStop-Process -ID $myT1036_003\n"
+    },
+    {
+      "technique_id": "T1036.003",
+      "technique_name": "Masquerading: Rename System Utilities",
+      "name": "Malicious process Masquerading as LSM.exe",
+      "auto_generated_guid": "83810c46-f45e-4485-9ab6-8ed0e9e6ed7f",
+      "executor": "command_prompt",
+      "command": "copy C:\\Windows\\System32\\cmd.exe C:\\lsm.exe\nC:\\lsm.exe /c echo T1036.003 > C:\\T1036.003.txt\n"
+    }
+  ]
+}

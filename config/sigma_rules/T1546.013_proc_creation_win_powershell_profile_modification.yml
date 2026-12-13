@@ -1,0 +1,18 @@
+title: Potential PowerShell Profile Modification Via Command Line
+id: c380858e-d900-4100-b8f4-6338573efd46
+status: test
+description: Detects command line activity modifying PowerShell profiles or ActiveX registry keys.
+tags:
+    - attack.persistence
+    - attack.t1546.013
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        CommandLine|contains:
+            - 'ActiveX Compatibility'
+            - '$profile'
+            - 'thumbs.ini'
+    condition: selection
+level: high

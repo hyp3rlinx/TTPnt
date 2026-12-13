@@ -1,0 +1,41 @@
+{
+  "profile_id": "profile_t1136_002",
+  "name": "T1136.002: Create Account: Domain Account",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1136.002.",
+  "technique_ids": [
+    "T1136.002"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1136.002",
+      "technique_name": "Create Account: Domain Account",
+      "name": "Create a new Windows domain admin user",
+      "auto_generated_guid": "fcec2963-9951-4173-9bfa-98d8b7834e62",
+      "executor": "command_prompt",
+      "command": "net user \"#{username}\" \"#{password}\" /add /domain\nnet group \"#{group}\" \"#{username}\" /add /domain\n"
+    },
+    {
+      "technique_id": "T1136.002",
+      "technique_name": "Create Account: Domain Account",
+      "name": "Create a new account similar to ANONYMOUS LOGON",
+      "auto_generated_guid": "dc7726d2-8ccb-4cc6-af22-0d5afb53a548",
+      "executor": "command_prompt",
+      "command": "net user \"#{username}\" \"#{password}\" /add /domain\n"
+    },
+    {
+      "technique_id": "T1136.002",
+      "technique_name": "Create Account: Domain Account",
+      "name": "Create a new Domain Account using PowerShell",
+      "auto_generated_guid": "5a3497a4-1568-4663-b12a-d4a5ed70c7d7",
+      "executor": "powershell",
+      "command": "$SamAccountName = '#{username}'\n$AccountPassword = ConvertTo-SecureString '#{password}' -AsPlainText -Force\nAdd-Type -AssemblyName System.DirectoryServices.AccountManagement\n$Context = New-Object -TypeName System.DirectoryServices.AccountManagement.PrincipalContext -ArgumentList ([System.DirectoryServices.AccountManagement.ContextType]::Domain)\n$User = New-Object -TypeName System.DirectoryServices.AccountManagement.UserPrincipal -ArgumentList ($Context)\n$User.SamAccountName = $SamAccountName\n$TempCred = New-Object System.Management.Automation.PSCredential('a', $AccountPassword)\n$User.SetPassword($TempCred.GetNetworkCredential().Password)\n$User.Enabled = $True\n$User.PasswordNotRequired = $False\n$User.DisplayName = $SamAccountName\n$User.Save()\n$User\n"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1505_002",
+  "name": "T1505.002: Server Software Component: Transport Agent",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1505.002.",
+  "technique_ids": [
+    "T1505.002"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1505.002",
+      "technique_name": "Server Software Component: Transport Agent",
+      "name": "Install MS Exchange Transport Agent Persistence",
+      "auto_generated_guid": "43e92449-ff60-46e9-83a3-1a38089df94d",
+      "executor": "powershell",
+      "command": "Install-TransportAgent -Name #{transport_agent_identity} -TransportAgentFactory #{class_factory} -AssemblyPath #{dll_path}\nEnable-TransportAgent #{transport_agent_identity}\nGet-TransportAgent | Format-List Name,Enabled\n"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "profile_id": "profile_t1218_003",
+  "name": "T1218.003: Signed Binary Proxy Execution: CMSTP",
+  "tactical_phase": "Execution",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1218.003.",
+  "technique_ids": [
+    "T1218.003"
+  ],
+  "chain_sequence": [
+    1,
+    2
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1218.003",
+      "technique_name": "Signed Binary Proxy Execution: CMSTP",
+      "name": "CMSTP Executing Remote Scriptlet",
+      "auto_generated_guid": "34e63321-9683-496b-bbc1-7566bc55e624",
+      "executor": "command_prompt",
+      "command": "cmstp.exe /s \"#{inf_file_path}\"\n"
+    },
+    {
+      "technique_id": "T1218.003",
+      "technique_name": "Signed Binary Proxy Execution: CMSTP",
+      "name": "CMSTP Executing UAC Bypass",
+      "auto_generated_guid": "748cb4f6-2fb3-4e97-b7ad-b22635a09ab0",
+      "executor": "command_prompt",
+      "command": "cmstp.exe /s \"#{inf_file_uac}\" /au\n"
+    }
+  ]
+}

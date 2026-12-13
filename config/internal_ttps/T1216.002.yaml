@@ -1,0 +1,18 @@
+technique_id: T1216.002
+name: 'System Script Proxy Execution: SyncAppvPublishingServer'
+platform: windows
+tests:
+- name: SyncAppvPublishingServer Signed Script PowerShell Command Execution
+  description: 'Executes the signed SyncAppvPublishingServer script with options to
+    execute an arbitrary PowerShell command.
+
+    Upon execution, calc.exe will be launched.'
+  command: 'C:\windows\system32\SyncAppvPublishingServer.vbs "\n;#{command_to_execute}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    command_to_execute:
+      description: A PowerShell command to execute.
+      type: string
+      default: Start-Process calc

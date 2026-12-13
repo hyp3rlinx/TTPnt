@@ -1,0 +1,71 @@
+technique_id: T1489
+name: Service Stop
+platform: windows
+tests:
+- name: Windows - Stop service using Service Controller
+  description: 'Stops a specified service using the sc.exe command. Upon execution,
+    if the spooler service was running infomration will be displayed saying
+
+    it has changed to a state of STOP_PENDING. If the spooler service was not running
+    "The service has not been started." will be displayed and it can be
+
+    started by running the cleanup command.'
+  command: 'sc.exe stop #{service_name}
+
+    '
+  cleanup: 'sc.exe start #{service_name} >nul 2>&1
+
+    '
+  input_arguments:
+    service_name:
+      description: Name of a service to stop
+      type: string
+      default: spooler
+- name: Windows - Stop service using net.exe
+  description: 'Stops a specified service using the net.exe command. Upon execution,
+    if the service was running "The Print Spooler service was stopped successfully."
+
+    will be displayed. If the service was not running, "The Print Spooler service
+    is not started." will be displayed and it can be
+
+    started by running the cleanup command.'
+  command: 'net.exe stop #{service_name}
+
+    '
+  cleanup: 'net.exe start #{service_name} >nul 2>&1
+
+    '
+  input_arguments:
+    service_name:
+      description: Name of a service to stop
+      type: string
+      default: spooler
+- name: Windows - Stop service by killing process
+  description: 'Stops a specified service killng the service''s process.
+
+    This technique was used by WannaCry. Upon execution, if the spoolsv service was
+    running "SUCCESS: The process "spoolsv.exe" with PID 2316 has been terminated."
+
+    will be displayed. If the service was not running "ERROR: The process "spoolsv.exe"
+    not found." will be displayed and it can be
+
+    started by running the cleanup command.'
+  command: 'taskkill.exe /f /im #{process_name}
+
+    '
+  cleanup: ''
+  input_arguments:
+    process_name:
+      description: Name of a process to kill
+      type: string
+      default: spoolsv.exe
+- name: Windows - iisreset.exe to stop Internet services
+  description: Stops Internet services upon running. Used by BlackCat ransomware to
+    release/prevent locks on files to be encrypted.
+  command: 'iisreset.exe /stop
+
+    '
+  cleanup: "iisreset.exe /start\nif(Test-Path -Path \"$env:TEMP\\T1489_enabled\"){\n\
+    \  Disable-WindowsOptionalFeature -Online -FeatureName IIS-WebServerRole -NoRestart\n\
+    \  Remove-Item \"$env:TEMP\\T1489_enabled\" -Force\n}\n"
+  input_arguments: {}

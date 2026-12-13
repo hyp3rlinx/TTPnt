@@ -1,0 +1,104 @@
+{
+  "profile_id": "profile_t1686",
+  "name": "T1686: Disable or Modify System Firewall",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1686.",
+  "technique_ids": [
+    "T1686"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1686",
+      "technique_name": "Disable or Modify System Firewall",
+      "name": "Disable Microsoft Defender Firewall",
+      "auto_generated_guid": "88d05800-a5e4-407e-9b53-ece4174f197f",
+      "executor": "command_prompt",
+      "command": "netsh advfirewall set currentprofile state off\n"
+    },
+    {
+      "technique_id": "T1686",
+      "technique_name": "Disable or Modify System Firewall",
+      "name": "Disable Microsoft Defender Firewall via Registry",
+      "auto_generated_guid": "afedc8c4-038c-4d82-b3e5-623a95f8a612",
+      "executor": "command_prompt",
+      "command": "reg add \"HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\PublicProfile\" /v \"EnableFirewall\" /t REG_DWORD /d 0 /f\n"
+    },
+    {
+      "technique_id": "T1686",
+      "technique_name": "Disable or Modify System Firewall",
+      "name": "Allow SMB and RDP on Microsoft Defender Firewall",
+      "auto_generated_guid": "d9841bf8-f161-4c73-81e9-fd773a5ff8c1",
+      "executor": "command_prompt",
+      "command": "netsh advfirewall firewall set rule group=\"remote desktop\" new enable=Yes\nnetsh advfirewall firewall set rule group=\"file and printer sharing\" new enable=Yes\n"
+    },
+    {
+      "technique_id": "T1686",
+      "technique_name": "Disable or Modify System Firewall",
+      "name": "Opening ports for proxy - HARDRAIN",
+      "auto_generated_guid": "15e57006-79dd-46df-9bf9-31bc24fb5a80",
+      "executor": "command_prompt",
+      "command": "netsh advfirewall firewall add rule name=\"atomic testing\" action=allow dir=in protocol=TCP localport=450 \n"
+    },
+    {
+      "technique_id": "T1686",
+      "technique_name": "Disable or Modify System Firewall",
+      "name": "Open a local port through Windows Firewall to any profile",
+      "auto_generated_guid": "9636dd6e-7599-40d2-8eee-ac16434f35ed",
+      "executor": "powershell",
+      "command": "netsh advfirewall firewall add rule name=\"Open Port to Any\" dir=in protocol=tcp localport=#{local_port} action=allow profile=any"
+    },
+    {
+      "technique_id": "T1686",
+      "technique_name": "Disable or Modify System Firewall",
+      "name": "Allow Executable Through Firewall Located in Non-Standard Location",
+      "auto_generated_guid": "6f5822d2-d38d-4f48-9bfc-916607ff6b8c",
+      "executor": "powershell",
+      "command": "Copy-Item \"#{exe_file_path}\" -Destination \"C:\\Users\\$env:UserName\" -Force\nnetsh advfirewall firewall add rule name=\"Atomic Test\" dir=in action=allow program=\"C:\\Users\\$env:UserName\\AtomicTest.exe\" enable=yes\n"
+    },
+    {
+      "technique_id": "T1686",
+      "technique_name": "Disable or Modify System Firewall",
+      "name": "LockBit Black - Unusual Windows firewall registry modification -cmd",
+      "auto_generated_guid": "a4651931-ebbb-4cde-9363-ddf3d66214cb",
+      "executor": "command_prompt",
+      "command": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\" /v EnableFirewall /t REG_DWORD /d 0 /f\nreg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile\" /v EnableFirewall /t REG_DWORD /d 0 /f\n"
+    },
+    {
+      "technique_id": "T1686",
+      "technique_name": "Disable or Modify System Firewall",
+      "name": "LockBit Black - Unusual Windows firewall registry modification -Powershell",
+      "auto_generated_guid": "80b453d1-eec5-4144-bf08-613a6c3ffe12",
+      "executor": "powershell",
+      "command": "New-ItemProperty \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\" -Name EnableFirewall -PropertyType DWORD -Value 0 -Force\nNew-ItemProperty \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile\" -Name EnableFirewall -PropertyType DWORD -Value 0 -Force\n"
+    },
+    {
+      "technique_id": "T1686",
+      "technique_name": "Disable or Modify System Firewall",
+      "name": "Blackbit - Disable Windows Firewall using netsh firewall",
+      "auto_generated_guid": "91f348e6-3760-4997-a93b-2ceee7f254ee",
+      "executor": "command_prompt",
+      "command": "netsh firewall set opmode mode=disable\n"
+    },
+    {
+      "technique_id": "T1686",
+      "technique_name": "Disable or Modify System Firewall",
+      "name": "Set a firewall rule using New-NetFirewallRule",
+      "auto_generated_guid": "94be7646-25f6-467e-af23-585fb13000c8",
+      "executor": "powershell",
+      "command": "New-NetFirewallRule -DisplayName \"New rule\" -Direction \"#{direction}\" -LocalPort \"#{local_port}\" -Protocol \"#{protocol}\" -Action \"#{action}\""
+    }
+  ]
+}

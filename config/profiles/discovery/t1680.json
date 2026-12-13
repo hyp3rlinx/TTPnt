@@ -1,0 +1,32 @@
+{
+  "profile_id": "profile_t1680",
+  "name": "T1680: Local Storage Discovery",
+  "tactical_phase": "Discovery",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1680.",
+  "technique_ids": [
+    "T1680"
+  ],
+  "chain_sequence": [
+    1,
+    2
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1680",
+      "technique_name": "Local Storage Discovery",
+      "name": "Local Storage Discovery via PSDrive",
+      "auto_generated_guid": "3a4d51bd-b0f5-4249-821c-ba8997c42c00",
+      "executor": "powershell",
+      "command": "Get-PSDrive -PSProvider FileSystem\nGet-Volume"
+    },
+    {
+      "technique_id": "T1680",
+      "technique_name": "Local Storage Discovery",
+      "name": "Local Storage Discovery via wmic ",
+      "auto_generated_guid": "1c11a623-e783-4b2f-ad4a-0a62591e8f85",
+      "executor": "command_prompt",
+      "command": "wmic logicaldisk get deviceid, freespace, size, volumeserialnumber"
+    }
+  ]
+}

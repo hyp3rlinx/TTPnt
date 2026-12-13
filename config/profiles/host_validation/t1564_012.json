@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1564_012",
+  "name": "T1564.012: Hide Artifacts: File/Path Exclusions",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1564.012.",
+  "technique_ids": [
+    "T1564.012"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1564.012",
+      "technique_name": "Hide Artifacts: File/Path Exclusions",
+      "name": "Stage and execute a payload from a Windows Defender excluded path",
+      "auto_generated_guid": "0303c07b-545e-4c0b-89f4-aea84a7a8d8e",
+      "executor": "powershell",
+      "command": "Copy-Item \"#{payload_source}\" -Destination \"#{excluded_path}\\#{payload_name}\" -Force\nStart-Process \"#{excluded_path}\\#{payload_name}\"\n"
+    }
+  ]
+}

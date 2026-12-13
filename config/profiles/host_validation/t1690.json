@@ -1,0 +1,32 @@
+{
+  "profile_id": "profile_t1690",
+  "name": "T1690: Prevent Command History Logging",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1690.",
+  "technique_ids": [
+    "T1690"
+  ],
+  "chain_sequence": [
+    1,
+    2
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1690",
+      "technique_name": "Prevent Command History Logging",
+      "name": "Disable Windows Command Line Auditing using reg.exe",
+      "auto_generated_guid": "1329d5ab-e10e-4e5e-93d1-4d907eb656e5",
+      "executor": "command_prompt",
+      "command": "reg add HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit /v ProcessCreationIncludeCmdLine_Enabled /t REG_DWORD /d 0 /f\n"
+    },
+    {
+      "technique_id": "T1690",
+      "technique_name": "Prevent Command History Logging",
+      "name": "Disable Windows Command Line Auditing using Powershell Cmdlet",
+      "auto_generated_guid": "95f5c72f-6dfe-45f3-a8c1-d8faa07176fa",
+      "executor": "powershell",
+      "command": "New-ItemProperty -Path \"HKLM:Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit\" -Name \"ProcessCreationIncludeCmdLine_Enabled\" -Value 0 -PropertyType DWORD -Force -ErrorAction Ignore\n"
+    }
+  ]
+}

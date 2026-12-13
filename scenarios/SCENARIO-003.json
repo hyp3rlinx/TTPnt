@@ -1,0 +1,13 @@
+{
+  "scenario_id": "SCENARIO-003",
+  "name": "Chain: T1082",
+  "description": "",
+  "sequence": [
+    {
+      "step": 1,
+      "tech_id": "T1082",
+      "test_name": "System Information Discovery",
+      "time_offset_seconds": 2
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1547_008",
+  "name": "T1547.008: Boot or Logon Autostart Execution: LSASS Driver",
+  "tactical_phase": "Persistence",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1547.008.",
+  "technique_ids": [
+    "T1547.008"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1547.008",
+      "technique_name": "Boot or Logon Autostart Execution: LSASS Driver",
+      "name": "Modify Registry to load Arbitrary DLL into LSASS - LsaDbExtPt",
+      "auto_generated_guid": "8ecef16d-d289-46b4-917b-0dba6dc81cf1",
+      "executor": "powershell",
+      "command": "New-ItemProperty -Path HKLM:\\SYSTEM\\CurrentControlSet\\Services\\NTDS -Name LsaDbExtPt -Value \"#{dll_path}\"\n"
+    }
+  ]
+}

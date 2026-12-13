@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1037_001",
+  "name": "T1037.001: Boot or Logon Initialization Scripts: Logon Script (Windows)",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1037.001.",
+  "technique_ids": [
+    "T1037.001"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1037.001",
+      "technique_name": "Boot or Logon Initialization Scripts: Logon Script (Windows)",
+      "name": "Logon Scripts",
+      "auto_generated_guid": "d6042746-07d4-4c92-9ad8-e644c114a231",
+      "executor": "command_prompt",
+      "command": "echo \"#{script_command}\" > #{script_path}\nREG.exe ADD HKCU\\Environment /v UserInitMprLogonScript /t REG_SZ /d \"#{script_path}\" /f\n"
+    }
+  ]
+}

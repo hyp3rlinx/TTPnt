@@ -646,9 +646,12 @@ You are solely responsible for obtaining explicit, lawful authorization from the
 Provided "AS IS" without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, or non-infringement. Coverage results, rule matches, and evasion test outputs reflect point-in-time test conditions in a given test environment, which can change over time, and do not guarantee detection or prevention in production.
 
 By continuing to use TTPnt, you accept full responsibility. The author is not liable for misuse, damage, or legal violations whatsoever.
+<<<<<<< HEAD
 
 <img width="783" height="792" alt="TTPnt_2" src="https://github.com/user-attachments/assets/f3881109-3a6f-4019-b76c-16a584b88ca1" />
 <img width="780" height="396" alt="TTPnt_1" src="https://github.com/user-attachments/assets/34326513-bab4-45e2-8817-983faa6f1465" />
 <img width="1391" height="644" alt="TTPnt_3" src="https://github.com/user-attachments/assets/b800e1f0-ca14-400e-b6c5-d8eaf1b0b506" />
 <img width="823" height="680" alt="TTPnt_4" src="https://github.com/user-attachments/assets/80326dce-0e85-4278-9052-3fa3dec4f8bb" />
 <img width="722" height="550" alt="TTPnt_5" src="https://github.com/user-attachments/assets/7891dfee-1a89-4ab8-86e2-752d0cb46e9c" />
+=======
+>>>>>>> fd0d747 (Release v1)

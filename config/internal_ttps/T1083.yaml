@@ -1,0 +1,132 @@
+technique_id: T1083
+name: File and Directory Discovery
+platform: windows
+tests:
+- name: File and Directory Discovery (cmd.exe)
+  description: Find or discover files on the file system.  Upon successful execution,
+    this test will output the results of all the data discovery commands to a specified
+    file.
+  command: 'dir /s c:\ >> #{output_file}
+
+    dir /s "c:\Documents and Settings" >> #{output_file}
+
+    dir /s "c:\Program Files\" >> #{output_file}
+
+    dir "%systemdrive%\Users\*.*" >> #{output_file}
+
+    dir "%userprofile%\AppData\Roaming\Microsoft\Windows\Recent\*.*" >> #{output_file}
+
+    dir "%userprofile%\Desktop\*.*" >> #{output_file}
+
+    tree /F >> #{output_file}
+
+    '
+  cleanup: 'del #{output_file}
+
+    '
+  input_arguments:
+    output_file:
+      description: File to output results to
+      type: string
+      default: '%temp%\T1083Test1.txt'
+- name: File and Directory Discovery (PowerShell)
+  description: Find or discover files on the file system. Upon execution, file and
+    folder information will be displayed.
+  command: 'ls -recurse
+
+    get-childitem -recurse
+
+    gci -recurse
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Simulating MAZE Directory Enumeration
+  description: 'This test emulates MAZE ransomware''s ability to enumerate directories
+    using Powershell.
+
+    Upon successful execution, this test will output the directory enumeration results
+    to a specified file, as well as display them in the active window.
+
+    See https://www.mandiant.com/resources/tactics-techniques-procedures-associated-with-maze-ransomware-incidents'
+  command: "$folderarray = @(\"Desktop\", \"Downloads\", \"Documents\", \"AppData/Local\"\
+    , \"AppData/Roaming\")\nGet-ChildItem -Path $env:homedrive -ErrorAction SilentlyContinue\
+    \ | Out-File -append #{File_to_output}\nGet-ChildItem -Path $env:programfiles\
+    \ -erroraction silentlycontinue | Out-File -append #{File_to_output}\nGet-ChildItem\
+    \ -Path \"${env:ProgramFiles(x86)}\" -erroraction silentlycontinue | Out-File\
+    \ -append #{File_to_output}\n$UsersFolder = \"$env:homedrive\\Users\\\"\nforeach\
+    \ ($directory in Get-ChildItem -Path $UsersFolder -ErrorAction SilentlyContinue)\n\
+    {\nforeach ($secondarydirectory in $folderarray)\n {Get-ChildItem -Path \"$UsersFolder/$directory/$secondarydirectory\"\
+    \ -ErrorAction SilentlyContinue | Out-File -append #{File_to_output}}\n}\ncat\
+    \ #{File_to_output}\n"
+  cleanup: 'remove-item #{File_to_output} -ErrorAction SilentlyContinue
+
+    '
+  input_arguments:
+    File_to_output:
+      description: File to output results to
+      type: string
+      default: $env:temp\T1083Test5.txt
+- name: Launch DirLister Executable
+  description: 'Launches the DirLister executable for a short period of time and then
+    exits.
+
+
+    Recently seen used by [BlackCat ransomware](https://news.sophos.com/en-us/2022/07/14/blackcat-ransomware-attacks-not-merely-a-byproduct-of-bad-luck/)
+    to create a list of accessible directories and files.'
+  command: 'Start-Process "#{dirlister_path}"
+
+    Start-Sleep -Second 4
+
+    Stop-Process -Name "DirLister"
+
+    '
+  cleanup: ''
+  input_arguments:
+    dirlister_path:
+      description: 'Path to the DirLister executable '
+      type: string
+      default: PathToAtomicsFolder\..\ExternalPayloads\DirLister.exe
+- name: Recursive Enumerate Files And Directories By Powershell
+  description: 'Adversary attempting to discover and collect sensitive documents and
+    archives
+
+    from a user’s system. The test recursively enumerates common user folders
+
+    (Documents, Downloads, Desktop, OneDrive) for file types of interest such as .pdf,
+    .doc,
+
+    .docx, .xls, .xlsx, .txt, .zip, .rar, and .7z.
+
+    This behavior is similar to malware like LOSTKEYS used by COLDRIVER in January
+    2025,
+
+    where attackers perform targeted file discovery to support strategic intelligence
+    collection https://www.zscaler.com/blogs/security-research/coldriver-updates-arsenal-baitswitch-and-simplefix.'
+  command: "$out = \"#{output_file}\"\n$dirsFilter = @('Documents','Downloads','Desktop','OneDrive')\n\
+    $exts = @('.pdf','.doc','.docx','.xls','.xlsx','.txt','.zip','.rar','.7z')\n$userProfile\
+    \ = [Environment]::GetFolderPath('UserProfile')\n$tr = [System.Collections.Generic.List[string]]::new()\n\
+    \nfunction MatchesExtension($path) {\n  try {\n    $e = [System.IO.Path]::GetExtension($path).ToLower()\n\
+    \    return $exts -contains $e\n  } catch { return $false }\n}\n\nfunction Scan-Dir($root)\
+    \ {\n  try {\n    $match = $false\n    foreach ($f in $dirsFilter) { if ($root\
+    \ -like \"*$f*\") { $match = $true; break } }\n    if (-not $match) { return }\n\
+    \n    [System.IO.Directory]::EnumerateFiles($root) | ForEach-Object {\n      if\
+    \ (MatchesExtension $_) {\n        $fi = [System.IO.FileInfo]::new($_)\n     \
+    \   $tr.Add(\"[File] $_ Size:$($fi.Length) LastWrite:$($fi.LastWriteTime)\")\n\
+    \      }\n    }\n\n    [System.IO.Directory]::EnumerateDirectories($root) | ForEach-Object\
+    \ {\n      Scan-Dir $_\n    }\n  } catch [System.UnauthorizedAccessException]\
+    \ {\n    $tr.Add(\"[AccessDenied] $root\")\n  } catch {\n    $tr.Add(\"[Error]\
+    \ $root => $($_.Exception.Message)\")\n  }\n}\n\n[System.IO.Directory]::EnumerateDirectories($userProfile)\
+    \ | ForEach-Object { Scan-Dir $_ }\n\n# Ensure output dir exists\n$outDir = [System.IO.Path]::GetDirectoryName($out)\n\
+    if (-not [string]::IsNullOrEmpty($outDir) -and -not (Test-Path $outDir)) {\n \
+    \ New-Item -Path $outDir -ItemType Directory -Force | Out-Null\n}\n\n# Write results\n\
+    $tr | Out-File -FilePath $out -Encoding UTF8\nWrite-Output \"Enumeration complete.\
+    \ Results written to: $out\"\n"
+  cleanup: 'Remove-Item -Path "#{output_file}" -ErrorAction SilentlyContinue
+
+    '
+  input_arguments:
+    output_file:
+      description: File to output results.
+      type: string
+      default: $env:TEMP\T1083-Enumerate-net.txt

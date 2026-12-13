@@ -1,0 +1,41 @@
+{
+  "profile_id": "profile_t1140",
+  "name": "T1140: Deobfuscate/Decode Files or Information",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1140.",
+  "technique_ids": [
+    "T1140"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1140",
+      "technique_name": "Deobfuscate/Decode Files or Information",
+      "name": "Deobfuscate/Decode Files Or Information",
+      "auto_generated_guid": "dc6fe391-69e6-4506-bd06-ea5eeb4082f8",
+      "executor": "command_prompt",
+      "command": "certutil -encode #{executable} %temp%\\T1140_calc.txt\ncertutil -decode %temp%\\T1140_calc.txt %temp%\\T1140_calc_decoded.exe\n"
+    },
+    {
+      "technique_id": "T1140",
+      "technique_name": "Deobfuscate/Decode Files or Information",
+      "name": "Certutil Rename and Decode",
+      "auto_generated_guid": "71abc534-3c05-4d0c-80f7-cbe93cb2aa94",
+      "executor": "command_prompt",
+      "command": "copy %windir%\\system32\\certutil.exe %temp%\\tcm.tmp\n%temp%\\tcm.tmp -encode #{executable} %temp%\\T1140_calc2.txt\n%temp%\\tcm.tmp -decode %temp%\\T1140_calc2.txt %temp%\\T1140_calc2_decoded.exe\n"
+    },
+    {
+      "technique_id": "T1140",
+      "technique_name": "Deobfuscate/Decode Files or Information",
+      "name": "Expand CAB with expand.exe",
+      "auto_generated_guid": "9f8b1c54-cb76-4d5e-bb1f-2f5c0e8f5a11",
+      "executor": "command_prompt",
+      "command": "mkdir \"#{output_dir}\" >nul 2>&1\necho hello from atomic red team > \"PathToAtomicsFolder\\T1140\\src\\art-expand-source.txt\"\nmakecab \"PathToAtomicsFolder\\T1140\\src\\art-expand-source.txt\" \"#{cab_path}\"\npushd \"#{output_dir}\"\nexpand \"#{cab_path}\" -F:* .\npopd\n"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+title: Potential Invoke-Mimikatz PowerShell Script
+id: 189e3b02-82b2-4b90-9662-411eb64486d4
+status: test
+description: Detects Invoke-Mimikatz PowerShell script and alike.
+references:
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/powershell/powershell_script/posh_ps_potential_invoke_mimikatz.yml
+author: Florian Roth (Nextron Systems), oscd.community
+date: 2018/10/25
+modified: 2022/10/09
+tags:
+    - attack.credential-access
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    product: windows
+    service: powershell
+detection:
+    selection:
+        ScriptBlockText|contains:
+            - 'Invoke-Mimikatz'
+            - 'DumpCreds'
+    condition: selection
+falsepositives:
+    - Penetration Testing
+level: high

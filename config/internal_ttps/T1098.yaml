@@ -1,0 +1,379 @@
+technique_id: T1098
+name: Account Manipulation
+platform: windows
+tests:
+- name: Admin Account Manipulate
+  description: Manipulate Admin Account Name
+  command: "$x = Get-Random -Minimum 2 -Maximum 9999\n$y = Get-Random -Minimum 2 -Maximum\
+    \ 9999\n$z = Get-Random -Minimum 2 -Maximum 9999\n$w = Get-Random -Minimum 2 -Maximum\
+    \ 9999\nWrite-Host HaHa_$x$y$z\n\n$fmm = Get-LocalGroupMember -Group Administrators\
+    \ |?{ $_.ObjectClass -match \"User\" -and $_.PrincipalSource -match \"Local\"\
+    } | Select Name\n\nforeach($member in $fmm) {\n    if($member -like \"*Administrator*\"\
+    ) {\n        $account = $member.Name.Split(\"\\\")[-1] # strip computername\\\n\
+    \        $originalDescription = (Get-LocalUser -Name $account).Description\n \
+    \       Set-LocalUser -Name $account -Description \"atr:$account;$originalDescription\"\
+    .Substring(0,48) # Keep original name in description\n        Rename-LocalUser\
+    \ -Name $account -NewName \"HaHa_$x$y$z\" # Required due to length limitation\n\
+    \        Write-Host \"Successfully Renamed $account Account on \" $Env:COMPUTERNAME\n\
+    \        }\n    }\n"
+  cleanup: "$list = Get-LocalUser |?{$_.Description -like \"atr:*\"}\nforeach($u in\
+    \ $list) {\n  $u.Description -match \"atr:(?<Name>[^;]+);(?<Description>.*)\"\n\
+    \  Set-LocalUser -Name $u.Name -Description $Matches.Description\n  Rename-LocalUser\
+    \ -Name $u.Name -NewName $Matches.Name\n  Write-Host \"Successfully Reverted Account\
+    \ $($u.Name) to $($Matches.Name) on \" $Env:COMPUTERNAME\n}\n"
+  input_arguments: {}
+- name: Domain Account and Group Manipulate
+  description: "Create a random atr-nnnnnnnn account and add it to a domain group\
+    \ (by default, Domain Admins). \n\nThe quickest way to run it is against a domain\
+    \ controller, using `-Session` of `Invoke-AtomicTest`. Alternatively,\nyou need\
+    \ to install PS Module ActiveDirectory (in prereqs) and run the script with appropriare\
+    \ AD privileges to \ncreate the user and alter the group. Automatic installation\
+    \ of the dependency requires an elevated session, \nand is unlikely to work with\
+    \ Powershell Core (untested).\n\nIf you consider running this test against a production\
+    \ Active Directory, the good practise is to create a dedicated\nservice account\
+    \ whose delegation is given onto a dedicated OU for user creation and deletion,\
+    \ as well as delegated\nas group manager of the target group.\n\nExample: `Invoke-AtomicTest\
+    \ -Session $session 'T1098' -TestNames \"Domain Account and Group Manipulate\"\
+    \ -InputArgs @{\"group\" = \"DNSAdmins\" }`"
+  command: '$x = Get-Random -Minimum 2 -Maximum 99
+
+    $y = Get-Random -Minimum 2 -Maximum 99
+
+    $z = Get-Random -Minimum 2 -Maximum 99
+
+    $w = Get-Random -Minimum 2 -Maximum 99
+
+
+    Import-Module ActiveDirectory
+
+    $account = "#{account_prefix}-$x$y$z"
+
+    New-ADUser -Name $account -GivenName "Test" -DisplayName $account -SamAccountName
+    $account -Surname $account -Enabled:$False #{create_args}
+
+    Add-ADGroupMember "#{group}" $account
+
+    '
+  cleanup: 'Get-ADUser -LDAPFilter "(&(samaccountname=#{account_prefix}-*)(givenName=Test))"
+    | Remove-ADUser -Confirm:$False
+
+    '
+  input_arguments:
+    account_prefix:
+      description: 'Prefix string of the random username (by default, atr-). Because
+        the cleanup deletes such account based on
+
+        a match `(&(samaccountname=#{account_prefix}-*)(givenName=Test))`, if you
+        are to change it, be careful.
+
+        '
+      type: string
+      default: atr-
+    group:
+      description: Name of the group to alter
+      type: string
+      default: Domain Admins
+    create_args:
+      description: Additional string appended to New-ADUser call
+      type: string
+      default: ''
+- name: Password Change on Directory Service Restore Mode (DSRM) Account
+  description: Change the password on the Directory Service Restore Mode (DSRM) account
+    using ntdsutil by syncing to existing account
+  command: 'ntdsutil "set dsrm password" "sync from domain account #{sync_account}"
+    "q" "q"
+
+    '
+  cleanup: ''
+  input_arguments:
+    sync_account:
+      description: Account to sync password from
+      type: string
+      default: '%username%'
+- name: 'Domain Password Policy Check: Short Password'
+  description: 'Attempt to change the password of the current domain user in order
+    to check password policy. Ideally, you would only run this native test to verify
+    that your password policy is blocking the use of the new password.
+
+    If the password is succesfully changed to the new password, the credential file
+    will be updated to reflect the new password.  You can then run the native manually
+    and specify a new password of your choosing, however the
+
+    password policy will likely prevent you from setting the password back to what
+    it was.'
+  command: "$credFile = \"#{cred_file}\"\nif (Test-Path $credFile) {\n    $cred =\
+    \ New-Object -TypeName System.Management.Automation.PSCredential -ArgumentList\
+    \ $env:USERNAME, (Get-Content $credFile | ConvertTo-SecureString)\n    if($cred.GetNetworkCredential().Password\
+    \ -eq \"#{new_password}\"){\n      Write-Host -ForegroundColor Yellow \"The new\
+    \ password is the same as the password stored in the credential file. Please specify\
+    \ a different new password.\"; exit -1\n    }\n    try {\n        $newPassword\
+    \ = ConvertTo-SecureString #{new_password} -AsPlainText -Force\n        Set-ADAccountPassword\
+    \ -Identity $env:USERNAME -OldPassword $cred.password -NewPassword $newPassword\n\
+    \    }\n    catch { \n        $_.Exception\n        $errCode = $_.Exception.ErrorCode\n\
+    \        Write-Host \"Error code: $errCode\"\n        if ($errCode -eq 86) {\n\
+    \            Write-Host -ForegroundColor Yellow \"The stored password for the\
+    \ current user is incorrect. Please run the prereq commands to set the correct\
+    \ credentials\"\n            Remove-Item $credFile\n        }\n        exit $errCode\n\
+    \    }\n    Write-Host -ForegroundColor Cyan \"Successfully changed the password\
+    \ to #{new_password}\"\n    $newCred = New-Object System.Management.Automation.PSCredential\
+    \ ($env:USERNAME, $(ConvertTo-SecureString \"#{new_password}\" -AsPlainText -Force))\n\
+    \    $newCred.Password | ConvertFrom-SecureString | Out-File $credFile\n}\nelse\
+    \ {\n    Write-Host -ForegroundColor Yellow \"You must store the password of the\
+    \ current user by running the prerequisite commands first\"\n}\n"
+  cleanup: ''
+  input_arguments:
+    new_password:
+      description: The password to set for the current domain user (default value
+        is 7 characters)
+      type: string
+      default: Uplow-1
+    cred_file:
+      description: A file containing the password of the current user
+      type: path
+      default: $env:LOCALAPPDATA\AtomicRedTeam\$env:USERNAME.txt
+- name: 'Domain Password Policy Check: No Number in Password'
+  description: 'Attempt to change the password of the current domain user in order
+    to check password policy. Ideally, you would only run this native test to verify
+    that your password policy is blocking the use of the new password.
+
+    If the password is succesfully changed to the new password, the credential file
+    will be updated to reflect the new password. You can then run the native manually
+    and specify a new password of your choosing, however the
+
+    password policy will likely prevent you from setting the password back to what
+    it was.'
+  command: "$credFile = \"#{cred_file}\"\nif (Test-Path $credFile) {\n    $cred =\
+    \ New-Object -TypeName System.Management.Automation.PSCredential -ArgumentList\
+    \ $env:USERNAME, (Get-Content $credFile | ConvertTo-SecureString)\n    if($cred.GetNetworkCredential().Password\
+    \ -eq \"#{new_password}\"){\n      Write-Host -ForegroundColor Yellow \"The new\
+    \ password is the same as the password stored in the credential file. Please specify\
+    \ a different new password.\"; exit -1\n    }\n    try {\n        $newPassword\
+    \ = ConvertTo-SecureString #{new_password} -AsPlainText -Force\n        Set-ADAccountPassword\
+    \ -Identity $env:USERNAME -OldPassword $cred.password -NewPassword $newPassword\n\
+    \    }\n    catch { \n        $_.Exception\n        $errCode = $_.Exception.ErrorCode\n\
+    \        Write-Host \"Error code: $errCode\"\n        if ($errCode -eq 86) {\n\
+    \            Write-Host -ForegroundColor Yellow \"The stored password for the\
+    \ current user is incorrect. Please run the prereq commands to set the correct\
+    \ credentials\"\n            Remove-Item $credFile\n        }\n        exit $errCode\n\
+    \    }\n    Write-Host -ForegroundColor Cyan \"Successfully changed the password\
+    \ to #{new_password}\"\n    $newCred = New-Object System.Management.Automation.PSCredential\
+    \ ($env:USERNAME, $(ConvertTo-SecureString \"#{new_password}\" -AsPlainText -Force))\n\
+    \    $newCred.Password | ConvertFrom-SecureString | Out-File $credFile\n}\nelse\
+    \ {\n    Write-Host -ForegroundColor Yellow \"You must store the password of the\
+    \ current user by running the prerequisite commands first\"\n}\n"
+  cleanup: ''
+  input_arguments:
+    new_password:
+      description: The password to set for the current domain user (default is long
+        and has upper and lower case and special character but no number)
+      type: string
+      default: UpperLowerLong-special
+    cred_file:
+      description: A file containing the password of the current user
+      type: path
+      default: $env:LOCALAPPDATA\AtomicRedTeam\$env:USERNAME.txt
+- name: 'Domain Password Policy Check: No Special Character in Password'
+  description: 'Attempt to change the password of the current domain user in order
+    to check password policy. Ideally, you would only run this native test to verify
+    that your password policy is blocking the use of the new password.
+
+    If the password is succesfully changed to the new password, the credential file
+    will be updated to reflect the new password. You can then run the native manually
+    and specify a new password of your choosing, however the
+
+    password policy will likely prevent you from setting the password back to what
+    it was.'
+  command: "$credFile = \"#{cred_file}\"\nif (Test-Path $credFile) {\n    $cred =\
+    \ New-Object -TypeName System.Management.Automation.PSCredential -ArgumentList\
+    \ $env:USERNAME, (Get-Content $credFile | ConvertTo-SecureString)\n    if($cred.GetNetworkCredential().Password\
+    \ -eq \"#{new_password}\"){\n      Write-Host -ForegroundColor Yellow \"The new\
+    \ password is the same as the password stored in the credential file. Please specify\
+    \ a different new password.\"; exit -1\n    }\n    try {\n        $newPassword\
+    \ = ConvertTo-SecureString #{new_password} -AsPlainText -Force\n        Set-ADAccountPassword\
+    \ -Identity $env:USERNAME -OldPassword $cred.password -NewPassword $newPassword\n\
+    \    }\n    catch { \n        $_.Exception\n        $errCode = $_.Exception.ErrorCode\n\
+    \        Write-Host \"Error code: $errCode\"\n        if ($errCode -eq 86) {\n\
+    \            Write-Host -ForegroundColor Yellow \"The stored password for the\
+    \ current user is incorrect. Please run the prereq commands to set the correct\
+    \ credentials\"\n            Remove-Item $credFile\n        }\n        exit $errCode\n\
+    \    }\n    Write-Host -ForegroundColor Cyan \"Successfully changed the password\
+    \ to #{new_password}\"\n    $newCred = New-Object System.Management.Automation.PSCredential\
+    \ ($env:USERNAME, $(ConvertTo-SecureString \"#{new_password}\" -AsPlainText -Force))\n\
+    \    $newCred.Password | ConvertFrom-SecureString | Out-File $credFile\n}\nelse\
+    \ {\n    Write-Host -ForegroundColor Yellow \"You must store the password of the\
+    \ current user by running the prerequisite commands first\"\n}\n"
+  cleanup: ''
+  input_arguments:
+    new_password:
+      description: The password to set for the current domain user (default is long
+        and has upper and lower case and number but no special character)
+      type: string
+      default: UpperLowerLong333noSpecialChar
+    cred_file:
+      description: A file containing the password of the current user
+      type: path
+      default: $env:LOCALAPPDATA\AtomicRedTeam\$env:USERNAME.txt
+- name: 'Domain Password Policy Check: No Uppercase Character in Password'
+  description: 'Attempt to change the password of the current domain user in order
+    to check password policy. Ideally, you would only run this native test to verify
+    that your password policy is blocking the use of the new password.
+
+    If the password is succesfully changed to the new password, the credential file
+    will be updated to reflect the new password. You can then run the native manually
+    and specify a new password of your choosing, however the
+
+    password policy will likely prevent you from setting the password back to what
+    it was.'
+  command: "$credFile = \"#{cred_file}\"\nif (Test-Path $credFile) {\n    $cred =\
+    \ New-Object -TypeName System.Management.Automation.PSCredential -ArgumentList\
+    \ $env:USERNAME, (Get-Content $credFile | ConvertTo-SecureString)\n    if($cred.GetNetworkCredential().Password\
+    \ -eq \"#{new_password}\"){\n      Write-Host -ForegroundColor Yellow \"The new\
+    \ password is the same as the password stored in the credential file. Please specify\
+    \ a different new password.\"; exit -1\n    }\n    try {\n        $newPassword\
+    \ = ConvertTo-SecureString #{new_password} -AsPlainText -Force\n        Set-ADAccountPassword\
+    \ -Identity $env:USERNAME -OldPassword $cred.password -NewPassword $newPassword\n\
+    \    }\n    catch { \n        $_.Exception\n        $errCode = $_.Exception.ErrorCode\n\
+    \        Write-Host \"Error code: $errCode\"\n        if ($errCode -eq 86) {\n\
+    \            Write-Host -ForegroundColor Yellow \"The stored password for the\
+    \ current user is incorrect. Please run the prereq commands to set the correct\
+    \ credentials\"\n            Remove-Item $credFile\n        }\n        exit $errCode\n\
+    \    }\n    Write-Host -ForegroundColor Cyan \"Successfully changed the password\
+    \ to #{new_password}\"\n    $newCred = New-Object System.Management.Automation.PSCredential\
+    \ ($env:USERNAME, $(ConvertTo-SecureString \"#{new_password}\" -AsPlainText -Force))\n\
+    \    $newCred.Password | ConvertFrom-SecureString | Out-File $credFile\n}\nelse\
+    \ {\n    Write-Host -ForegroundColor Yellow \"You must store the password of the\
+    \ current user by running the prerequisite commands first\"\n}\n"
+  cleanup: ''
+  input_arguments:
+    new_password:
+      description: The password to set for the current domain user (default is long
+        and has and lower case and special character and number but no uppercase)
+      type: string
+      default: lower-long-special-333
+    cred_file:
+      description: A file containing the password of the current user
+      type: path
+      default: $env:LOCALAPPDATA\AtomicRedTeam\$env:USERNAME.txt
+- name: 'Domain Password Policy Check: No Lowercase Character in Password'
+  description: 'Attempt to change the password of the current domain user in order
+    to check password policy. Ideally, you would only run this native test to verify
+    that your password policy is blocking the use of the new password.
+
+    If the password is succesfully changed to the new password, the credential file
+    will be updated to reflect the new password. You can then run the native manually
+    and specify a new password of your choosing, however the
+
+    password policy will likely prevent you from setting the password back to what
+    it was.'
+  command: "$credFile = \"#{cred_file}\"\nif (Test-Path $credFile) {\n    $cred =\
+    \ New-Object -TypeName System.Management.Automation.PSCredential -ArgumentList\
+    \ $env:USERNAME, (Get-Content $credFile | ConvertTo-SecureString)\n    if($cred.GetNetworkCredential().Password\
+    \ -eq \"#{new_password}\"){\n      Write-Host -ForegroundColor Yellow \"The new\
+    \ password is the same as the password stored in the credential file. Please specify\
+    \ a different new password.\"; exit -1\n    }\n    try {\n        $newPassword\
+    \ = ConvertTo-SecureString #{new_password} -AsPlainText -Force\n        Set-ADAccountPassword\
+    \ -Identity $env:USERNAME -OldPassword $cred.password -NewPassword $newPassword\n\
+    \    }\n    catch { \n        $_.Exception\n        $errCode = $_.Exception.ErrorCode\n\
+    \        Write-Host \"Error code: $errCode\"\n        if ($errCode -eq 86) {\n\
+    \            Write-Host -ForegroundColor Yellow \"The stored password for the\
+    \ current user is incorrect. Please run the prereq commands to set the correct\
+    \ credentials\"\n            Remove-Item $credFile\n        }\n        exit $errCode\n\
+    \    }\n    Write-Host -ForegroundColor Cyan \"Successfully changed the password\
+    \ to #{new_password}\"\n    $newCred = New-Object System.Management.Automation.PSCredential\
+    \ ($env:USERNAME, $(ConvertTo-SecureString \"#{new_password}\" -AsPlainText -Force))\n\
+    \    $newCred.Password | ConvertFrom-SecureString | Out-File $credFile\n}\nelse\
+    \ {\n    Write-Host -ForegroundColor Yellow \"You must store the password of the\
+    \ current user by running the prerequisite commands first\"\n}\n"
+  cleanup: ''
+  input_arguments:
+    new_password:
+      description: The password to set for the current domain user (default is long
+        and has and upper case and special character and number but no lowercase)
+      type: string
+      default: UPPER-LONG-SPECIAL-333
+    cred_file:
+      description: A file containing the password of the current user
+      type: path
+      default: $env:LOCALAPPDATA\AtomicRedTeam\$env:USERNAME.txt
+- name: 'Domain Password Policy Check: Only Two Character Classes'
+  description: 'Attempt to change the password of the current domain user in order
+    to check password policy. Ideally, you would only run this native test to verify
+    that your password policy is blocking the use of the new password.
+
+    If the password is succesfully changed to the new password, the credential file
+    will be updated to reflect the new password. You can then run the native manually
+    and specify a new password of your choosing, however the
+
+    password policy will likely prevent you from setting the password back to what
+    it was.'
+  command: "$credFile = \"#{cred_file}\"\nif (Test-Path $credFile) {\n    $cred =\
+    \ New-Object -TypeName System.Management.Automation.PSCredential -ArgumentList\
+    \ $env:USERNAME, (Get-Content $credFile | ConvertTo-SecureString)\n    if($cred.GetNetworkCredential().Password\
+    \ -eq \"#{new_password}\"){\n      Write-Host -ForegroundColor Yellow \"The new\
+    \ password is the same as the password stored in the credential file. Please specify\
+    \ a different new password.\"; exit -1\n    }\n    try {\n        $newPassword\
+    \ = ConvertTo-SecureString #{new_password} -AsPlainText -Force\n        Set-ADAccountPassword\
+    \ -Identity $env:USERNAME -OldPassword $cred.password -NewPassword $newPassword\n\
+    \    }\n    catch { \n        $_.Exception\n        $errCode = $_.Exception.ErrorCode\n\
+    \        Write-Host \"Error code: $errCode\"\n        if ($errCode -eq 86) {\n\
+    \            Write-Host -ForegroundColor Yellow \"The stored password for the\
+    \ current user is incorrect. Please run the prereq commands to set the correct\
+    \ credentials\"\n            Remove-Item $credFile\n        }\n        exit $errCode\n\
+    \    }\n    Write-Host -ForegroundColor Cyan \"Successfully changed the password\
+    \ to #{new_password}\"\n    $newCred = New-Object System.Management.Automation.PSCredential\
+    \ ($env:USERNAME, $(ConvertTo-SecureString \"#{new_password}\" -AsPlainText -Force))\n\
+    \    $newCred.Password | ConvertFrom-SecureString | Out-File $credFile\n}\nelse\
+    \ {\n    Write-Host -ForegroundColor Yellow \"You must store the password of the\
+    \ current user by running the prerequisite commands first\"\n}\n"
+  cleanup: ''
+  input_arguments:
+    new_password:
+      description: The password to set for the current domain user (default has only
+        upper and lower case characters)
+      type: string
+      default: onlyUPandLowChars
+    cred_file:
+      description: A file containing the password of the current user
+      type: path
+      default: $env:LOCALAPPDATA\AtomicRedTeam\$env:USERNAME.txt
+- name: 'Domain Password Policy Check: Common Password Use'
+  description: 'Attempt to change the password of the current domain user in order
+    to check password policy. Ideally, you would only run this native test to verify
+    that your password policy is blocking the use of the new password.
+
+    If the password is succesfully changed to the new password, the credential file
+    will be updated to reflect the new password. You can then run the native manually
+    and specify a new password of your choosing, however the
+
+    password policy will likely prevent you from setting the password back to what
+    it was.'
+  command: "$credFile = \"#{cred_file}\"\nif (Test-Path $credFile) {\n    $cred =\
+    \ New-Object -TypeName System.Management.Automation.PSCredential -ArgumentList\
+    \ $env:USERNAME, (Get-Content $credFile | ConvertTo-SecureString)\n    if($cred.GetNetworkCredential().Password\
+    \ -eq \"#{new_password}\"){\n      Write-Host -ForegroundColor Yellow \"The new\
+    \ password is the same as the password stored in the credential file. Please specify\
+    \ a different new password.\"; exit -1\n    }\n    try {\n        $newPassword\
+    \ = ConvertTo-SecureString #{new_password} -AsPlainText -Force\n        Set-ADAccountPassword\
+    \ -Identity $env:USERNAME -OldPassword $cred.password -NewPassword $newPassword\n\
+    \    }\n    catch { \n        $_.Exception\n        $errCode = $_.Exception.ErrorCode\n\
+    \        Write-Host \"Error code: $errCode\"\n        if ($errCode -eq 86) {\n\
+    \            Write-Host -ForegroundColor Yellow \"The stored password for the\
+    \ current user is incorrect. Please run the prereq commands to set the correct\
+    \ credentials\"\n            Remove-Item $credFile\n        }\n        exit $errCode\n\
+    \    }\n    Write-Host -ForegroundColor Cyan \"Successfully changed the password\
+    \ to #{new_password}\"\n    $newCred = New-Object System.Management.Automation.PSCredential\
+    \ ($env:USERNAME, $(ConvertTo-SecureString \"#{new_password}\" -AsPlainText -Force))\n\
+    \    $newCred.Password | ConvertFrom-SecureString | Out-File $credFile\n}\nelse\
+    \ {\n    Write-Host -ForegroundColor Yellow \"You must store the password of the\
+    \ current user by running the prerequisite commands first\"\n}\n"
+  cleanup: ''
+  input_arguments:
+    new_password:
+      description: The password to set for the current domain user (default is Season
+        and current year combo)
+      type: string
+      default: Spring$((Get-Date).Year)!
+    cred_file:
+      description: A file containing the password of the current user
+      type: path
+      default: $env:LOCALAPPDATA\AtomicRedTeam\$env:USERNAME.txt

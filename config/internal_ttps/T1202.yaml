@@ -1,0 +1,113 @@
+technique_id: T1202
+name: Indirect Command Execution
+platform: windows
+tests:
+- name: Indirect Command Execution - pcalua.exe
+  description: 'The Program Compatibility Assistant (pcalua.exe) may invoke the execution
+    of programs and commands from a Command-Line Interface.
+
+    [Reference](https://twitter.com/KyleHanslovan/status/912659279806640128)
+
+    Upon execution, calc.exe should open'
+  command: 'pcalua.exe -a #{process}
+
+    pcalua.exe -a #{payload_path}
+
+    '
+  cleanup: ''
+  input_arguments:
+    payload_path:
+      description: Path to payload
+      type: path
+      default: C:\Windows\System32\calc.exe
+    process:
+      description: Process to execute
+      type: string
+      default: calc.exe
+- name: Indirect Command Execution - forfiles.exe
+  description: 'forfiles.exe may invoke the execution of programs and commands from
+    a Command-Line Interface.
+
+    [Reference](https://github.com/LOLBAS-Project/LOLBAS/blob/master/yml/OSBinaries/Forfiles.yml)
+
+    "This is basically saying for each occurrence of notepad.exe in c:\windows\system32
+    run calc.exe"
+
+    Upon execution calc.exe will be opened.'
+  command: 'forfiles /p c:\windows\system32 /m notepad.exe /c #{process}
+
+    '
+  cleanup: ''
+  input_arguments:
+    process:
+      description: Process to execute
+      type: string
+      default: calc.exe
+- name: Indirect Command Execution - conhost.exe
+  description: 'conhost.exe refers to a host process for the console window. It provide
+    an interface between command prompt and Windows explorer.
+
+    Executing it through command line can create process ancestry anomalies
+
+    [Reference] (http://www.hexacorn.com/blog/2020/05/25/how-to-con-your-host/)'
+  command: 'conhost.exe "#{process}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    process:
+      description: Process to execute
+      type: string
+      default: notepad.exe
+- name: Indirect Command Execution - Scriptrunner.exe
+  description: 'The "ScriptRunner.exe" binary can be abused to proxy execution through
+    it and bypass possible whitelisting. Upon test execution, calc.exe should open
+
+    Reference: https://x.com/NickTyrer/status/914234924655312896'
+  command: Scriptrunner.exe -appvscript "#{payload_path}"
+  cleanup: ''
+  input_arguments:
+    payload_path:
+      description: Path to the executable
+      type: String
+      default: C:\Windows\System32\calc.exe
+- name: Indirect Command Execution - RunMRU Dialog
+  description: "Simulates execution of commands via the Windows Run dialog (Win+R)\
+    \ by programmatically opening the Run dialog, \ncopying a command to clipboard,\
+    \ and automating the paste and execution. This generates artifacts in the RunMRU\
+    \ registry key,\nwhich is commonly abused by threat actors to execute malicious\
+    \ commands disguised as CAPTCHA verification steps.\nUpon execution, a test PowerShell\
+    \ command will be executed through the Run dialog."
+  command: '# Copy command to clipboard
+
+    Set-Clipboard -Value ''#{command}''
+
+
+    # Open Run dialog
+
+    Start-Process -FilePath "powershell" -ArgumentList "-c (New-Object -ComObject
+    ''Shell.Application'').FileRun()" -WindowStyle Hidden
+
+
+    # Wait for Run dialog to open
+
+    Start-Sleep -Seconds 1
+
+
+    # Paste command and execute
+
+    Add-Type -AssemblyName System.Windows.Forms
+
+    [System.Windows.Forms.SendKeys]::SendWait(''^v'')
+
+    Start-Sleep -Milliseconds 500
+
+    [System.Windows.Forms.SendKeys]::SendWait(''{ENTER}'')
+
+    '
+  cleanup: ''
+  input_arguments:
+    command:
+      description: Command to execute via Run dialog
+      type: string
+      default: calc.exe

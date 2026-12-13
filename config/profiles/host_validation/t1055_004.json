@@ -1,0 +1,41 @@
+{
+  "profile_id": "profile_t1055_004",
+  "name": "T1055.004: Process Injection: Asynchronous Procedure Call",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1055.004.",
+  "technique_ids": [
+    "T1055.004"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1055.004",
+      "technique_name": "Process Injection: Asynchronous Procedure Call",
+      "name": "Process Injection via C#",
+      "auto_generated_guid": "611b39b7-e243-4c81-87a4-7145a90358b1",
+      "executor": "command_prompt",
+      "command": "\"#{exe_binary}\"\n"
+    },
+    {
+      "technique_id": "T1055.004",
+      "technique_name": "Process Injection: Asynchronous Procedure Call",
+      "name": "EarlyBird APC Queue Injection in Go",
+      "auto_generated_guid": "73785dd2-323b-4205-ab16-bb6f06677e14",
+      "executor": "powershell",
+      "command": "$PathToAtomicsFolder\\T1055.004\\bin\\x64\\EarlyBird.exe -program \"#{spawn_process_path}\" -debug\n"
+    },
+    {
+      "technique_id": "T1055.004",
+      "technique_name": "Process Injection: Asynchronous Procedure Call",
+      "name": "Remote Process Injection with Go using NtQueueApcThreadEx WinAPI",
+      "auto_generated_guid": "4cc571b1-f450-414a-850f-879baf36aa06",
+      "executor": "powershell",
+      "command": "$PathToAtomicsFolder\\T1055.004\\bin\\x64\\NtQueueApcThreadEx.exe -debug\n"
+    }
+  ]
+}

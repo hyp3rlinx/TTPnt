@@ -1,0 +1,77 @@
+{
+  "profile_id": "profile_t1559",
+  "name": "T1559: Inter-Process Communication",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1559.",
+  "technique_ids": [
+    "T1559"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1559",
+      "technique_name": "Inter-Process Communication",
+      "name": "Cobalt Strike Artifact Kit pipe",
+      "auto_generated_guid": "bd13b9fc-b758-496a-b81a-397462f82c72",
+      "executor": "command_prompt",
+      "command": "\"PathToAtomicsFolder\\..\\ExternalPayloads\\build\\namedpipes_executor.exe\" --pipe 1\n"
+    },
+    {
+      "technique_id": "T1559",
+      "technique_name": "Inter-Process Communication",
+      "name": "Cobalt Strike Lateral Movement (psexec_psh) pipe",
+      "auto_generated_guid": "830c8b6c-7a70-4f40-b975-8bbe74558acd",
+      "executor": "command_prompt",
+      "command": "\"PathToAtomicsFolder\\..\\ExternalPayloads\\build\\namedpipes_executor.exe\" --pipe 2\n"
+    },
+    {
+      "technique_id": "T1559",
+      "technique_name": "Inter-Process Communication",
+      "name": "Cobalt Strike SSH (postex_ssh) pipe",
+      "auto_generated_guid": "d1f72fa0-5bc2-4b4b-bd1e-43b6e8cfb2e6",
+      "executor": "command_prompt",
+      "command": "\"PathToAtomicsFolder\\..\\ExternalPayloads\\build\\namedpipes_executor.exe\" --pipe 3\n"
+    },
+    {
+      "technique_id": "T1559",
+      "technique_name": "Inter-Process Communication",
+      "name": "Cobalt Strike post-exploitation pipe (4.2 and later)",
+      "auto_generated_guid": "7a48f482-246f-4aeb-9837-21c271ebf244",
+      "executor": "command_prompt",
+      "command": "\"PathToAtomicsFolder\\..\\ExternalPayloads\\build\\namedpipes_executor.exe\" --pipe 4\n"
+    },
+    {
+      "technique_id": "T1559",
+      "technique_name": "Inter-Process Communication",
+      "name": "Cobalt Strike post-exploitation pipe (before 4.2)",
+      "auto_generated_guid": "8dbfc15c-527b-4ab0-a272-019f469d367f",
+      "executor": "command_prompt",
+      "command": "\"PathToAtomicsFolder\\..\\ExternalPayloads\\build\\namedpipes_executor.exe\" --pipe 5\n"
+    },
+    {
+      "technique_id": "T1559",
+      "technique_name": "Inter-Process Communication",
+      "name": "Create Named Pipe",
+      "auto_generated_guid": "17521690-2183-460f-a182-5dfd6f9f0a7f",
+      "executor": "powershell",
+      "command": "$pipe = New-Object System.IO.Pipes.NamedPipeServerStream(\"#{pipe_name}\", [System.IO.Pipes.PipeDirection]::InOut)\nStart-Sleep -Seconds 30\n$pipe.Dispose()\n"
+    },
+    {
+      "technique_id": "T1559",
+      "technique_name": "Inter-Process Communication",
+      "name": "Named Pipe Integrity Reduction for Turla's RPC backdoor",
+      "auto_generated_guid": "7a8f8ae9-6b1d-4f7b-88e7-9ea01234eee5",
+      "executor": "powershell",
+      "command": "Add-Type @'\nusing System;\nusing System.IO.Pipes;\nusing System.Runtime.InteropServices;\n\npublic class TurlaPipe {\n    [DllImport(\"advapi32.dll\", SetLastError = true)]\n    static extern uint SetSecurityInfo(SafeHandle handle, int objectType, int securityInformation, IntPtr owner, IntPtr group, IntPtr dacl, IntPtr sacl);\n\n    [DllImport(\"advapi32.dll\", SetLastError = true, CharSet = CharSet.Unicode)]\n    static extern bool ConvertStringSecurityDescriptorToSecurityDescriptorW(string sddl, uint revision, out IntPtr sd, out uint size);\n\n    [DllImport(\"advapi32.dll\")]\n    static extern bool GetSecurityDescriptorSacl(IntPtr pSd, out bool present, out IntPtr pSacl, out bool defaulted);\n\n    [DllImport(\"kernel32.dll\")]\n    static extern IntPtr LocalFree(IntPtr hMem);\n\n    public static void CreateAndSetLabel(string pipeName) {\n        var pipe = new NamedPipeServerStream(pipeName, PipeDirection.InOut);\n        IntPtr pSd;\n        uint sdSize;\n        ConvertStringSecurityDescriptorToSecurityDescriptorW(\"S:(ML;;NW;;;S-1-16-0)\", 1, out pSd, out sdSize);\n        bool present, defaulted;\n        IntPtr pSacl;\n        GetSecurityDescriptorSacl(pSd, out present, out pSacl, out defaulted);\n        SetSecurityInfo(pipe.SafePipeHandle, 6, 0x10, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, pSacl);\n        LocalFree(pSd);\n        pipe.Dispose();\n    }\n}\n'@\n[TurlaPipe]::CreateAndSetLabel(\"#{pipe_name}\")\n"
+    }
+  ]
+}

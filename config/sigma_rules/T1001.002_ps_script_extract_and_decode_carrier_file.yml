@@ -1,0 +1,27 @@
+title: PowerShell Script Extraction and Decoding from Carrier File
+id: 9b4d2e1a-7c3f-48b9-a612-5e8f0d3c2b1a
+status: experimental
+description: Detects PowerShell script blocks that extract Base64 strings from a file, decode them, and write or execute a script file.
+author: TTPnt Detection Lab
+date: 2026-11-27
+logsource:
+    product: windows
+    service: powershell
+    definition: 'Requirements: Script Block Logging (Event ID 4104) enabled'
+detection:
+    selection_extract_decode:
+        ScriptBlockText|contains|all:
+            - 'FromBase64String'
+            - 'Get-Content'
+            - 'Set-Content'
+    selection_ps1_stage:
+        ScriptBlockText|contains:
+            - '.ps1'
+            - 'Extract-Invoke-PSImage'
+    condition: selection_extract_decode and selection_ps1_stage
+falsepositives:
+    - Legitimate deployment or build scripts decoding embedded Base64 templates into .ps1 files
+level: medium
+tags:
+    - attack.command_and_control
+    - attack.t1001.002

@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1688",
+  "name": "T1688: Safe Mode Boot",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1688.",
+  "technique_ids": [
+    "T1688"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1688",
+      "technique_name": "Safe Mode Boot",
+      "name": "Safe Mode Boot",
+      "auto_generated_guid": "2a78362e-b79a-4482-8e24-be397bce4d85",
+      "executor": "command_prompt",
+      "command": "bcdedit /set safeboot network"
+    }
+  ]
+}

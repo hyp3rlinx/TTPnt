@@ -1,0 +1,41 @@
+{
+  "profile_id": "profile_t1021_006",
+  "name": "T1021.006: Remote Services: Windows Remote Management",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1021.006.",
+  "technique_ids": [
+    "T1021.006"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1021.006",
+      "technique_name": "Remote Services: Windows Remote Management",
+      "name": "Enable Windows Remote Management",
+      "auto_generated_guid": "9059e8de-3d7d-4954-a322-46161880b9cf",
+      "executor": "powershell",
+      "command": "Enable-PSRemoting -Force\n"
+    },
+    {
+      "technique_id": "T1021.006",
+      "technique_name": "Remote Services: Windows Remote Management",
+      "name": "Remote Code Execution with PS Credentials Using Invoke-Command",
+      "auto_generated_guid": "5295bd61-bd7e-4744-9d52-85962a4cf2d6",
+      "executor": "powershell",
+      "command": "Enable-PSRemoting -Force\nInvoke-Command -ComputerName $env:COMPUTERNAME -ScriptBlock {whoami}"
+    },
+    {
+      "technique_id": "T1021.006",
+      "technique_name": "Remote Services: Windows Remote Management",
+      "name": "WinRM Access with Evil-WinRM",
+      "auto_generated_guid": "efe86d95-44c4-4509-ae42-7bfd9d1f5b3d",
+      "executor": "powershell",
+      "command": "evil-winrm -i #{destination_address} -u #{user_name} -p #{password}"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1056_002",
+  "name": "T1056.002: Input Capture: GUI Input Capture",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1056.002.",
+  "technique_ids": [
+    "T1056.002"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1056.002",
+      "technique_name": "Input Capture: GUI Input Capture",
+      "name": "PowerShell - Prompt User for Password",
+      "auto_generated_guid": "2b162bfd-0928-4d4c-9ec3-4d9f88374b52",
+      "executor": "powershell",
+      "command": "# Creates GUI to prompt for password. Expect long pause before prompt is available.    \n$cred = $host.UI.PromptForCredential('Windows Security Update', '',[Environment]::UserName, [Environment]::UserDomainName)\n# Using write-warning to allow message to show on console as echo and other similar commands are not visable from the Invoke-AtomicTest framework.\nwrite-warning $cred.GetNetworkCredential().Password\n"
+    }
+  ]
+}

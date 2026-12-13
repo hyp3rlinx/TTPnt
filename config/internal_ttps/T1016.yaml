@@ -1,0 +1,162 @@
+technique_id: T1016
+name: System Network Configuration Discovery
+platform: windows
+tests:
+- name: System Network Configuration Discovery on Windows
+  description: 'Identify network configuration information
+
+
+    Upon successful execution, cmd.exe will spawn multiple commands to list network
+    configuration settings. Output will be via stdout.'
+  command: 'ipconfig /all
+
+    netsh interface show interface
+
+    arp -a
+
+    nbtstat -n
+
+    net config
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: List Windows Firewall Rules
+  description: 'Enumerates Windows Firewall Rules using netsh.
+
+
+    Upon successful execution, cmd.exe will spawn netsh.exe to list firewall rules.
+    Output will be via stdout.'
+  command: 'netsh advfirewall firewall show rule name=all
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: System Network Configuration Discovery (TrickBot Style)
+  description: 'Identify network configuration information as seen by Trickbot and
+    described here https://www.sneakymonkey.net/2019/10/29/trickbot-analysis-part-ii/
+
+
+    Upon successful execution, cmd.exe will spawn `ipconfig /all`, `net config workstation`,
+    `net view /all /domain`, `nltest /domain_trusts`. Output will be via stdout.'
+  command: 'ipconfig /all
+
+    net config workstation
+
+    net view /all /domain
+
+    nltest /domain_trusts
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: List Open Egress Ports
+  description: 'This is to test for what ports are open outbound.  The technique used
+    was taken from the following blog:
+
+    https://www.blackhillsinfosec.com/poking-holes-in-the-firewall-egress-testing-with-allports-exposed/
+
+
+    Upon successful execution, powershell will read top-128.txt (ports) and contact
+    each port to confirm if open or not. Output will be to Desktop\open-ports.txt.'
+  command: "$ports = Get-content \"#{port_file}\"\n$file = \"#{output_file}\"\n$totalopen\
+    \ = 0\n$totalports = 0\nNew-Item $file -Force\nforeach ($port in $ports) {\n \
+    \   $test = new-object system.Net.Sockets.TcpClient\n    $wait = $test.beginConnect(\"\
+    allports.exposed\", $port, $null, $null)\n    $wait.asyncwaithandle.waitone(250,\
+    \ $false) | Out-Null\n    $totalports++ | Out-Null\n    if ($test.Connected) {\n\
+    \        $result = \"$port open\" \n        Write-Host -ForegroundColor Green\
+    \ $result\n        $result | Out-File -Encoding ASCII -append $file\n        $totalopen++\
+    \ | Out-Null\n    }\n    else {\n        $result = \"$port closed\" \n       \
+    \ Write-Host -ForegroundColor Red $result\n        $totalclosed++ | Out-Null\n\
+    \        $result | Out-File -Encoding ASCII -append $file\n    }\n}\n$results\
+    \ = \"There were a total of $totalopen open ports out of $totalports ports tested.\"\
+    \n$results | Out-File -Encoding ASCII -append $file\nWrite-Host $results\n"
+  cleanup: 'Remove-Item -ErrorAction ignore "#{output_file}"
+
+    '
+  input_arguments:
+    output_file:
+      description: Path of file to write port scan results
+      type: path
+      default: $env:USERPROFILE\Desktop\open-ports.txt
+    portfile_url:
+      description: URL to top-128.txt
+      type: url
+      default: https://github.com/redcanaryco/atomic-red-team/raw/master/atomics/T1016/src/top-128.txt
+    port_file:
+      description: The path to a text file containing ports to be scanned, one port
+        per line. The default list uses the top 128 ports as defined by Nmap.
+      type: path
+      default: PathToAtomicsFolder\T1016\src\top-128.txt
+- name: Adfind - Enumerate Active Directory Subnet Objects
+  description: 'Adfind tool can be used for reconnaissance in an Active directory
+    environment. This example has been documented by ransomware actors enumerating
+    Active Directory Subnet Objects
+
+    reference- http://www.joeware.net/freetools/tools/adfind/, https://www.fireeye.com/blog/threat-research/2019/04/pick-six-intercepting-a-fin6-intrusion.html'
+  command: '"PathToAtomicsFolder\..\ExternalPayloads\AdFind.exe" -f (objectcategory=subnet)
+    #{optional_args}
+
+    '
+  cleanup: ''
+  input_arguments:
+    optional_args:
+      description: Allows defining arguments to add to the adfind command to tailor
+        it to the specific needs of the environment. Use "-arg" notation to add arguments
+        separated by spaces.
+      type: string
+      default: null
+- name: Qakbot Recon
+  description: A list of commands known to be performed by Qakbot for recon purposes
+  command: '"#{recon_commands}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    recon_commands:
+      description: File that houses list of commands to be executed
+      type: path
+      default: PathToAtomicsFolder\T1016\src\qakbot.bat
+- name: DNS Server Discovery Using nslookup
+  description: 'Identify System domain dns controller on an endpoint using nslookup
+    ldap query. This tool is being abused by qakbot malware to gather information
+    on the domain
+
+    controller of the targeted or compromised host. reference https://securelist.com/qakbot-technical-analysis/103931/'
+  command: 'nslookup -querytype=ALL -timeout=12 _ldap._tcp.dc._msdcs.%USERDNSDOMAIN%
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: IPv4 Enumeration with GetIpAddrTable
+  description: 'Uses C# P/Invoke to call GetIpAddrTable from iphlpapi.dll to enumerate
+    all IPv4
+
+    addresses bound to local interfaces. Adversaries use this API to discover network
+
+    configuration and identify multi-homed hosts for lateral movement or pivoting.
+    Used by
+
+    Turla in ApolloShadow malware.
+
+
+    Reference: https://www.microsoft.com/en-us/security/blog/2025/07/31/frozen-in-transit-secret-blizzards-aitm-campaign-against-diplomats/'
+  command: "Add-Type -TypeDefinition @'\nusing System;\nusing System.Runtime.InteropServices;\n\
+    \n[StructLayout(LayoutKind.Sequential)]\npublic struct MIB_IPADDRTABLE\n{\n  \
+    \  public uint dwNumEntries;\n    public MIB_IPADDRROW table;  // first row only\n\
+    }\n\n[StructLayout(LayoutKind.Sequential)]\npublic struct MIB_IPADDRROW\n{\n \
+    \   public uint dwAddr;\n    public uint dwIndex;\n    public uint dwMask;\n \
+    \   public uint dwBCastAddr;\n    public uint dwReasmSize;\n    public ushort\
+    \ unused1;\n    public ushort wType;\n}\n\n\npublic class IpEnumeration{\n[DllImport(\"\
+    iphlpapi.dll\", SetLastError = true)]\nstatic extern uint GetIpAddrTable(IntPtr\
+    \ pIpAddrTable, ref int pdwSize, bool bOrder);\n\npublic static void getIPs(){\n\
+    \  int size = 0;\n  GetIpAddrTable(IntPtr.Zero, ref size, false);\n  IntPtr buffer\
+    \ = Marshal.AllocHGlobal(size);\n  try {\n      GetIpAddrTable(buffer, ref size,\
+    \ false);\n      var table = Marshal.PtrToStructure<MIB_IPADDRTABLE>(buffer);\n\
+    \      int rowSize = Marshal.SizeOf<MIB_IPADDRROW>();\n\n      for (int i = 0;\
+    \ i < table.dwNumEntries; i++){\n          IntPtr rowPtr = buffer + 4 + (i * rowSize);\n\
+    \          var row = Marshal.PtrToStructure<MIB_IPADDRROW>(rowPtr);\n        \
+    \  Console.WriteLine(new System.Net.IPAddress(row.dwAddr));\n      }\n  } finally\
+    \ {\n      Marshal.FreeHGlobal(buffer);\n  }\n}\n}\n'@\n[IpEnumeration]::getIPs()\n"
+  cleanup: ''
+  input_arguments: {}

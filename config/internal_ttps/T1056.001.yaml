@@ -1,0 +1,25 @@
+technique_id: T1056.001
+name: 'Input Capture: Keylogging'
+platform: windows
+tests:
+- name: Input Capture
+  description: 'Utilize PowerShell and external resource to capture keystrokes
+
+    [Payload](https://github.com/redcanaryco/native-red-team/blob/master/atomics/T1056.001/src/Get-Keystrokes.ps1)
+
+    Provided by [PowerSploit](https://github.com/PowerShellMafia/PowerSploit/blob/master/Exfiltration/Get-Keystrokes.ps1)
+
+
+    Upon successful execution, Powershell will execute `Get-Keystrokes.ps1` and output
+    to key.log.'
+  command: '&"$PathToAtomicsFolder\T1056.001\src\Get-Keystrokes.ps1" -LogPath #{filepath}
+
+    '
+  cleanup: 'Remove-Item $env:TEMP\key.log -ErrorAction Ignore
+
+    '
+  input_arguments:
+    filepath:
+      description: Name of the local file, include path.
+      type: path
+      default: $env:TEMP\key.log

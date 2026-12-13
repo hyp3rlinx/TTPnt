@@ -1,0 +1,24 @@
+title: Whoami Execution Output or Flags
+id: 28873a0e-4447-49e0-b9a3-a7593c6f2a89
+status: test
+description: Detects execution of whoami.exe with specific command line arguments or redirect flags often seen in malware scripts like SocGholish.
+references:
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_whoami_output.yml
+author: Florian Roth (Nextron Systems)
+date: 2022/02/15
+tags:
+    - attack.discovery
+    - attack.t1033
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        CommandLine|contains:
+            - 'whoami /all'
+            - 'whoami /group'
+            - 'whoami.exe >'
+    condition: selection
+falsepositives:
+    - Admin scripts
+level: medium

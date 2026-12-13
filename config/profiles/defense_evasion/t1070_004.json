@@ -1,0 +1,77 @@
+{
+  "profile_id": "profile_t1070_004",
+  "name": "T1070.004: Indicator Removal on Host: File Deletion",
+  "tactical_phase": "Defense Evasion",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1070.004.",
+  "technique_ids": [
+    "T1070.004"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1070.004",
+      "technique_name": "Indicator Removal on Host: File Deletion",
+      "name": "Delete a single file - Windows cmd",
+      "auto_generated_guid": "861ea0b4-708a-4d17-848d-186c9c7f17e3",
+      "executor": "command_prompt",
+      "command": "del /f #{file_to_delete}\n"
+    },
+    {
+      "technique_id": "T1070.004",
+      "technique_name": "Indicator Removal on Host: File Deletion",
+      "name": "Delete an entire folder - Windows cmd",
+      "auto_generated_guid": "ded937c4-2add-42f7-9c2c-c742b7a98698",
+      "executor": "command_prompt",
+      "command": "rmdir /s /q #{folder_to_delete}\n"
+    },
+    {
+      "technique_id": "T1070.004",
+      "technique_name": "Indicator Removal on Host: File Deletion",
+      "name": "Delete a single file - Windows PowerShell",
+      "auto_generated_guid": "9dee89bd-9a98-4c4f-9e2d-4256690b0e72",
+      "executor": "powershell",
+      "command": "Remove-Item -path #{file_to_delete}\n"
+    },
+    {
+      "technique_id": "T1070.004",
+      "technique_name": "Indicator Removal on Host: File Deletion",
+      "name": "Delete an entire folder - Windows PowerShell",
+      "auto_generated_guid": "edd779e4-a509-4cba-8dfa-a112543dbfb1",
+      "executor": "powershell",
+      "command": "Remove-Item -Path #{folder_to_delete} -Recurse\n"
+    },
+    {
+      "technique_id": "T1070.004",
+      "technique_name": "Indicator Removal on Host: File Deletion",
+      "name": "Delete Prefetch File",
+      "auto_generated_guid": "36f96049-0ad7-4a5f-8418-460acaeb92fb",
+      "executor": "powershell",
+      "command": "Remove-Item -Path (Join-Path \"$Env:SystemRoot\\prefetch\\\" (Get-ChildItem -Path \"$Env:SystemRoot\\prefetch\\*.pf\" -Name)[0])\n"
+    },
+    {
+      "technique_id": "T1070.004",
+      "technique_name": "Indicator Removal on Host: File Deletion",
+      "name": "Delete TeamViewer Log Files",
+      "auto_generated_guid": "69f50a5f-967c-4327-a5bb-e1a9a9983785",
+      "executor": "powershell",
+      "command": "New-Item -Path #{teamviewer_log_file} -Force | Out-Null\nRemove-Item #{teamviewer_log_file} -Force -ErrorAction Ignore\n"
+    },
+    {
+      "technique_id": "T1070.004",
+      "technique_name": "Indicator Removal on Host: File Deletion",
+      "name": "Clears Recycle bin via rd",
+      "auto_generated_guid": "f723d13d-48dc-4317-9990-cf43a9ac0bf2",
+      "executor": "command_prompt",
+      "command": "rd /s /q %systemdrive%\\$RECYCLE.BIN\n"
+    }
+  ]
+}

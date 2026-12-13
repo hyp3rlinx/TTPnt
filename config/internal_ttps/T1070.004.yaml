@@ -1,0 +1,108 @@
+technique_id: T1070.004
+name: 'Indicator Removal on Host: File Deletion'
+platform: windows
+tests:
+- name: Delete a single file - Windows cmd
+  description: 'Delete a single file from the temporary directory using cmd.exe.
+
+    Upon execution, no output will be displayed. Use File Explorer to verify the file
+    was deleted.'
+  command: 'del /f #{file_to_delete}
+
+    '
+  cleanup: ''
+  input_arguments:
+    file_to_delete:
+      description: File to delete. Run the prereq command to create it if it does
+        not exist.
+      type: string
+      default: '%temp%\deleteme_T1551.004'
+- name: Delete an entire folder - Windows cmd
+  description: 'Recursively delete a folder in the temporary directory using cmd.exe.
+
+    Upon execution, no output will be displayed. Use File Explorer to verify the folder
+    was deleted.'
+  command: 'rmdir /s /q #{folder_to_delete}
+
+    '
+  cleanup: ''
+  input_arguments:
+    folder_to_delete:
+      description: Folder to delete. Run the prereq command to create it if it does
+        not exist.
+      type: string
+      default: '%temp%\deleteme_T1551.004'
+- name: Delete a single file - Windows PowerShell
+  description: Delete a single file from the temporary directory using Powershell.
+    Upon execution, no output will be displayed. Use File Explorer to verify the file
+    was deleted.
+  command: 'Remove-Item -path #{file_to_delete}
+
+    '
+  cleanup: ''
+  input_arguments:
+    file_to_delete:
+      description: File to delete. Run the prereq command to create it if it does
+        not exist.
+      type: string
+      default: $env:TEMP\deleteme_T1551.004
+- name: Delete an entire folder - Windows PowerShell
+  description: Recursively delete a folder in the temporary directory using Powershell.
+    Upon execution, no output will be displayed. Use File Explorer to verify the folder
+    was deleted.
+  command: 'Remove-Item -Path #{folder_to_delete} -Recurse
+
+    '
+  cleanup: ''
+  input_arguments:
+    folder_to_delete:
+      description: Folder to delete. Run the prereq command to create it if it does
+        not exist.
+      type: string
+      default: $env:TEMP\deleteme_folder_T1551.004
+- name: Delete Prefetch File
+  description: 'Delete a single prefetch file.  Deletion of prefetch files is a known
+    anti-forensic technique. To verify execution, Run `(Get-ChildItem -Path "$Env:SystemRoot\prefetch\*.pf"
+    | Measure-Object).Count`
+
+    before and after the test to verify that the number of prefetch files decreases
+    by 1.'
+  command: 'Remove-Item -Path (Join-Path "$Env:SystemRoot\prefetch\" (Get-ChildItem
+    -Path "$Env:SystemRoot\prefetch\*.pf" -Name)[0])
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Delete TeamViewer Log Files
+  description: 'Adversaries may delete TeamViewer log files to hide activity. This
+    should provide a high true-positive alert ration.
+
+    This test just places the files in a non-TeamViewer folder, a detection would
+    just check for a deletion event matching the TeamViewer
+
+    log file format of TeamViewer_##.log. Upon execution, no output will be displayed.
+    Use File Explorer to verify the folder was deleted.
+
+
+    https://twitter.com/SBousseaden/status/1197524463304290305?s=20'
+  command: 'New-Item -Path #{teamviewer_log_file} -Force | Out-Null
+
+    Remove-Item #{teamviewer_log_file} -Force -ErrorAction Ignore
+
+    '
+  cleanup: ''
+  input_arguments:
+    teamviewer_log_file:
+      description: Teamviewer log file to create and delete.
+      type: string
+      default: $env:TEMP\TeamViewer_54.log
+- name: Clears Recycle bin via rd
+  description: 'An adversary clears the recycle bin in the system partition using
+    rd to remove traces of deleted files.
+
+    [Reference](https://thedfirreport.com/2024/08/12/threat-actors-toolkit-leveraging-sliver-poshc2-batch-scripts/)'
+  command: 'rd /s /q %systemdrive%\$RECYCLE.BIN
+
+    '
+  cleanup: ''
+  input_arguments: {}

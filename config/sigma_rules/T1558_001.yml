@@ -1,0 +1,20 @@
+title: Kerberos TGT Request Anomalies Indicating Forged Ticket
+id: 5883713f-149b-4688-8217-1fbc8c56fa76
+status: test
+description: Detects suspicious Kerberos ticket granting service requests or security log events indicative of a Golden Ticket creation or misuse.
+references:
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_kerberos_ticket_service.yml
+tags:
+    - attack.t1558
+    - attack.t1558.001
+    - attack.credential-access
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4769
+        ServiceName: 'krbtgt'
+        TicketOptions: '0x40810000'
+    condition: selection
+level: high

@@ -1,0 +1,84 @@
+technique_id: T1001.002
+name: Data Obfuscation via Steganography
+platform: windows
+tests:
+- name: Steganographic Tarball Embedding
+  description: "This native test, named \"Steganographic Tarball Embedding\", simulates\
+    \ the technique of data obfuscation via steganography by embedding a tar archive\
+    \ file (tarball) \nwithin an image.\n\nThe test begins by ensuring the availability\
+    \ of the image file and the tarball file containing data . It then generates random\
+    \ passwords and saves them to a \nfile. Subsequently, the tarball file is created,\
+    \ containing the passwords file. The test executor command reads the contents\
+    \ of the image \nfile and the tarball file as byte arrays and appends them together\
+    \ to form a new image file. This process effectively embeds the tarball \nfile\
+    \ within the image, utilizing steganography techniques for data obfuscation.\n\
+    \nThis native test simulates the technique of data obfuscation via steganography,\
+    \ enabling attackers to clandestinely transfer files across systems undetected.\
+    \ \nBy embedding the tarball file within the image, adversaries can obscure their\
+    \ activities, facilitating covert communication and data exfiltration."
+  command: 'Get-Content "#{image_file}", "#{tar_file}" -Encoding byte -ReadCount 0
+    | Set-Content "#{new_image_file}" -Encoding byte
+
+    '
+  cleanup: 'Set-ExecutionPolicy Bypass -Scope Process -Force -ErrorAction Ignore
+
+    Remove-Item -Path "#{new_image_file}" -Force -ErrorAction Ignore
+
+    '
+  input_arguments:
+    image_file:
+      description: Image file which will be downloaded to be used to hide data
+      type: path
+      default: PathToAtomicsFolder\T1001.002\bin\T1001.002.jpg
+    tar_file:
+      description: Tarz file containing random passwords
+      type: path
+      default: $env:PUBLIC\Downloads\T1001.002.tarz
+    new_image_file:
+      description: new image file ready for extraction
+      type: path
+      default: $env:PUBLIC\Downloads\T1001.002New.jpg
+    passwords_file:
+      description: Text file containing random passwords
+      type: path
+      default: $env:TEMP\random_passwords.txt
+- name: Embedded Script in Image Execution via Extract-Invoke-PSImage
+  description: "This native test demonstrates the technique of data obfuscation via\
+    \ steganography, where a PowerShell script is concealed within an image file.\
+    \ \nThe PowerShell script is embedded using steganography techniques, making it\
+    \ undetectable by traditional security measures. The script is hidden \nwithin\
+    \ the pixels of the image, enabling attackers to covertly transfer and execute\
+    \ malicious code across systems.\n\nThe test begins by ensuring the availability\
+    \ of the malicious image file and the Extract-Invoke-PSImage script. The test\
+    \ proceeds to extract the hidden \nPowerShell script (decoded.ps1) from the image\
+    \ file using the Extract-Invoke-PSImage tool. The extracted script is then decoded\
+    \ from base64 encoding and saved as a \nseparate PowerShell (textExtraction.ps1).\
+    \ Consequently, the textExtraction.ps1 script is executed.\n\nIn the case of this\
+    \ native test, the malicious image file which is downloaded has the powershell\
+    \ command Start-Process notepad embedded within in base64. This\nis done to emulate\
+    \ an attackers behaviour in the case they were to execute malware embedded within\
+    \ the image file."
+  command: "cd \"PathToAtomicsFolder\\ExternalPayloads\\\"\nImport-Module .\\Extract-Invoke-PSImage.ps1\n\
+    $extractedScript=Extract-Invoke-PSImage -Image \"#{image_file}\" -Out \"$HOME\\\
+    result.ps1\"\n$scriptContent = Get-Content \"$HOME\\result.ps1\" -Raw\n$base64Pattern\
+    \ = \"(?<=^|[^A-Za-z0-9+/])(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}(==)?|[A-Za-z0-9+/]{3}=)?(?=$|[^A-Za-z0-9+/])\"\
+    \n$base64Strings = [regex]::Matches($scriptContent, $base64Pattern) | ForEach-Object\
+    \ { $_.Value }\n$base64Strings | Set-Content \"$HOME\\decoded.ps1\"\n$decodedContent\
+    \ = Get-Content \"$HOME\\decoded.ps1\" -Raw\n$decodedText = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($decodedContent))\n\
+    $textPattern = '^.+'  \n$textMatches = [regex]::Matches($decodedText, $textPattern)\
+    \ | ForEach-Object { $_.Value }\n$scriptPath = \"$HOME\\textExtraction.ps1\"\n\
+    $textMatches -join '' | Set-Content -Path $scriptPath\n. \"$HOME\\textExtraction.ps1\"\
+    \n"
+  cleanup: "Set-ExecutionPolicy Bypass -Scope Process -Force -ErrorAction Ignore\n\
+    Remove-Item -Path \"$HOME\\result.ps1\" -Force -ErrorAction Ignore \nRemove-Item\
+    \ -Path \"$HOME\\textExtraction.ps1\" -Force -ErrorAction Ignore\nRemove-Item\
+    \ -Path \"$HOME\\decoded.ps1\" -Force -ErrorAction Ignore        \n"
+  input_arguments:
+    image_file:
+      description: Malicious Image file which will be downloaded
+      type: path
+      default: PathToAtomicsFolder\T1001.002\bin\evil_kitten.jpg
+    psimage_script:
+      description: Extract-Invoke-PSImage Script downloaded
+      type: path
+      default: PathToAtomicsFolder\ExternalPayloads\Extract-Invoke-PSImage.ps1

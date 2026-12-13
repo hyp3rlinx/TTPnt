@@ -1,0 +1,29 @@
+title: Windows Service Installation via Service Control Manager
+id: c3f8e1a2-9d3b-4c2e-8f1a-7e2d4c5b6a7f
+status: experimental
+description: Detects the installation of new Windows services, which may indicate adversary service execution or persistence (T1569.002).
+references:
+    - https://attack.mitre.org/techniques/T1569/002/
+    - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_service_installed.yml
+author: SigmaHQ Community / Reverse Telemetry Framework
+date: 2026/10/04
+tags:
+    - attack.t1569.002
+    - attack.t1543.003
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4697
+        ServiceFileName|contains:
+            - 'powershell.exe'
+            - 'cmd.exe'
+            - 'cscript.exe'
+            - 'wscript.exe'
+            - 'mshta.exe'
+            - 'rundll32.exe'
+    condition: selection
+falsepositives:
+    - Legitimate administrative software installation utilizing script interpreters.
+level: medium

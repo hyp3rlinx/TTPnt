@@ -1,0 +1,22 @@
+title: Windows Command Shell Execution
+id: c2759e66-4d2d-4a94-8255-8854ef2183e8
+status: test
+description: Detects the execution of the Windows Command Shell (cmd.exe) via process creation events, commonly used for script and command execution.
+references:
+    - https://attack.mitre.org/techniques/T1059/003/
+author: SigmaHQ Integration
+date: 2026/03/30
+tags:
+    - attack.t1059.003
+    - attack.execution
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4688
+        Image|endswith: '\cmd.exe'
+    condition: selection
+falsepositives:
+    - Legitimate administrative scripts, batch files, or user command prompt sessions.
+level: low

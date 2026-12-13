@@ -1,0 +1,29 @@
+title: Rar.exe Data Archiving Utility Execution
+id: f23e61c3-3e11-460d-85ad-29177f8846c4
+status: test
+description: Detects the execution of the WinRAR command-line tool (rar.exe) with archiving switches, often used to stage data for exfiltration.
+references:
+    - https://attack.mitre.org/techniques/T1560/001/
+author: SigmaHQ
+date: 2021/08/30
+modified: 2024/01/15
+tags:
+    - attack.collection
+    - attack.t1560.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\rar.exe'
+        - OriginalFileName: 'Rar.exe'
+    selection_switches:
+        CommandLine|contains:
+            - ' a '
+            - '-hp'
+            - '-p'
+            - '-r'
+    condition: selection_img and selection_switches
+falsepositives:
+    - Legitimate administrative backups or user-initiated archiving routines.
+level: medium

@@ -1,0 +1,55 @@
+technique_id: T1686.003
+name: 'Disable or Modify System Firewall: Windows Host Firewall'
+platform: windows
+tests:
+- name: Enable Firewall Rule Group via COM Object (HNetCfg.FwPolicy2)
+  description: 'Uses the HNetCfg.FwPolicy2 COM object to enable the File and Printer
+    Sharing and
+
+    Network Discovery firewall rule groups on the Private profile. This mirrors behavior
+
+    observed in ApolloShadow malware, which enables these rule groups to facilitate
+
+    lateral movement by making the host discoverable and enabling file sharing.
+
+
+    Reference: https://www.microsoft.com/en-us/security/blog/2025/07/31/frozen-in-transit-secret-blizzards-aitm-campaign-against-diplomats/'
+  command: '$fw = New-Object -ComObject HNetCfg.FwPolicy2
+
+    $fw.EnableRuleGroup(2, "File and Printer Sharing", $true)
+
+    $fw.EnableRuleGroup(2, "Network Discovery", $true)
+
+    '
+  cleanup: "$backupFile = \"$env:TEMP\\T1686.003_firewall_backup.txt\"\nif (Test-Path\
+    \ $backupFile) {\n    Get-Content $backupFile | ForEach-Object {\n        $parts\
+    \ = $_ -split '='\n        $group = $parts[0]\n        $wasEnabled = [System.Convert]::ToBoolean($parts[1])\n\
+    \        $fw = New-Object -ComObject HNetCfg.FwPolicy2\n        $fw.EnableRuleGroup(2,\
+    \ $group, $wasEnabled)\n    }\n    Remove-Item $backupFile\n}\n"
+  input_arguments: {}
+- name: Set All Network Profiles to Private via Registry
+  description: 'Modifies the Category value under each network profile GUID in
+
+    HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\NetworkList\Profiles to 0 (Private).
+
+    This relaxes Windows Firewall rules and enables file sharing, a technique used
+    by
+
+    ApolloShadow to reduce lateral movement difficulty. Only profiles not already
+    set to
+
+    Private are modified, and their original values are saved to a backup file for
+    cleanup.
+
+
+    Reference: https://www.microsoft.com/en-us/security/blog/2025/07/31/frozen-in-transit-secret-blizzards-aitm-campaign-against-diplomats/'
+  command: "$profilesPath = \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\\
+    NetworkList\\Profiles\"\nGet-ChildItem $profilesPath | ForEach-Object {\n    Set-ItemProperty\
+    \ $_.PSPath -Name Category -Value 0\n}\n"
+  cleanup: "$backupFile = \"$env:TEMP\\network_profile_backup.txt\"\nif (Test-Path\
+    \ $backupFile) {\n    Get-Content $backupFile | ForEach-Object {\n        $parts\
+    \ = $_ -split '='\n        $path = \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\\
+    CurrentVersion\\NetworkList\\Profiles\\$($parts[0])\"\n        Set-ItemProperty\
+    \ $path -Name Category -Value ([int]$parts[1])\n    }\n    Remove-Item $backupFile\n\
+    }\n"
+  input_arguments: {}

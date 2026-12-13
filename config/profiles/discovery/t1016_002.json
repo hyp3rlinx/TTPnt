@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1016_002",
+  "name": "T1016.002: System Network Configuration Discovery: Wi-Fi Discovery",
+  "tactical_phase": "Discovery",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1016.002.",
+  "technique_ids": [
+    "T1016.002"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1016.002",
+      "technique_name": "System Network Configuration Discovery: Wi-Fi Discovery",
+      "name": "Enumerate Stored Wi-Fi Profiles And Passwords via netsh",
+      "auto_generated_guid": "53cf1903-0fa7-4177-ab14-f358ae809eec",
+      "executor": "command_prompt",
+      "command": "netsh wlan show profile * key=clear"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "profile_id": "profile_t1564_001",
+  "name": "T1564.001: Hide Artifacts: Hidden Files and Directories",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1564.001.",
+  "technique_ids": [
+    "T1564.001"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1564.001",
+      "technique_name": "Hide Artifacts: Hidden Files and Directories",
+      "name": "Create Windows System File with Attrib",
+      "auto_generated_guid": "f70974c8-c094-4574-b542-2c545af95a32",
+      "executor": "command_prompt",
+      "command": "attrib.exe +s #{file_to_modify}\n"
+    },
+    {
+      "technique_id": "T1564.001",
+      "technique_name": "Hide Artifacts: Hidden Files and Directories",
+      "name": "Create Windows Hidden File with Attrib",
+      "auto_generated_guid": "dadb792e-4358-4d8d-9207-b771faa0daa5",
+      "executor": "command_prompt",
+      "command": "attrib.exe +h #{file_to_modify}\n"
+    },
+    {
+      "technique_id": "T1564.001",
+      "technique_name": "Hide Artifacts: Hidden Files and Directories",
+      "name": "Hide Files Through Registry",
+      "auto_generated_guid": "f650456b-bd49-4bc1-ae9d-271b5b9581e7",
+      "executor": "command_prompt",
+      "command": "reg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced /v ShowSuperHidden /t REG_DWORD /d 0 /f\nreg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced /v Hidden /t REG_DWORD /d 0 /f\n"
+    },
+    {
+      "technique_id": "T1564.001",
+      "technique_name": "Hide Artifacts: Hidden Files and Directories",
+      "name": "Create Windows Hidden File with powershell",
+      "auto_generated_guid": "7f66d539-4fbe-4cfa-9a56-4a2bf660c58a",
+      "executor": "powershell",
+      "command": "$file = Get-Item $env:temp\\T1564.001-9.txt -Force\n$file.attributes='Hidden'\n"
+    },
+    {
+      "technique_id": "T1564.001",
+      "technique_name": "Hide Artifacts: Hidden Files and Directories",
+      "name": "Create Windows System File with powershell",
+      "auto_generated_guid": "d380c318-0b34-45cb-9dad-828c11891e43",
+      "executor": "powershell",
+      "command": "$file = Get-Item $env:temp\\T1564.001-10.txt -Force\n$file.attributes='System'\n"
+    }
+  ]
+}

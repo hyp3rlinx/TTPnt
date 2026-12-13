@@ -1,0 +1,34 @@
+technique_id: T1505.002
+name: 'Server Software Component: Transport Agent'
+platform: windows
+tests:
+- name: Install MS Exchange Transport Agent Persistence
+  description: 'Install a Microsoft Exchange Transport Agent for persistence. This
+    requires execution from an Exchange Client Access Server and the creation of a
+    DLL with specific exports. Seen in use by Turla.
+
+    More details- https://docs.microsoft.com/en-us/exchange/transport-agents-exchange-2013-help'
+  command: 'Install-TransportAgent -Name #{transport_agent_identity} -TransportAgentFactory
+    #{class_factory} -AssemblyPath #{dll_path}
+
+    Enable-TransportAgent #{transport_agent_identity}
+
+    Get-TransportAgent | Format-List Name,Enabled
+
+    '
+  cleanup: "if(Get-Command \"Get-TransportAgent\" -ErrorAction Ignore){\n  Disable-TransportAgent\
+    \ #{transport_agent_identity}\n  Uninstall-TransportAgent #{transport_agent_identity}\n\
+    \  Get-TransportAgent\n}\n"
+  input_arguments:
+    class_factory:
+      description: Class factory of transport agent.
+      type: string
+      default: Microsoft.Exchange.Security.Interop.SecurityInteropAgentFactory
+    dll_path:
+      description: Path of DLL to use as transport agent.
+      type: path
+      default: c:\program files\microsoft\Exchange Server\v15\bin\Microsoft.Exchange.Security.Interop.dll
+    transport_agent_identity:
+      description: Friendly name of transport agent once installed.
+      type: string
+      default: Security Interop Agent

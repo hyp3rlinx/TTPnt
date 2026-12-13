@@ -1,0 +1,10 @@
+technique_id: T1016.002
+name: 'System Network Configuration Discovery: Wi-Fi Discovery'
+platform: windows
+tests:
+- name: Enumerate Stored Wi-Fi Profiles And Passwords via netsh
+  description: Upon successful execution, information about previously connected Wi-Fi
+    networks will be displayed with their corresponding key (if present).
+  command: netsh wlan show profile * key=clear
+  cleanup: ''
+  input_arguments: {}

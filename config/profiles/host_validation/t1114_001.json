@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1114_001",
+  "name": "T1114.001: Email Collection: Local Email Collection",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1114.001.",
+  "technique_ids": [
+    "T1114.001"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1114.001",
+      "technique_name": "Email Collection: Local Email Collection",
+      "name": "Email Collection with PowerShell Get-Inbox",
+      "auto_generated_guid": "3f1b5096-0139-4736-9b78-19bcb02bb1cb",
+      "executor": "powershell",
+      "command": "powershell -executionpolicy bypass -command \"#{file_path}\\Get-Inbox.ps1\" -file #{output_file}\n"
+    }
+  ]
+}

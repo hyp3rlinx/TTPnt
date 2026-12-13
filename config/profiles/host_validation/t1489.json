@@ -1,0 +1,50 @@
+{
+  "profile_id": "profile_t1489",
+  "name": "T1489: Service Stop",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1489.",
+  "technique_ids": [
+    "T1489"
+  ],
+  "chain_sequence": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1489",
+      "technique_name": "Service Stop",
+      "name": "Windows - Stop service using Service Controller",
+      "auto_generated_guid": "21dfb440-830d-4c86-a3e5-2a491d5a8d04",
+      "executor": "command_prompt",
+      "command": "sc.exe stop #{service_name}\n"
+    },
+    {
+      "technique_id": "T1489",
+      "technique_name": "Service Stop",
+      "name": "Windows - Stop service using net.exe",
+      "auto_generated_guid": "41274289-ec9c-4213-bea4-e43c4aa57954",
+      "executor": "command_prompt",
+      "command": "net.exe stop #{service_name}\n"
+    },
+    {
+      "technique_id": "T1489",
+      "technique_name": "Service Stop",
+      "name": "Windows - Stop service by killing process",
+      "auto_generated_guid": "f3191b84-c38b-400b-867e-3a217a27795f",
+      "executor": "command_prompt",
+      "command": "taskkill.exe /f /im #{process_name}\n"
+    },
+    {
+      "technique_id": "T1489",
+      "technique_name": "Service Stop",
+      "name": "Windows - iisreset.exe to stop Internet services",
+      "auto_generated_guid": "0f752206-61b2-4f2f-b397-e883a503968b",
+      "executor": "powershell",
+      "command": "iisreset.exe /stop\n"
+    }
+  ]
+}

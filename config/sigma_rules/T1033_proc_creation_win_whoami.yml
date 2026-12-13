@@ -1,0 +1,26 @@
+title: Whoami Execution
+id: 57904e57-2303-4f93-9c86-107386d49814
+related:
+    - id: 28873a0e-4447-49e0-b9a3-a7593c6f2a89
+      type: derived
+status: test
+description: Detects the execution of whoami.exe utility for account discovery.
+references:
+    - https://github.com/redcanaryco/atomic-red-team/blob/1b24a7375276326e17e33e9d89ccbe344d95b58c/atomics/T1033/T1033.md
+author: Florian Roth (Nextron Systems)
+date: 2018/10/30
+modified: 2023/02/08
+tags:
+    - attack.discovery
+    - attack.t1033
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\whoami.exe'
+    condition: selection
+falsepositives:
+    - Admin activity
+    - Scripts and deployment tools
+level: low

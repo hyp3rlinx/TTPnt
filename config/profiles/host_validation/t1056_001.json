@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1056_001",
+  "name": "T1056.001: Input Capture: Keylogging",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1056.001.",
+  "technique_ids": [
+    "T1056.001"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1056.001",
+      "technique_name": "Input Capture: Keylogging",
+      "name": "Input Capture",
+      "auto_generated_guid": "d9b633ca-8efb-45e6-b838-70f595c6ae26",
+      "executor": "powershell",
+      "command": "&\"$PathToAtomicsFolder\\T1056.001\\src\\Get-Keystrokes.ps1\" -LogPath #{filepath}\n"
+    }
+  ]
+}

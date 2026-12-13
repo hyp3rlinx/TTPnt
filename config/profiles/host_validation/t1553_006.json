@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1553_006",
+  "name": "T1553.006: Subvert Trust Controls: Code Signing Policy Modification",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1553.006.",
+  "technique_ids": [
+    "T1553.006"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1553.006",
+      "technique_name": "Subvert Trust Controls: Code Signing Policy Modification",
+      "name": "Code Signing Policy Modification",
+      "auto_generated_guid": "bb6b51e1-ab92-45b5-aeea-e410d06405f8",
+      "executor": "command_prompt",
+      "command": "bcdedit /set testsigning on"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+technique_id: T1119
+name: Automated Collection
+platform: windows
+tests:
+- name: Automated Collection Command Prompt
+  description: 'Automated Collection. Upon execution, check the users temp directory
+    (%temp%) for the folder T1119_command_prompt_collection
+
+    to see what was collected.'
+  command: 'mkdir %temp%\T1119_command_prompt_collection >nul 2>&1
+
+    dir c: /b /s .docx | findstr /e .docx
+
+    for /R c:\ %f in (*.docx) do copy /Y %f %temp%\T1119_command_prompt_collection
+
+    '
+  cleanup: 'del %temp%\T1119_command_prompt_collection /F /Q >nul 2>&1
+
+    '
+  input_arguments: {}
+- name: Automated Collection PowerShell
+  description: 'Automated Collection. Upon execution, check the users temp directory
+    (%temp%) for the folder T1119_powershell_collection
+
+    to see what was collected.'
+  command: 'New-Item -Path $env:TEMP\T1119_powershell_collection -ItemType Directory
+    -Force | Out-Null
+
+    Get-ChildItem -Recurse -Include *.doc | % {Copy-Item $_.FullName -destination
+    $env:TEMP\T1119_powershell_collection}
+
+    '
+  cleanup: 'Remove-Item $env:TEMP\T1119_powershell_collection -Force -ErrorAction
+    Ignore | Out-Null
+
+    '
+  input_arguments: {}
+- name: Recon information for export with PowerShell
+  description: 'collect information for exfiltration. Upon execution, check the users
+    temp directory (%temp%) for files T1119_*.txt
+
+    to see what was collected.'
+  command: 'Get-Service > $env:TEMP\T1119_1.txt
+
+    Get-ChildItem Env: > $env:TEMP\T1119_2.txt
+
+    Get-Process > $env:TEMP\T1119_3.txt
+
+    '
+  cleanup: 'Remove-Item $env:TEMP\T1119_1.txt -ErrorAction Ignore
+
+    Remove-Item $env:TEMP\T1119_2.txt -ErrorAction Ignore
+
+    Remove-Item $env:TEMP\T1119_3.txt -ErrorAction Ignore
+
+    '
+  input_arguments: {}
+- name: Recon information for export with Command Prompt
+  description: 'collect information for exfiltration. Upon execution, check the users
+    temp directory (%temp%) for files T1119_*.txt
+
+    to see what was collected.'
+  command: 'sc query type=service > %TEMP%\T1119_1.txt
+
+    doskey /history > %TEMP%\T1119_2.txt
+
+    wmic process list > %TEMP%\T1119_3.txt
+
+    tree C:\AtomicRedTeam\atomics > %TEMP%\T1119_4.txt
+
+    '
+  cleanup: 'del %TEMP%\T1119_1.txt >nul 2>&1
+
+    del %TEMP%\T1119_2.txt >nul 2>&1
+
+    del %TEMP%\T1119_3.txt >nul 2>&1
+
+    del %TEMP%\T1119_4.txt >nul 2>&1
+
+    '
+  input_arguments: {}

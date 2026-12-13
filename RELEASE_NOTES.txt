@@ -1,0 +1,49 @@
+# TTPnt v1 — Release Notes
+
+By John Page (aka hyp3rlinx) (c) 2026
+hyp3rlinx.altervista.org
+x.com/hyp3rlinx
+
+## Summary
+**TTPnt v1** is a lightweight Windows NT-based adversary behavior emulation, detection engineering, and evasion testing framework focused on closed-loop telemetry validation (`Emulate Behavior -> Capture Telemetry -> Evaluate Against Unmodified Rules -> Record Coverage & Gaps`).
+
+### Highlights
+- **Accurate per-command telemetry attribution:** Multi-line native command blocks execute with isolated timestamps, strict command/argument matching, and deduplicated `record_id` tracking so each sub-command maps cleanly to its log record and rule result.
+
+- **Clear native vs. synthetic separation:** Execution mode (`native` vs. `synthetic`), synthetic match markers, and coverage reports distinguish live host telemetry from synthetic CI/CD/closed-loop records.
+
+- **Transparent gap & environment reporting:** Detection audits report true matches and gaps without altering detection rules, while expected environment/syntax constraints remain visible during execution.
+
+- **Lean CLI:** Single-target `--ttp` validation, comma-normalized `--chain` execution, automated cleanup (`--cleanup`), and optional post-run validation (`--auto-audit` or `ttpnt_auditor.py`).
+
+## What's Included in v1
+- **Native & Synthetic Execution:** Runs single TTPs (`--ttp`), multi-technique chains (`--chain`), profiles (`--profiles`, `--run-profile`), scenarios (`--scenario`), and cleanup (`--cleanup`, `--cleanup-only`) via `ttpnt.py` with optional `--auto-audit`, without external payload downloads or live malware/exploit staging.
+
+- **Interactive Windows TTP Browser:** Searchable browser covering 270 curated Windows techniques (`internal_ttps`) mapped to MITRE ATT&CK tactics, with dangerous artifacts removed and replaced by native Windows commands, wired directly to telemetry and Sigma verification hooks (built for closed-loop detection validation, NOT raw Atomic Red Team execution).
+
+- **Scenario Builder & Dedicated Audit Logs:** Includes `ttpnt_scenario.py` (with auto-incrementing `scenario-###` IDs, default `Chain: ...` titles, and `TTP:TestSubstring` selection) and `--scenario` execution with dedicated `audit_<scenario_id>_<timestamp>.json` filenames.
+
+- **Evasion Replay & A/B Comparison (`ttpnt_replay.py --evasion-cmd`):** Evaluates replayed evasion commands against Sigma rules using synthetic audit records by default without re-executing live payloads or dropping test artifacts on disk. Inspect target entries with `--show` first, and pass `--audit-file` explicitly when comparing against a specific baseline log rather than chaining onto the latest `*_replay_*.json` file.
+
+- **Automated Sigma Auditing & Dashboard Tracking:** Evaluates captured telemetry against Sigma rules via `ttpnt_auditor.py`, tracks coverage and gaps over time, supports `--purge-audits`, and backs a local web dashboard (`config/dashboard_history.json`).
+
+## Guardrails & Execution Behavior
+- **Sanitized Technique Library:** Curated Windows technique definitions with dangerous payloads, remote staging, and destructive artifacts removed and replaced using native Windows commands—built specifically for repeatable telemetry capture and Sigma validation rather than raw Atomic Red Team execution.
+
+- **Local Isolation & Loopback Rewriting:** External download URLs are rewritten and sinkholed to `http://127.0.0.1:59999/ttpnt_safe_offline` with no background listener or external payload fetching. Expected `Exit Code 1` results from loopback requests are logged normally without breaking audit chaining.
+
+- **Command Stubs (`config/stubs.json`):** Automatically injects lightweight PowerShell stub functions for missing external tools or cmdlets so commands execute cleanly and emit telemetry without external dependencies.
+
+- **Pre-Flight Skips & Metric Integrity:** Manual/GUI tests (`skipped_manual`), missing binary cases (`skipped_missing_binary`), and environment anomalies are recorded with clear status markers so `ttpnt_auditor.py` keeps coverage metrics accurate.
+
+- **Process Lineage Note:** Multi-tier parent/child process ancestry depends on live OS kernel and telemetry driver capture; synthetic or isolated runs may show gaps on lineage-dependent rules.
+
+## Scope & Notes
+- Targeted for English Windows NT hosts/VMs with Administrator privileges, Sysmon running, and Python 3.6+ with PyYAML. See `README.md` for full setup and CI/CD Git workflow details.
+
+## Credits & Acknowledgements
+- Built on the MITRE ATT&CK® framework taxonomy.
+- Thanks to the broader security community and open threat catalog maintainers (including Red Canary's Atomic Red Team™ project) for aggregating execution syntaxes from across the industry.
+
+## Disclaimer
+Authorized defensive and detection testing only; explicit permission required. Provided "AS IS" with no warranty; see `README.md` for the full disclaimer. By continuing to use TTPnt, you accept full responsibility for all risks and damages that may arise; the author is not liable under any circumstances.

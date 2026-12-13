@@ -1,0 +1,61 @@
+technique_id: T1007
+name: System Service Discovery
+platform: windows
+tests:
+- name: System Service Discovery
+  description: 'Identify system services.
+
+
+    Upon successful execution, cmd.exe will execute service commands with expected
+    result to stdout.'
+  command: 'tasklist.exe /svc
+
+    sc query
+
+    sc query state= all
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: System Service Discovery - net.exe
+  description: 'Enumerates started system services using net.exe and writes them to
+    a file. This technique has been used by multiple threat actors.
+
+
+    Upon successful execution, net.exe will run from cmd.exe that queries services.
+    Expected output is to a txt file in in the temp directory called service-list.txt.'
+  command: 'net.exe start >> #{output_file}
+
+    '
+  cleanup: 'del /f /q /s #{output_file} >nul 2>&1
+
+    '
+  input_arguments:
+    output_file:
+      description: Path of file to hold net.exe output
+      type: path
+      default: '%temp%\service-list.txt'
+- name: Get-Service Execution
+  description: Executes the Get-Service cmdlet to gather objects representing all
+    services on the local system.
+  command: powershell.exe Get-Service
+  cleanup: ''
+  input_arguments: {}
+- name: System Service Discovery - Windows Scheduled Tasks (schtasks)
+  description: Enumerates scheduled tasks on Windows using schtasks.exe.
+  command: schtasks /query /fo LIST /v
+  cleanup: ''
+  input_arguments: {}
+- name: System Service Discovery - Services Registry Enumeration
+  description: 'Enumerates Windows services by reading the Services registry key
+
+    (HKLM\SYSTEM\CurrentControlSet\Services) instead of using Service Control
+
+    Manager APIs or CLI tools such as sc.exe or Get-Service.'
+  command: "Get-ChildItem -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services' |\n \
+    \ ForEach-Object {\n    $p = Get-ItemProperty -Path $_.PSPath -ErrorAction SilentlyContinue\n\
+    \    [PSCustomObject]@{\n      Name        = $_.PSChildName\n      DisplayName\
+    \ = $p.DisplayName\n      ImagePath   = $p.ImagePath\n      StartType   = $p.Start\n\
+    \    }\n  }\n"
+  cleanup: ''
+  input_arguments: {}

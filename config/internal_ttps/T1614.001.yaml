@@ -1,0 +1,80 @@
+technique_id: T1614.001
+name: 'System Location Discovery: System Language Discovery'
+platform: windows
+tests:
+- name: Discover System Language by Registry Query
+  description: "Identify System language by querying the registry on an endpoint.\
+    \ \n\nUpon successful execution, result in number format can be looked up to correlate\
+    \ the language."
+  command: 'reg query HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Nls\Language
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Discover System Language with chcp
+  description: 'Identify System language with the chcp command.
+
+
+    Upon successful execution, result in number format can be looked up to correlate
+    the language.'
+  command: 'chcp
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Discover System Language with dism.exe
+  description: The Windows utility DISM (Deployment Image Servicing and Management)
+    can be used to display information about international settings and languages
+    on the currently installed Windows image using an elevated terminal.
+  command: 'dism.exe /online /Get-Intl
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Discover System Language by Windows API Query
+  description: "This test executes a custom script called LanguageKeyboardLayout.exe\
+    \ which outputs the values of the following Windows API functions to the user\
+    \ terminal: \n\n`GetKeyboardLayout`, `GetKeyboardLayoutList`, `GetUserDefaultUILanguage`,\
+    \ `GetSystemDefaultUILanguage`, `GetUserDefaultLangID`.\n\nDocumentation for these\
+    \ functions is located [here](https://learn.microsoft.com/en-us/windows/win32/api/winuser/)."
+  command: 'PathToAtomicsFolder\..\ExternalPayloads\LanguageKeyboardLayout.exe
+
+    '
+  cleanup: ''
+  input_arguments: {}
+- name: Discover System Language with WMIC
+  description: "WMIC (Windows Management Instrumentation Command-line) is a command-line\
+    \ tool that provides a simplified interface to query and manage Windows system\
+    \ configurations, processes, and hardware information using WMI. \n\nThe command\
+    \ in this test retrieves information about the system's locale, operating system\
+    \ language, and multilingual user interface (MUI) languages."
+  command: 'wmic /node:#{target_host} os get Locale,OSLanguage,MUILanguages /format:#{format_style}
+
+    '
+  cleanup: ''
+  input_arguments:
+    target_host:
+      description: "The host that will be queried.\n\nIf the host contains special\
+        \ characters, it may need to be wrapped in double quotes or double + single\
+        \ quotes. \n\nFor example: \"DESKTOP-123\" or \"'DESKTOP-123'\".\n"
+      type: string
+      default: localhost
+    format_style:
+      description: You can specify multipe output formats for wmic such as table,
+        list and csv.
+      type: string
+      default: table
+- name: Discover System Language with Powershell
+  description: "This PowerShell script collects key system settings, such as the UI\
+    \ language, user language preferences, system locale, current culture, UI culture,\
+    \ and time zone, into a hash table. \n\nIt then outputs these settings in a readable\
+    \ key-value format directly to the terminal. The script is simple and efficient\
+    \ for quickly displaying system configuration details."
+  command: "$info = @{\n  UILanguage     = Get-WinUILanguageOverride\n  UserLanguages\
+    \  = (Get-WinUserLanguageList).LanguageTag -join ', '\n  SystemLocale   = Get-WinSystemLocale\n\
+    \  CurrentCulture = [System.Globalization.CultureInfo]::CurrentCulture.Name\n\
+    \  CurrentUICulture = [System.Globalization.CultureInfo]::CurrentUICulture.Name\n\
+    \  TimeZone       = (Get-TimeZone).Id\n}\n$info.GetEnumerator() | ForEach-Object\
+    \ { \"$($_.Name): $($_.Value)\" }"
+  cleanup: ''
+  input_arguments: {}

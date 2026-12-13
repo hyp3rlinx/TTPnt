@@ -1,0 +1,38 @@
+title: Office Application Spawning Command Shell or Script Interpreter
+id: 61019623-ed95-46f3-8a39-7aa0327f2f18
+status: test
+description: Detects Microsoft Office applications (Word, Excel, PowerPoint) spawning a command shell or script interpreter, which is indicative of macro execution.
+references:
+  - https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1566.001/T1566.001.yaml
+author: Nasreddine Bencherchali (Nextron Systems)
+date: 2022-09-09
+tags:
+  - attack.initial-access
+  - attack.t1566.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\powerpnt.exe'
+      - '\mspub.exe'
+      - '\visio.exe'
+      - '\eqnedt32.exe'
+      - '\wordpad.exe'
+  selection_cli:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\cscript.exe'
+      - '\wscript.exe'
+      - '\mshta.exe'
+      - '\rundll32.exe'
+      - '\regsvr32.exe'
+      - '\bitsadmin.exe'
+      - '\certutil.exe'
+  condition: selection_parent and selection_cli
+level: high

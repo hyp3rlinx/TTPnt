@@ -1,0 +1,96 @@
+technique_id: T1564.001
+name: 'Hide Artifacts: Hidden Files and Directories'
+platform: windows
+tests:
+- name: Create Windows System File with Attrib
+  description: 'Creates a file and marks it as a system file using the attrib.exe
+    utility. Upon execution, open the file in file explorer then open Properties >
+    Details
+
+    and observe that the Attributes are "SA" for System and Archive.'
+  command: 'attrib.exe +s #{file_to_modify}
+
+    '
+  cleanup: 'del /A:S #{file_to_modify} >nul 2>&1
+
+    '
+  input_arguments:
+    file_to_modify:
+      description: File to modify using Attrib command
+      type: string
+      default: '%temp%\T1564.001.txt'
+- name: Create Windows Hidden File with Attrib
+  description: 'Creates a file and marks it as hidden using the attrib.exe utility.Upon
+    execution, open File Epxplorer and enable View > Hidden Items. Then, open Properties
+    > Details on the file
+
+    and observe that the Attributes are "SH" for System and Hidden.'
+  command: 'attrib.exe +h #{file_to_modify}
+
+    '
+  cleanup: 'del /A:H #{file_to_modify} >nul 2>&1
+
+    '
+  input_arguments:
+    file_to_modify:
+      description: File to modify using Attrib command
+      type: string
+      default: '%temp%\T1564.001.txt'
+- name: Hide Files Through Registry
+  description: 'Disable Show Hidden files switch in registry. This technique was abused
+    by several malware to hide their files from normal user.
+
+    See how this trojan abuses this technique - https://www.sophos.com/en-us/threat-center/threat-analyses/viruses-and-spyware/W32~Tiotua-P/detailed-analysis.aspx'
+  command: 'reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+    /v ShowSuperHidden /t REG_DWORD /d 0 /f
+
+    reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced /v Hidden
+    /t REG_DWORD /d 0 /f
+
+    '
+  cleanup: 'reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    /v ShowSuperHidden /f >nul 2>&1
+
+    reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    /v Hidden /f >nul 2>&1
+
+    '
+  input_arguments: {}
+- name: Create Windows Hidden File with powershell
+  description: 'Creates a file and marks it as hidden through powershell. Upon execution,
+    open File Epxplorer and enable View > Hidden Items. Then, open Properties > Details
+    on the file
+
+    and observe that the Attributes is "H" Hidden.'
+  command: '$file = Get-Item $env:temp\T1564.001-9.txt -Force
+
+    $file.attributes=''Hidden''
+
+    '
+  cleanup: 'cmd /c ''del /A:H #{file_to_modify} >nul 2>&1''
+
+    '
+  input_arguments:
+    file_to_modify:
+      description: File to modify
+      type: string
+      default: '%temp%\T1564.001-9.txt'
+- name: Create Windows System File with powershell
+  description: 'Creates a file and marks it as System through powershell. Upon execution,
+    open File Epxplorer and enable View > Hidden Items. Then, open Properties > Details
+    on the file
+
+    and observe that the Attributes is "S" System.'
+  command: '$file = Get-Item $env:temp\T1564.001-10.txt -Force
+
+    $file.attributes=''System''
+
+    '
+  cleanup: 'cmd /c ''del /A:H #{file_to_modify} >nul 2>&1''
+
+    '
+  input_arguments:
+    file_to_modify:
+      description: File to modify
+      type: string
+      default: '%temp%\T1564.001-10.txt'

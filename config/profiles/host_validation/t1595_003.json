@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1595_003",
+  "name": "T1595.003: Active Scanning: Wordlist Scanning",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1595.003.",
+  "technique_ids": [
+    "T1595.003"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1595.003",
+      "technique_name": "Active Scanning: Wordlist Scanning",
+      "name": "Web Server Wordlist Scan",
+      "auto_generated_guid": "89a83c3e-0b39-4c80-99f5-c2aa084098bd",
+      "executor": "powershell",
+      "command": "Import-Module \"PathToAtomicsFolder/T1595.003/src/WebServerScan.ps1\"\nInvoke-WordlistScan -Target \"#{target}\" -Wordlist \"#{wordlist}\" -Timeout \"#{request_timeout}\" -OutputFile \"#{output_file}\"\nWrite-Host \"Scan complete. Results saved to: #{output_file}\"\n"
+    }
+  ]
+}

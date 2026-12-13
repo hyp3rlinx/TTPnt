@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1564_002",
+  "name": "T1564.002: Hide Artifacts: Hidden Users",
+  "tactical_phase": "Host Validation",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1564.002.",
+  "technique_ids": [
+    "T1564.002"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1564.002",
+      "technique_name": "Hide Artifacts: Hidden Users",
+      "name": "Create Hidden User in Registry",
+      "auto_generated_guid": "173126b7-afe4-45eb-8680-fa9f6400431c",
+      "executor": "command_prompt",
+      "command": "NET USER #{user_name}$ #{user_password} /ADD /expires:never \nREG ADD \"HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\SpecialAccounts\\Userlist\" /v #{user_name}$ /t REG_DWORD /d 0\n"
+    }
+  ]
+}

