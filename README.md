@@ -1,4 +1,4 @@
-# TTPnt (v1) — Windows Adversary Behavior, Detection & Evasion Testing Framework
+# TTPnt (v1) — Windows Adversary Behavior, Detection & Evasion Framework
 
 Created by **John Page (aka hyp3rlinx) (c) 2026** ([Site](https://hyp3rlinx.altervista.org) | [X / Twitter](https://x.com/hyp3rlinx))
 
