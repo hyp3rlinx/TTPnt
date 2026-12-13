@@ -663,7 +663,7 @@ Interactive dashboard for tracking TTPnt detection coverage across MITRE ATT&CK 
 <img width="1391" height="644" alt="TTPnt_3" src="https://github.com/user-attachments/assets/b800e1f0-ca14-400e-b6c5-d8eaf1b0b506" />
 <br><br>
 ### Local CI/CD Detection Gate Pipeline
-<br><br>
+<br>
 <img width="823" height="680" alt="TTPnt_4" src="https://github.com/user-attachments/assets/80326dce-0e85-4278-9052-3fa3dec4f8bb" /> 
 <br><br>
 ### Interactive TTP Browser
