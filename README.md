@@ -651,7 +651,12 @@ By continuing to use TTPnt, you accept full responsibility. The author is not li
 <br><br>
 <img width="780" height="396" alt="TTPnt_1" src="https://github.com/user-attachments/assets/34326513-bab4-45e2-8817-983faa6f1465" /> 
 <br><br>
-<img width="1391" height="644" alt="TTPnt_3" src="https://github.com/user-attachments/assets/b800e1f0-ca14-400e-b6c5-d8eaf1b0b506" />
+### Web Dashboard & Detection Coverage UI
+Interactive browser dashboard for inspecting MITRE ATT&CK coverage, Sigma rule validation, and historical audit runs.
+<p>
+  <img width="722" height="550" alt="TTPnt Web UI" src="https://github.com/user-attachments/assets/b800e1f0-ca14-400e-b6c5-d8eaf1b0b506"" />
+</p>
+<!-- <img width="1391" height="644" alt="TTPnt_3" src="https://github.com/user-attachments/assets/b800e1f0-ca14-400e-b6c5-d8eaf1b0b506" /> -->
 <br><br>
 Local CI/CD Detection Gate Pipeline
 <img width="823" height="680" alt="TTPnt_4" src="https://github.com/user-attachments/assets/80326dce-0e85-4278-9052-3fa3dec4f8bb" /> 
