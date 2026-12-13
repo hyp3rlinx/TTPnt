@@ -44,7 +44,7 @@ By John Page (aka hyp3rlinx) (c) 2026
 
 ## Prerequisites & Windows Defender Exclusion
 
-TTPnt uses a curated `internal_ttps` library (informed by industry execution syntaxes, including Red Canary's Atomic Red Team™ project) with dangerous artifacts removed and replaced by native Windows commands for closed-loop telemetry capture and Sigma rule auditing. While the repository ships with **zero pre-compiled `.exe`, `.dll`, or `.ps1` binaries**, Windows Defender static and AMSI scanning may still flag or quarantine `.yaml/.json` TTP files on disk as soon as the repository is cloned or extracted.
+TTPnt converts and uses an  `internal_ttps` library (informed by industry execution syntaxes, including Red Canary's Atomic Red Team™ project) with dangerous artifacts removed and replaced by native Windows commands for closed-loop telemetry capture and Sigma rule auditing. While the repository ships with **zero pre-compiled `.exe`, `.dll`, or `.ps1` binaries**, Windows Defender static and AMSI scanning may still flag or quarantine `.yaml/.json` TTP files on disk as soon as the repository is cloned or extracted.
 
 ### Environment & Dependencies
 
