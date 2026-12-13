@@ -672,4 +672,9 @@ Automated `git push` gate that detects modified Sigma rules, replays the mapped 
 Browse and filter Windows MITRE ATT&CK techniques.
 <br><br>
 <img width="954" height="513" alt="TTPnt_5" src="https://github.com/user-attachments/assets/093bcde2-31f1-4aad-b7fa-be4dec35dbcd" />
+<br><br>
+### Available Emulation Profiles (`--profiles`)
+List pre-built emulation profiles that group related MITRE ATT&CK techniques for multi-step testing and detection coverage validation.
+<br><br>
+<img width="954" height="513" alt="TTPnt_5" src="https://github.com/user-attachments/assets/b3b37d46-d2f0-4f28-afd0-23b94ed50b4e" />
 
