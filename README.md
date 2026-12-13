@@ -660,7 +660,7 @@ Execute a specific MITRE ATT&CK technique by ID and validate generated Sysmon te
 ### Web Dashboard & Detection Coverage UI
 Interactive dashboard for tracking TTPnt detection coverage across MITRE ATT&CK techniques, Sigma rule validation, and historical audit runs.
 <br><br>
-<img width="1391" height="644" alt="TTPnt_3" src="https://github.com/user-attachments/assets/b800e1f0-ca14-400e-b6c5-d8eaf1b0b506" />
+<img width="1430" height="715" alt="TTPNT_3" src="https://github.com/user-attachments/assets/e3ccc840-a0cd-485b-bd74-dfe5e2844bea" />
 <br><br>
 ### Local CI/CD Detection Gate Pipeline
 Automated `git push` gate that detects modified Sigma rules, replays the mapped technique profile, verifies Sysmon telemetry, and enforces minimum detection coverage thresholds before authorizing commits.
