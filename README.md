@@ -1,6 +1,6 @@
 # TTPnt (v1) — Windows Adversary Behavior, Detection & Evasion Testing Framework
 
-By John Page (aka hyp3rlinx) (c) 2026
+Created by **John Page (aka hyp3rlinx) (c) 2026** ([Site](https://hyp3rlinx.altervista.org) | [X / Twitter](https://x.com/hyp3rlinx))
 
 > Lightweight, non-destructive closed-loop framework for emulating adversary behaviors on Windows NT systems, verifying telemetry, Sigma rule coverage, and testing detection evasion safely without downloading external payloads, relying on dangerous commands, or staging live malware/exploits.
 
