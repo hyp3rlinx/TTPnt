@@ -649,19 +649,24 @@ By continuing to use TTPnt, you accept full responsibility. The author is not li
 
 ### CLI Usage & Options (`ttpnt.py -h`)
 Command-line reference showing available flags for TTP emulation, Sysmon telemetry verification, Sigma validation, and reporting.
+<br>
 <img width="783" height="792" alt="TTPnt_2" src="https://github.com/user-attachments/assets/f3881109-3a6f-4019-b76c-16a584b88ca1" /> 
 <br><br>
 ### Single Technique Execution (`--ttp`)
 Execute a specific MITRE ATT&CK technique by ID and validate generated Sysmon telemetry against mapped Sigma detection rules.
+<br>
 <img width="780" height="396" alt="TTPnt_1" src="https://github.com/user-attachments/assets/34326513-bab4-45e2-8817-983faa6f1465" /> 
 <br><br>
 ### Web Dashboard & Detection Coverage UI
 Interactive dashboard for inspecting MITRE ATT&CK coverage, Sigma rule validation, and historical audit runs.
+<br>
 <img width="1391" height="644" alt="TTPnt_3" src="https://github.com/user-attachments/assets/b800e1f0-ca14-400e-b6c5-d8eaf1b0b506" />
 <br><br>
 ### Local CI/CD Detection Gate Pipeline
+<br>
 <img width="823" height="680" alt="TTPnt_4" src="https://github.com/user-attachments/assets/80326dce-0e85-4278-9052-3fa3dec4f8bb" /> 
 <br><br>
 ### Interactive TTP Browser
-Browse and filter Windows MITRE ATT&CK techniques to inspect available emulations, telemetry expectations, and detection mappings before execution.
+Browse and filter Windows MITRE ATT&CK techniques.
+<br>
 <img width="722" height="550" alt="TTPnt_5" src="https://github.com/user-attachments/assets/7891dfee-1a89-4ab8-86e2-752d0cb46e9c" /> 
