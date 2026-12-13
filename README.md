@@ -676,5 +676,4 @@ Browse and filter Windows MITRE ATT&CK techniques.
 ### Available Emulation Profiles (`--profiles`)
 List pre-built emulation profiles that group related MITRE ATT&CK techniques for multi-step testing and detection coverage validation.
 <br><br>
-<img width="954" height="513" alt="TTPnt_5" src="https://github.com/user-attachments/assets/b3b37d46-d2f0-4f28-afd0-23b94ed50b4e" />
-
+<img width="1171" height="669" alt="TTPnt_6" src="https://github.com/user-attachments/assets/fc636245-cbeb-4836-9aa5-051c010341ca" />
