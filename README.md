@@ -655,7 +655,7 @@ Command-line reference showing available flags for TTP emulation, Sysmon telemet
 ### Single Technique Execution (`--ttp`)
 Execute a specific MITRE ATT&CK technique by ID and validate generated Sysmon telemetry against mapped Sigma detection rules.
 <br><br>
-<img width="780" height="396" alt="TTPnt_1" src="https://github.com/user-attachments/assets/34326513-bab4-45e2-8817-983faa6f1465" /> 
+<img width="776" height="330" alt="TTPnt_1" src="https://github.com/user-attachments/assets/42352843-d2c4-4bd5-ad78-a3ab8c7ba6ea" />
 <br><br>
 ### Web Dashboard & Detection Coverage UI
 Interactive dashboard for tracking TTPnt detection coverage across MITRE ATT&CK techniques, Sigma rule validation, and historical audit runs.
