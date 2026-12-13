@@ -647,8 +647,12 @@ Provided "AS IS" without warranty of any kind, express or implied, including mer
 
 By continuing to use TTPnt, you accept full responsibility. The author is not liable for misuse, damage, or legal violations whatsoever.
 
+### Single Technique Execution (`--ttp`)
+Execute a specific MITRE ATT&CK technique by ID and validate generated Sysmon telemetry against mapped Sigma detection rules.
 <img width="783" height="792" alt="TTPnt_2" src="https://github.com/user-attachments/assets/f3881109-3a6f-4019-b76c-16a584b88ca1" /> 
 <br><br>
+### Single Technique Execution (`--ttp`)
+Execute a specific MITRE ATT&CK technique by ID and validate generated Sysmon telemetry against mapped Sigma detection rules.
 <img width="780" height="396" alt="TTPnt_1" src="https://github.com/user-attachments/assets/34326513-bab4-45e2-8817-983faa6f1465" /> 
 <br><br>
 ### Web Dashboard & Detection Coverage UI
