@@ -671,4 +671,5 @@ Automated `git push` gate that detects modified Sigma rules, replays the mapped 
 ### Interactive TTP Browser
 Browse and filter Windows MITRE ATT&CK techniques.
 <br><br>
-<img width="722" height="550" alt="TTPnt_5" src="https://github.com/user-attachments/assets/7891dfee-1a89-4ab8-86e2-752d0cb46e9c" /> 
+<img width="954" height="513" alt="TTPnt_5" src="https://github.com/user-attachments/assets/093bcde2-31f1-4aad-b7fa-be4dec35dbcd" />
+
