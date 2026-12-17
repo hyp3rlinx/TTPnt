@@ -7,7 +7,7 @@ https://hyp3rlinx.github.io/TTPnt/dashboard/index.html
 
 > Lightweight, non-destructive closed-loop framework for emulating adversary behaviors on Windows NT systems, verifying telemetry, Sigma rule coverage, and testing detection evasion safely without downloading external payloads, relying on dangerous commands, or staging live malware/exploits.
 >
-Demo: https://www.youtube.com/watch?v=BV-R3l9XCAE
+<sub>Demo: https://www.youtube.com/watch?v=BV-R3l9XCAE</sub>
 ---
 
 ## Overview & Execution Modes
