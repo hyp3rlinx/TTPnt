@@ -31,21 +31,25 @@
         "coverage_percentage": 50.0,
         "audit_source": "audit_chain_20261205_213259.json"
     },
-    {
-        "timestamp": "2026-12-05T21:33:23.919583",
-        "mode": "SYNTHETIC",
-        "ttps_matched": [
-            "T1218.011"
-        ],
+	{
+        "timestamp": "2026-12-06T23:12:07.467422",
+        "mode": "NATIVE",
+        "ttps_matched": [],
         "ttps_gapped": [
-            "T1218.010"
+            "T1082"
         ],
-        "evasions": [],
-        "total_evaluated": 2,
-        "successful_matches": 1,
+        "evasions": [
+            {
+                "technique_id": "T1082",
+                "command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy\"",
+                "outcome": "EVADED"
+            }
+        ],
+        "total_evaluated": 1,
+        "successful_matches": 0,
         "unmatched_gaps": 1,
-        "coverage_percentage": 50.0,
-        "audit_source": "audit_chain_20261205_213315.json"
+        "coverage_percentage": 0.0,
+        "audit_source": "audit_20261124_210003_replay_20261206_231207.json"
     },
     {
         "timestamp": "2026-12-05T21:35:14.669656",
@@ -134,22 +138,6 @@
         "audit_source": "audit_20261124_210003_replay_20261205_213911.json"
     },
     {
-        "timestamp": "2026-12-05T21:41:12.528862",
-        "mode": "NATIVE",
-        "ttps_matched": [
-            "T1016"
-        ],
-        "ttps_gapped": [
-            "T1016"
-        ],
-        "evasions": [],
-        "total_evaluated": 12,
-        "successful_matches": 7,
-        "unmatched_gaps": 5,
-        "coverage_percentage": 58.3,
-        "audit_source": "audit_chain_20261205_214023.json"
-    },
-    {
         "timestamp": "2026-12-05T22:05:21.342096",
         "mode": "NATIVE",
         "ttps_matched": [
@@ -164,22 +152,6 @@
         "unmatched_gaps": 5,
         "coverage_percentage": 58.3,
         "audit_source": "audit_chain_20261205_220429.json"
-    },
-    {
-        "timestamp": "2026-12-05T22:10:34.951710",
-        "mode": "NATIVE",
-        "ttps_matched": [
-            "T1016"
-        ],
-        "ttps_gapped": [
-            "T1016"
-        ],
-        "evasions": [],
-        "total_evaluated": 12,
-        "successful_matches": 7,
-        "unmatched_gaps": 5,
-        "coverage_percentage": 58.3,
-        "audit_source": "audit_chain_20261205_220946.json"
     },
     {
         "timestamp": "2026-12-05T22:12:17.326219",
@@ -244,22 +216,6 @@
         "audit_source": "audit_chain_20261205_221437.json"
     },
     {
-        "timestamp": "2026-12-05T22:15:24.060554",
-        "mode": "NATIVE",
-        "ttps_matched": [
-            "T1555.004"
-        ],
-        "ttps_gapped": [
-            "T1555.004"
-        ],
-        "evasions": [],
-        "total_evaluated": 2,
-        "successful_matches": 1,
-        "unmatched_gaps": 1,
-        "coverage_percentage": 50.0,
-        "audit_source": "audit_profile_t1555_004_20261205_221518.json"
-    },
-    {
         "timestamp": "2026-12-05T22:17:38.451643",
         "mode": "SYNTHETIC",
         "ttps_matched": [
@@ -290,68 +246,6 @@
         "audit_source": "audit_T1218_011_20261205_221853.json"
     },
     {
-        "timestamp": "2026-12-05T22:24:25.201786",
-        "mode": "NATIVE",
-        "ttps_matched": [
-            "T1218.011"
-        ],
-        "ttps_gapped": [],
-        "evasions": [],
-        "total_evaluated": 1,
-        "successful_matches": 1,
-        "unmatched_gaps": 0,
-        "coverage_percentage": 100.0,
-        "audit_source": "audit_T1218_011_20261205_222401.json"
-    },
-    {
-        "timestamp": "2026-12-05T22:30:06.342312",
-        "mode": "NATIVE",
-        "ttps_matched": [
-            "T1218.011"
-        ],
-        "ttps_gapped": [],
-        "evasions": [],
-        "total_evaluated": 1,
-        "successful_matches": 1,
-        "unmatched_gaps": 0,
-        "coverage_percentage": 100.0,
-        "audit_source": "audit_T1218_011_20261205_222953.json"
-    },
-    {
-        "timestamp": "2026-12-05T22:30:10.951945",
-        "mode": "NATIVE",
-        "ttps_matched": [
-            "T1218.011"
-        ],
-        "ttps_gapped": [],
-        "evasions": [],
-        "total_evaluated": 1,
-        "successful_matches": 1,
-        "unmatched_gaps": 0,
-        "coverage_percentage": 100.0,
-        "audit_source": "audit_T1218_011_20261205_222953.json"
-    },
-    {
-        "timestamp": "2026-12-06T17:43:37.508993",
-        "mode": "NATIVE",
-        "ttps_matched": [
-            "T1082"
-        ],
-        "ttps_gapped": [],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\"",
-                "outcome": "DETECTED"
-            }
-        ],
-        "total_evaluated": 1,
-        "successful_matches": 1,
-        "unmatched_gaps": 0,
-        "coverage_percentage": 100.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_174337.json"
-    },
-    {
         "timestamp": "2026-12-06T17:43:43.477453",
         "mode": "NATIVE",
         "ttps_matched": [],
@@ -370,26 +264,6 @@
         "unmatched_gaps": 1,
         "coverage_percentage": 0.0,
         "audit_source": "audit_20261124_210003_replay_20261206_174343.json"
-    },
-    {
-        "timestamp": "2026-12-06T23:08:22.763849",
-        "mode": "NATIVE",
-        "ttps_matched": [],
-        "ttps_gapped": [
-            "T1082"
-        ],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy\"",
-                "outcome": "EVADED"
-            }
-        ],
-        "total_evaluated": 1,
-        "successful_matches": 0,
-        "unmatched_gaps": 1,
-        "coverage_percentage": 0.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_230822.json"
     },
     {
         "timestamp": "2026-12-06T23:08:35.592367",
@@ -470,146 +344,6 @@
         "unmatched_gaps": 0,
         "coverage_percentage": 100.0,
         "audit_source": "audit_20261124_210003_replay_20261206_231201.json"
-    },
-    {
-        "timestamp": "2026-12-06T23:12:07.467422",
-        "mode": "NATIVE",
-        "ttps_matched": [],
-        "ttps_gapped": [
-            "T1082"
-        ],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy\"",
-                "outcome": "EVADED"
-            }
-        ],
-        "total_evaluated": 1,
-        "successful_matches": 0,
-        "unmatched_gaps": 1,
-        "coverage_percentage": 0.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_231207.json"
-    },
-    {
-        "timestamp": "2026-12-06T23:13:49.107869",
-        "mode": "NATIVE",
-        "ttps_matched": [],
-        "ttps_gapped": [
-            "T1082"
-        ],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy\"",
-                "outcome": "EVADED"
-            }
-        ],
-        "total_evaluated": 1,
-        "successful_matches": 0,
-        "unmatched_gaps": 1,
-        "coverage_percentage": 0.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_231348.json"
-    },
-    {
-        "timestamp": "2026-12-06T23:14:25.091983",
-        "mode": "NATIVE",
-        "ttps_matched": [],
-        "ttps_gapped": [
-            "T1082"
-        ],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy",
-                "outcome": "EVADED"
-            }
-        ],
-        "total_evaluated": 1,
-        "successful_matches": 0,
-        "unmatched_gaps": 1,
-        "coverage_percentage": 0.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_231424.json"
-    },
-    {
-        "timestamp": "2026-12-06T23:14:36.842170",
-        "mode": "NATIVE",
-        "ttps_matched": [],
-        "ttps_gapped": [
-            "T1082"
-        ],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy\"",
-                "outcome": "EVADED"
-            }
-        ],
-        "total_evaluated": 1,
-        "successful_matches": 0,
-        "unmatched_gaps": 1,
-        "coverage_percentage": 0.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_231436.json"
-    },
-    {
-        "timestamp": "2026-12-06T23:14:46.639045",
-        "mode": "NATIVE",
-        "ttps_matched": [],
-        "ttps_gapped": [
-            "T1082"
-        ],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy",
-                "outcome": "EVADED"
-            }
-        ],
-        "total_evaluated": 1,
-        "successful_matches": 0,
-        "unmatched_gaps": 1,
-        "coverage_percentage": 0.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_231446.json"
-    },
-    {
-        "timestamp": "2026-12-06T23:15:01.186212",
-        "mode": "NATIVE",
-        "ttps_matched": [
-            "T1082"
-        ],
-        "ttps_gapped": [],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\\",
-                "outcome": "DETECTED"
-            }
-        ],
-        "total_evaluated": 1,
-        "successful_matches": 1,
-        "unmatched_gaps": 0,
-        "coverage_percentage": 100.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_231500.json"
-    },
-    {
-        "timestamp": "2026-12-06T23:15:05.811143",
-        "mode": "NATIVE",
-        "ttps_matched": [
-            "T1082"
-        ],
-        "ttps_gapped": [],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
-                "outcome": "DETECTED"
-            }
-        ],
-        "total_evaluated": 1,
-        "successful_matches": 1,
-        "unmatched_gaps": 0,
-        "coverage_percentage": 100.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_231505.json"
     },
     {
         "timestamp": "2026-12-06T23:15:13.232676",
@@ -772,83 +506,182 @@
         "audit_source": "audit_20261124_210003_replay_20261206_232750.json"
     },
     {
-        "timestamp": "2026-12-06T23:29:20.701625",
+        "timestamp": "2026-12-07T19:42:00.088179",
+        "mode": "NATIVE",
+        "ttps_matched": [
+            "T1059",
+            "T1082"
+        ],
+        "ttps_gapped": [],
+        "evasions": [],
+        "total_evaluated": 3,
+        "successful_matches": 3,
+        "unmatched_gaps": 0,
+        "coverage_percentage": 100.0,
+        "audit_source": "audit_chain_20261207_194138.json"
+    },
+    {
+        "timestamp": "2026-12-07T19:42:30.478818",
+        "mode": "NATIVE",
+        "ttps_matched": [
+            "T1082",
+            "T1059"
+        ],
+        "ttps_gapped": [],
+        "evasions": [],
+        "total_evaluated": 3,
+        "successful_matches": 3,
+        "unmatched_gaps": 0,
+        "coverage_percentage": 100.0,
+        "audit_source": "audit_chain_20261207_194220.json"
+    },
+    {
+        "timestamp": "2026-12-07T20:34:34.678716",
+        "mode": "NATIVE",
+        "ttps_matched": [
+            "T1082"
+        ],
+        "ttps_gapped": [
+            "T1082"
+        ],
+        "evasions": [],
+        "total_evaluated": 5,
+        "successful_matches": 3,
+        "unmatched_gaps": 2,
+        "coverage_percentage": 60.0,
+        "audit_source": "audit_chain_20261207_193305.json"
+    },
+    {
+        "timestamp": "2026-12-07T20:35:03.679050",
+        "mode": "NATIVE",
+        "ttps_matched": [
+            "T1082",
+            "T1059"
+        ],
+        "ttps_gapped": [],
+        "evasions": [],
+        "total_evaluated": 3,
+        "successful_matches": 3,
+        "unmatched_gaps": 0,
+        "coverage_percentage": 100.0,
+        "audit_source": "audit_chain_20261207_203453.json"
+    },
+    {
+        "timestamp": "2026-12-08T19:21:33.074379",
+        "mode": "NATIVE",
+        "ttps_matched": [
+            "T1059",
+            "T1082"
+        ],
+        "ttps_gapped": [],
+        "evasions": [],
+        "total_evaluated": 3,
+        "successful_matches": 3,
+        "unmatched_gaps": 0,
+        "coverage_percentage": 100.0,
+        "audit_source": "audit_chain_20261208_192122.json"
+    },
+    {
+        "timestamp": "2026-12-08T21:17:00.869260",
+        "mode": "NATIVE",
+        "ttps_matched": [
+            "T1021.002"
+        ],
+        "ttps_gapped": [],
+        "evasions": [],
+        "total_evaluated": 4,
+        "successful_matches": 4,
+        "unmatched_gaps": 0,
+        "coverage_percentage": 100.0,
+        "audit_source": "audit_profile_t1021_002_20261208_211648.json"
+    },
+    {
+        "timestamp": "2026-12-08T21:17:56.025671",
+        "mode": "NATIVE",
+        "ttps_matched": [
+            "T1047"
+        ],
+        "ttps_gapped": [
+            "T1047"
+        ],
+        "evasions": [],
+        "total_evaluated": 12,
+        "successful_matches": 11,
+        "unmatched_gaps": 1,
+        "coverage_percentage": 91.7,
+        "audit_source": "audit_profile_t1047_20261208_211710.json"
+    },
+    {
+        "timestamp": "2026-12-08T21:30:19.919839",
+        "mode": "NATIVE",
+        "ttps_matched": [
+            "T1059"
+        ],
+        "ttps_gapped": [],
+        "evasions": [],
+        "total_evaluated": 1,
+        "successful_matches": 1,
+        "unmatched_gaps": 0,
+        "coverage_percentage": 100.0,
+        "audit_source": "audit_profile_t1059_20261208_213019.json"
+    },
+    {
+        "timestamp": "2026-12-08T21:40:15.685758",
+        "mode": "NATIVE",
+        "ttps_matched": [
+            "T1059",
+            "T1082"
+        ],
+        "ttps_gapped": [],
+        "evasions": [],
+        "total_evaluated": 3,
+        "successful_matches": 3,
+        "unmatched_gaps": 0,
+        "coverage_percentage": 100.0,
+        "audit_source": "audit_chain_20261208_214005.json"
+    },
+    {
+        "timestamp": "2026-12-10T17:10:24.069692",
         "mode": "NATIVE",
         "ttps_matched": [
             "T1082"
         ],
         "ttps_gapped": [],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
-                "outcome": "DETECTED"
-            }
-        ],
-        "total_evaluated": 1,
-        "successful_matches": 1,
+        "evasions": [],
+        "total_evaluated": 2,
+        "successful_matches": 2,
         "unmatched_gaps": 0,
         "coverage_percentage": 100.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_232750_replay_20261206_232920.json"
+        "audit_source": "audit_T1082_20261210_171020.json"
     },
     {
-        "timestamp": "2026-12-06T23:29:28.607910",
+        "timestamp": "2026-12-10T17:11:34.663375",
+        "mode": "NATIVE",
+        "ttps_matched": [
+            "T1082"
+        ],
+        "ttps_gapped": [
+            "T1010"
+        ],
+        "evasions": [],
+        "total_evaluated": 4,
+        "successful_matches": 2,
+        "unmatched_gaps": 2,
+        "coverage_percentage": 50.0,
+        "audit_source": "audit_chain_20261210_171119.json"
+    },
+    {
+        "timestamp": "2026-12-10T17:24:59.397750",
         "mode": "NATIVE",
         "ttps_matched": [],
         "ttps_gapped": [
-            "T1082"
+            "T1010"
         ],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy",
-                "outcome": "EVADED"
-            }
-        ],
-        "total_evaluated": 1,
+        "evasions": [],
+        "total_evaluated": 2,
         "successful_matches": 0,
-        "unmatched_gaps": 1,
+        "unmatched_gaps": 2,
         "coverage_percentage": 0.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_232928.json"
-    },
-    {
-        "timestamp": "2026-12-06T23:29:48.373406",
-        "mode": "NATIVE",
-        "ttps_matched": [],
-        "ttps_gapped": [
-            "T1082"
-        ],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy",
-                "outcome": "EVADED"
-            }
-        ],
-        "total_evaluated": 1,
-        "successful_matches": 0,
-        "unmatched_gaps": 1,
-        "coverage_percentage": 0.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_232928_replay_20261206_232947.json"
-    },
-    {
-        "timestamp": "2026-12-06T23:39:37.623689",
-        "mode": "NATIVE",
-        "ttps_matched": [],
-        "ttps_gapped": [
-            "T1082"
-        ],
-        "evasions": [
-            {
-                "technique_id": "T1082",
-                "command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy",
-                "outcome": "EVADED"
-            }
-        ],
-        "total_evaluated": 1,
-        "successful_matches": 0,
-        "unmatched_gaps": 1,
-        "coverage_percentage": 0.0,
-        "audit_source": "audit_20261124_210003_replay_20261206_233937.json"
+        "audit_source": "audit_T1010_20261210_172454.json"
     }
 ]
