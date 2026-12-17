@@ -306,36 +306,6 @@
         "audit_source": "audit_20261124_210003_replay_20261206_232011.json"
     },
     {
-        "timestamp": "2026-12-07T19:42:00.088179",
-        "mode": "NATIVE",
-        "ttps_matched": [
-            "T1059",
-            "T1082"
-        ],
-        "ttps_gapped": [],
-        "evasions": [],
-        "total_evaluated": 3,
-        "successful_matches": 3,
-        "unmatched_gaps": 0,
-        "coverage_percentage": 100.0,
-        "audit_source": "audit_chain_20261207_194138.json"
-    },
-    {
-        "timestamp": "2026-12-07T19:42:30.478818",
-        "mode": "NATIVE",
-        "ttps_matched": [
-            "T1082",
-            "T1059"
-        ],
-        "ttps_gapped": [],
-        "evasions": [],
-        "total_evaluated": 3,
-        "successful_matches": 3,
-        "unmatched_gaps": 0,
-        "coverage_percentage": 100.0,
-        "audit_source": "audit_chain_20261207_194220.json"
-    },
-    {
         "timestamp": "2026-12-07T20:34:34.678716",
         "mode": "NATIVE",
         "ttps_matched": [
