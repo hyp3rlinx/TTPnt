@@ -355,10 +355,6 @@ mkdir -p /c/git-remotes/ttpnt.git
 git init --bare /c/git-remotes/ttpnt.git
 
 cat << 'EOF' > .gitignore
-dashboard/
-audit_logs/
-reports/
-config/dashboard_history.json
 __pycache__/
 *.pyc
 EOF
