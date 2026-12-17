@@ -1,0 +1,23 @@
+[
+  {
+    "timestamp": "2026-12-11T00:58:01.079030",
+    "technique_id": "T1082",
+    "technique_name": "System Information Discovery",
+    "test_name": "Display volume shadow copies with \"vssadmin\"",
+    "execution_type": "native",
+    "event_id": 1,
+    "log_channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider": "Microsoft-Windows-Sysmon/Operational",
+    "record_id": 1,
+    "time_created": "2026-12-11 00:58:01",
+    "payload": "Native Execution Test: T1082 - Display volume shadow copies with \"vssadmin\"\nRaw TTPnt Command  : vssadmin.exe list shadows\nExecuted Command : vssadmin.exe list shadows\nStdOut           : vssadmin 1.1 - Volume Shadow Copy Service administrative command-line tool\n(C) Copyright 2001-2013 Microsoft Corp.\n\nError: You don't have the correct permissions to run this command.  Please run this utility from a command\nwindow that has elevated administrator privileges.",
+    "image_path": "C:\\Windows\\System32\\vssadmin.exe",
+    "command_line": "vssadmin.exe list shadows",
+    "parent_image": "C:\\Windows\\System32\\vssadmin.exe",
+    "ParentImage": "C:\\Windows\\System32\\vssadmin.exe",
+    "target_object": "",
+    "TargetObject": "",
+    "native_test_command": "vssadmin.exe list shadows",
+    "executed_command": "vssadmin.exe list shadows"
+  }
+]

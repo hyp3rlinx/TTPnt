@@ -1,0 +1,23 @@
+[
+  {
+    "timestamp": "2026-12-11T00:52:01.594581",
+    "technique_id": "T1082",
+    "technique_name": "System Information Discovery",
+    "test_name": "Hostname Discovery (Windows)",
+    "execution_type": "native",
+    "event_id": 1,
+    "log_channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider": "Microsoft-Windows-Sysmon/Operational",
+    "record_id": 1,
+    "time_created": "2026-12-11 00:52:01",
+    "payload": "Native Execution Test: T1082 - Hostname Discovery (Windows)\nRaw TTPnt Command  : hostname\nExecuted Command : hostname\nStdOut           : DESKTOP-2C3IQHO",
+    "image_path": "C:\\Windows\\System32\\hostname.exe",
+    "command_line": "hostname",
+    "parent_image": "C:\\Windows\\System32\\cmd.exe",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "target_object": "",
+    "TargetObject": "",
+    "native_test_command": "hostname",
+    "executed_command": "hostname"
+  }
+]

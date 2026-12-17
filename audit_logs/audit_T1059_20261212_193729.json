@@ -1,0 +1,23 @@
+[
+  {
+    "timestamp": "2026-12-12T19:37:29.694377",
+    "technique_id": "T1059",
+    "technique_name": "Command and Scripting Interpreter",
+    "test_name": "AutoIt Script Execution",
+    "execution_type": "native",
+    "event_id": 1,
+    "log_channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider": "Microsoft-Windows-Sysmon",
+    "record_id": 30331,
+    "time_created": "2026-12-12 19:37:25",
+    "payload": "Native Execution Test: T1059 - AutoIt Script Execution\nRaw TTPnt Command  : Start-Process -FilePath \"#{autoit_path}\" -ArgumentList \"#{script_path}\"\nExecuted Command : Start-Process -FilePath \"C:\\Program Files (x86)\\AutoIt3\\AutoIt3.exe\" -ArgumentList \"PathToAtomicsFolder\\T1059\\src\\calc.au3\"\nStdOut           : Start-Process : This command cannot be run due to the error: The system cannot find the file specified.\nAt line:1 char:1\n+ Start-Process -FilePath \"C:\\Program Files (x86)\\AutoIt3\\AutoIt3.exe\"  ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : I",
+    "image_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "command_line": "powershell.exe -NoProfile -NonInteractive -Command \"Start-Process -FilePath \\\"C:\\Program Files (x86)\\AutoIt3\\AutoIt3.exe\\\" -ArgumentList \\\"PathToAtomicsFolder\\T1059\\src\\calc.au3\\\"\"",
+    "parent_image": "C:\\Users\\REM\\AppData\\Local\\Programs\\Python\\Python36\\python.exe",
+    "ParentImage": "C:\\Users\\REM\\AppData\\Local\\Programs\\Python\\Python36\\python.exe",
+    "target_object": "",
+    "TargetObject": "",
+    "native_test_command": "Start-Process -FilePath \"#{autoit_path}\" -ArgumentList \"#{script_path}\"",
+    "executed_command": "Start-Process -FilePath \"C:\\Program Files (x86)\\AutoIt3\\AutoIt3.exe\" -ArgumentList \"PathToAtomicsFolder\\T1059\\src\\calc.au3\""
+  }
+]

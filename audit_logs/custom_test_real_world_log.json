@@ -1,0 +1,33 @@
+[
+  {
+    "event_id": 8,
+    "log_channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider": "Microsoft-Windows-Sysmon",
+    "record_id": 80112,
+    "time_created": "2026-10-17 22:00:00",
+    "source_image": "C:\\Users\\Administrator\\Desktop\\UuidFromStringA.exe",
+    "source_process_id": 4120,
+    "target_image": "C:\\Windows\\System32\\notepad.exe",
+    "target_process_id": 6844,
+    "start_address": "0x00007ffb09321970",
+    "start_module": "C:\\Windows\\SYSTEM32\\ntdll.dll",
+    "start_function": "RtlCreateUserThread",
+    "execution_type": "native",
+    "pe_simulation": false
+  },
+  {
+    "event_id": 10,
+    "log_channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider": "Microsoft-Windows-Sysmon",
+    "record_id": 80113,
+    "time_created": "2026-10-17 22:00:05",
+    "source_image": "C:\\temp\\mimikatz\\x64\\mimikatz.exe",
+    "source_process_id": 5100,
+    "target_image": "C:\\Windows\\System32\\lsass.exe",
+    "target_process_id": 648,
+    "granted_access": "0x1410",
+    "call_trace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9df4|C:\\Windows\\System32\\KERNELBASE.dll+20f3|C:\\temp\\mimikatz\\x64\\mimikatz.exe+12010",
+    "execution_type": "native",
+    "pe_simulation": false
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "timestamp": "2026-12-12T18:03:15.996389",
+    "technique_id": "T1082",
+    "technique_name": "System Information Discovery",
+    "test_name": "Display volume shadow copies with \"vssadmin\"",
+    "execution_type": "synthetic",
+    "event_id": 1,
+    "log_channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider": "Microsoft-Windows-Sysmon/Operational",
+    "record_id": 63534,
+    "time_created": "2026-12-12 18:03:15",
+    "payload": "Synthetic Telemetry Test: T1082 - Display volume shadow copies with \"vssadmin\"\nHydrated Command: vssadmin.exe list shadows\nBlueprint Command: vssadmin.exe list shadows",
+    "image_path": "C:\\Windows\\System32\\vssadmin.exe",
+    "command_line": "vssadmin.exe list shadows",
+    "parent_image": "C:\\Windows\\System32\\vssadmin.exe",
+    "ParentImage": "C:\\Windows\\System32\\vssadmin.exe",
+    "target_object": "",
+    "TargetObject": "",
+    "native_test_command": "vssadmin.exe list shadows",
+    "executed_command": "vssadmin.exe list shadows",
+    "pe_simulation": true
+  }
+]

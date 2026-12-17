@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2026-12-12T18:05:46.089666",
+    "technique_id": "T1082",
+    "technique_name": "System Information Discovery",
+    "test_name": "System Information Discovery",
+    "execution_type": "synthetic",
+    "event_id": 1,
+    "log_channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider": "Microsoft-Windows-Sysmon/Operational",
+    "record_id": 65048,
+    "time_created": "2026-12-12 18:03:18",
+    "payload": "Synthetic Telemetry Test: T1082 - System Information Discovery\nHydrated Command: powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy\nBlueprint Command: powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy",
+    "image_path": "C:\\Windows\\System32\\systeminfo.exe",
+    "command_line": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy",
+    "parent_image": "C:\\Windows\\System32\\cmd.exe",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "target_object": "",
+    "TargetObject": "",
+    "native_test_command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy",
+    "executed_command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy",
+    "pe_simulation": false,
+    "command": "powershell.exe -c Get-CimInstance -ClassName Win32_ShadowCopy",
+    "replay_mode": "synthetic",
+    "replayed": true
+  }
+]

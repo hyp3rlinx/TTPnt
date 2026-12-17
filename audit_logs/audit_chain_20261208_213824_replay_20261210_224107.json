@@ -1,0 +1,26 @@
+[
+  {
+    "timestamp": "2026-12-10T22:41:07.042315",
+    "technique_id": "T1082",
+    "technique_name": "System Information Discovery",
+    "test_name": "System Information Discovery",
+    "execution_type": "native",
+    "event_id": 1,
+    "log_channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider": "Microsoft-Windows-Sysmon",
+    "record_id": 28750,
+    "time_created": "2026-12-08 21:38:18",
+    "payload": "Native Execution Test: T1082 - System Information Discovery\nRaw TTPnt Command  : cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\nreg query HKLM\\SYSTEM\\CurrentControlSet\\Services\\Disk\\Enum\nExecuted Command : cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\nStdOut           : Host Name:                 DESKTOP-2C3IQHO\nOS Name:                   Microsoft Windows 10 Enterprise\nOS Version:                10.0.16299 N/A Build 16299\nOS Manufacturer:           Microsoft Corporation\nOS Configuration:          Standalone Workstation\nOS Build Type:             Multiprocessor Fre",
+    "image_path": "C:\\Windows\\System32\\systeminfo.exe",
+    "command_line": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "parent_image": "C:\\Users\\REM\\AppData\\Local\\Programs\\Python\\Python36\\python.exe",
+    "ParentImage": "C:\\Users\\REM\\AppData\\Local\\Programs\\Python\\Python36\\python.exe",
+    "target_object": "",
+    "TargetObject": "",
+    "native_test_command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "executed_command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "replay_mode": "synthetic",
+    "replayed": true
+  }
+]

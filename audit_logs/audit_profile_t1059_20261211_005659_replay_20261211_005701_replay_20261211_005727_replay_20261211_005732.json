@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2026-12-11T00:57:32.094383",
+    "technique_id": "T1059",
+    "technique_name": "Command and Scripting Interpreter",
+    "test_name": "AutoIt Script Execution",
+    "execution_type": "native",
+    "event_id": 4104,
+    "log_channel": "Microsoft-Windows-PowerShell/Operational",
+    "provider": "Microsoft-Windows-PowerShell",
+    "record_id": 65025,
+    "time_created": "2026-12-11 00:56:55",
+    "payload": "Native Execution Test: T1059 - AutoIt Script Execution\nRaw TTPnt Command  : cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\nExecuted Command : cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\nStdOut           : Start-Process : This command cannot be run due to the error: The system cannot find the file specified.\nAt line:1 char:1\n+ Start-Process -FilePath \"#{autoit_path}\" -ArgumentList \"#{script_path ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : I",
+    "image_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "command_line": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "parent_image": "C:\\Windows\\System32\\cmd.exe",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "target_object": "",
+    "TargetObject": "",
+    "native_test_command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "executed_command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "script_block_text": "Creating Scriptblock text (1 of 1):\r\nStart-Process -FilePath \"#{autoit_path}\" -ArgumentList \"#{script_path}\"\r\n\r\nScriptBlock ID: 8495e42e-de28-4af5-a30e-1ad67a326e12\r\nPath: ",
+    "command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "replay_mode": "synthetic",
+    "replayed": true
+  }
+]

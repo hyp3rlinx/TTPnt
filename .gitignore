@@ -1,6 +1,3 @@
-dashboard/
 __pycache__/
 *.pyc
-audit_logs/
-reports/
 config/dashboard_history.json

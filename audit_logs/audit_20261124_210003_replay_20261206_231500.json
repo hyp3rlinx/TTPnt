@@ -1,0 +1,26 @@
+[
+  {
+    "timestamp": "2026-12-06T23:15:00.779497",
+    "technique_id": "T1082",
+    "technique_name": "System Information Discovery",
+    "test_name": "Display volume shadow copies with \"vssadmin\"",
+    "execution_type": "native",
+    "event_id": 1,
+    "log_channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider": "Microsoft-Windows-Sysmon",
+    "record_id": 20424,
+    "time_created": "2026-11-24 20:59:59",
+    "payload": "Native Execution Test: T1082 - Display volume shadow copies with \"vssadmin\"\nRaw TTPnt Command  : cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\\\nExecuted Command : cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\\\nStdOut           : vssadmin 1.1 - Volume Shadow Copy Service administrative command-line tool\n(C) Copyright 2001-2013 Microsoft Corp.\n\nNo items found that satisfy the query.",
+    "image_path": "C:\\Windows\\System32\\vssadmin.exe",
+    "command_line": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\\",
+    "parent_image": "C:\\Users\\REM\\AppData\\Local\\Programs\\Python\\Python36\\python.exe",
+    "ParentImage": "C:\\Users\\REM\\AppData\\Local\\Programs\\Python\\Python36\\python.exe",
+    "target_object": "",
+    "TargetObject": "",
+    "native_test_command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\\",
+    "executed_command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\\",
+    "command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\\",
+    "replay_mode": "synthetic",
+    "replayed": true
+  }
+]

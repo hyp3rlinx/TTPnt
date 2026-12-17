@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2026-12-12T18:04:54.339743",
+    "technique_id": "T1082",
+    "technique_name": "System Information Discovery",
+    "test_name": "System Information Discovery",
+    "execution_type": "synthetic",
+    "event_id": 1,
+    "log_channel": "Microsoft-Windows-Sysmon/Operational",
+    "provider": "Microsoft-Windows-Sysmon/Operational",
+    "record_id": 65048,
+    "time_created": "2026-12-12 18:03:18",
+    "payload": "Synthetic Telemetry Test: T1082 - System Information Discovery\nHydrated Command: cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s\nBlueprint Command: cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "image_path": "C:\\Windows\\System32\\systeminfo.exe",
+    "command_line": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "parent_image": "C:\\Windows\\System32\\cmd.exe",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "target_object": "",
+    "TargetObject": "",
+    "native_test_command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "executed_command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "pe_simulation": false,
+    "command": "cmd.exe /c vssadmin.exe list s^h^a^d^o^w^s",
+    "replay_mode": "synthetic",
+    "replayed": true
+  }
+]
