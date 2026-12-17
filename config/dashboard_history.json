@@ -352,21 +352,6 @@
         "audit_source": "audit_chain_20261207_193305.json"
     },
     {
-        "timestamp": "2026-12-07T20:35:03.679050",
-        "mode": "NATIVE",
-        "ttps_matched": [
-            "T1082",
-            "T1059"
-        ],
-        "ttps_gapped": [],
-        "evasions": [],
-        "total_evaluated": 3,
-        "successful_matches": 3,
-        "unmatched_gaps": 0,
-        "coverage_percentage": 100.0,
-        "audit_source": "audit_chain_20261207_203453.json"
-    },
-    {
         "timestamp": "2026-12-08T19:21:33.074379",
         "mode": "NATIVE",
         "ttps_matched": [
